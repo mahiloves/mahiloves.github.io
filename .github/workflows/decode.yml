@@ -16,19 +16,17 @@ jobs:
           decode() {
             base64 -d "$1" > "$1.tmp" && mv "$1.tmp" "$1" && FIXED=1
           }
-          if head -c 8 index.html | grep -q "PCFET0NU"; then decode index.html; fi
-          for f in photos/*.jpg; do
-            if [ "$(head -c 4 "$f")" = "/9j/" ]; then decode "$f"; fi
+          if head -c 8 index.html 2>/dev/null | grep -q "PCFET0NU"; then decode index.html; fi
+          if [ -f music.mp3 ] && [ "$(file -b --mime-type music.mp3)" = "text/plain" ]; then decode music.mp3; fi
+          for f in photos/* songs/*; do
+            [ -f "$f" ] || continue
+            if [ "$(file -b --mime-type "$f")" = "text/plain" ]; then decode "$f"; fi
           done
-          if [ -d songs ]; then
-            for f in songs/*.mp3; do
-              if [ "$(file -b --mime-type "$f")" = "text/plain" ]; then decode "$f"; fi
-            done
-          fi
           if [ "$FIXED" = "1" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Decode site files to real content"
+            git commit -m "Decode site files to real content" || exit 0
+            git pull --rebase origin main || true
             git push
           fi
