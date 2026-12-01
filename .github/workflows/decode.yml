@@ -20,6 +20,11 @@ jobs:
           for f in photos/*.jpg; do
             if [ "$(head -c 4 "$f")" = "/9j/" ]; then decode "$f"; fi
           done
+          if [ -d assets ]; then
+            for f in assets/*.jpg; do
+              if [ "$(head -c 4 "$f")" = "/9j/" ]; then decode "$f"; fi
+            done
+          fi
           if [ -d songs ]; then
             for f in songs/*.mp3; do
               if [ "$(file -b --mime-type "$f")" = "text/plain" ]; then decode "$f"; fi
@@ -31,4 +36,24 @@ jobs:
             git add -A
             git commit -m "Decode site files to real content"
             git push
+          fi
+      - name: Load the finale scene animation into index.html
+        run: |
+          set -e
+          if [ -f index.html ] && [ -f finale.js ] && ! grep -q 'finale.js' index.html; then
+            python3 - <<'EOF'
+          import io
+          s = io.open('index.html', encoding='utf-8').read()
+          tag = '<script src="finale.js" defer></script>'
+          if '</html>' in s:
+              s = s.replace('</html>', tag + '\n</html>', 1)
+              io.open('index.html', 'w', encoding='utf-8').write(s)
+          EOF
+            if ! git diff --quiet -- index.html; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add index.html
+              git commit -m "Load finale scene animation"
+              git push
+            fi
           fi
