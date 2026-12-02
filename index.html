@@ -6950,8 +6950,8 @@
     if (!listEl) return;
 
     var audio = new Audio();
-    audio.preload = 'none';
-    var idx = -1, playing = false, fadeTimer = null, bgmPaused = false;
+    audio.preload = 'auto';
+    var idx = -1, playing = false, fadeTimer = null, bgmPaused = false, retryDone = false;
 
     var files = ['song45','song08','song01','song04','song17','song18','song03','song29','song19','song23','song05','song06','song09','song11','song14','song35','song34','song16','song15','song30','song28','song31','song32','song13','song20','song21','song22','song24','song07','song10','song27','song25','song33','song38','song39','song40','song12','song26','song37','song36','song02','song44','song46','song47','song42','song43','song41'];
     function src(i) { return 'songs/' + files[i] + '.mp3'; }
@@ -6978,6 +6978,7 @@
     }
     function load(i, autoplay) {
       idx = i;
+      retryDone = false;
       audio.src = src(i);
       highlight();
       titleEl.textContent = (i + 1) + '. ' + songs[i];
@@ -7028,10 +7029,22 @@
     document.getElementById('vinylPrev').addEventListener('click', prev);
     audio.addEventListener('ended', next);
     audio.addEventListener('error', function () {
-      if (idx >= 0) {
-        subEl.textContent = '📁 ' + src(idx) + ' ಸಿಗಲಿಲ್ಲ — ಆ ಫೈಲ್ ಸೇರಿಸಿ';
-        visuals(false);
+      if (idx < 0) return;
+      if (playing && !retryDone) {
+        retryDone = true;
+        var at = audio.currentTime || 0;
+        audio.src = src(idx);
+        var once = function () {
+          audio.removeEventListener('loadedmetadata', once);
+          audio.currentTime = at;
+          play();
+        };
+        audio.addEventListener('loadedmetadata', once);
+        return;
       }
+      retryDone = false;
+      subEl.textContent = '📁 ' + src(idx) + ' ಸಿಗಲಿಲ್ಲ — ಆ ಫೈಲ್ ಸೇರಿಸಿ';
+      visuals(false);
     });
     audio.addEventListener('timeupdate', function () {
       var d = audio.duration || 0;
