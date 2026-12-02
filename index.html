@@ -8810,6 +8810,7 @@
         if (next === SCENES.INTRO) {
           sound.stopWishCharge();
           sound.stopHappyBirthdayMusic();
+          if (state.hbMusicStopTimer) { clearTimeout(state.hbMusicStopTimer); state.hbMusicStopTimer = null; }
           hideWishHero();
           state.isCharging = false;
           state.windCharge = 0;
@@ -8901,6 +8902,10 @@
           if (withAudio) {
             sound.playPartyPopper();
             sound.startHappyBirthdayMusic();
+            if (state.hbMusicStopTimer) clearTimeout(state.hbMusicStopTimer);
+            state.hbMusicStopTimer = setTimeout(() => {
+              sound.stopHappyBirthdayMusic();
+            }, 10000);
           }
           spawnFireworkBurst(200, 320, 'gold', 'white', 0.95);
           spawnFireworkBurst(600, 300, 'rose', 'violet', 0.95);
