@@ -1888,6 +1888,430 @@
 #section-mystery .universe-shell,#section-mystery .hero-outside{margin-left:auto;margin-right:auto;}
 
   </style>
+
+  <style data-wish>
+
+
+    /* Centered 800x1200 portrait stage container with dark luxury gold rim */
+    #stageWrap {
+      position: relative;
+      container-type: inline-size;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(214, 178, 96, 0.22),
+        0 26px 85px rgba(0, 0, 0, 0.88),
+        0 0 95px rgba(16, 26, 70, 0.48);
+      background: #03050f;
+    }
+
+    #sceneCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* ======================================================================
+       EXACT .wish-hero TITLE OVERLAY & SVG ANIMATION (from index (4).html)
+       ====================================================================== */
+    .wish-hero {
+      position: absolute;
+      top: 3.4%;
+      left: 0;
+      right: 0;
+      z-index: 15;
+      text-align: center;
+      padding: 0 4%;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .wish-hero.in-view {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .wish-swoosh {
+      display: block;
+      width: min(560px, 84%);
+      height: auto;
+      margin: 0 auto -1.2cqw;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.35));
+    }
+
+    .wish-flourish {
+      display: block;
+      width: min(460px, 76%);
+      height: auto;
+      margin: -0.6cqw auto 0;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.3));
+    }
+
+    .wish-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.14;
+      margin: 0 0 1.4cqw;
+    }
+
+    .wish-line1 {
+      display: block;
+      color: #fdf6e3;
+      font-size: 6.8cqw;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    .wish-line2 {
+      display: block;
+      color: #fdf6e3;
+      font-size: 4.9cqw;
+      letter-spacing: 0.05em;
+      margin-top: 1.1cqw;
+    }
+
+    .wish-line3 {
+      display: block;
+      margin-top: 1.2cqw;
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 6.4cqw;
+      letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.45));
+    }
+
+    .wish-line2 .wish-line3 {
+      font-size: 5.3cqw;
+      margin-top: 0;
+    }
+
+    .wish-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 3.1cqw;
+      line-height: 1.35;
+      color: rgba(241, 245, 249, 0.9);
+      max-width: 92%;
+      margin: 0 auto 0.8cqw;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .wish-spark {
+      animation: wishTwinkle 2.6s ease-in-out infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+
+    .wish-spark.d1 { animation-delay: 0.5s; }
+    .wish-spark.d2 { animation-delay: 1.2s; }
+
+    @keyframes wishTwinkle {
+      0%, 100% { opacity: 0.5; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Exact entrance sequence: swoosh draws, lines fade in, bottom flourish draws */
+    .wish-hero > * {
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wish-hero .wish-swoosh { transform: translateY(-16px); }
+    .wish-hero .wish-title,
+    .wish-hero .wish-sub { transform: translateY(26px); }
+    .wish-hero .wish-flourish { transform: translateY(20px); }
+
+    .wish-hero.in-view > * { opacity: 1; transform: none; }
+    .wish-hero.in-view > :nth-child(1) { transition-delay: 0.15s; }
+    .wish-hero.in-view > :nth-child(2) { transition-delay: 0.4s; }
+    .wish-hero.in-view > :nth-child(3) { transition-delay: 0.8s; }
+    .wish-hero.in-view > :nth-child(4) { transition-delay: 1.05s; }
+
+    .wish-trail,
+    .wish-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .wish-hero.in-view .wish-trail {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.6s ease 0.2s;
+    }
+    .wish-hero.in-view .wish-line {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.1s ease 1.05s;
+    }
+
+    /* Minimal, unobtrusive top-right glass/gold icon controls */
+    .hud-top-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sound-group {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 208, 140, 0.28);
+      background: rgba(8, 13, 36, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0;
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .sound-group:hover,
+    .sound-group:focus-within {
+      border-color: rgba(248, 226, 158, 0.72);
+      background: rgba(16, 26, 70, 0.76);
+      box-shadow: 0 0 18px rgba(214, 178, 96, 0.25);
+    }
+
+    .volume-slider-wrap {
+      width: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: width 0.25s ease, opacity 0.2s ease, padding 0.25s ease;
+    }
+
+    .sound-group:hover .volume-slider-wrap,
+    .sound-group:focus-within .volume-slider-wrap {
+      width: 74px;
+      padding-left: 11px;
+      padding-right: 4px;
+      opacity: 1;
+    }
+
+    #volumeSlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 60px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(236, 208, 140, 0.3);
+      outline: none;
+      cursor: pointer;
+    }
+
+    #volumeSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f8e29e;
+      border: 1px solid #b08638;
+      box-shadow: 0 0 8px rgba(255, 208, 110, 0.65);
+      cursor: pointer;
+    }
+
+    #volumeSlider::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #f8e29e;
+      border: 1px solid #b08638;
+      box-shadow: 0 0 8px rgba(255, 208, 110, 0.65);
+      cursor: pointer;
+    }
+
+    .hud-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(236, 208, 140, 0.28);
+      background: rgba(8, 13, 36, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ecd08c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .sound-group .hud-icon-btn {
+      border: none;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      width: 34px;
+      height: 34px;
+    }
+
+    .hud-icon-btn:hover {
+      border-color: rgba(248, 226, 158, 0.72);
+      background: rgba(16, 26, 70, 0.76);
+      box-shadow: 0 0 16px rgba(214, 178, 96, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .sound-group .hud-icon-btn:hover {
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+      color: #fff6d6;
+    }
+
+    .hud-icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .hud-icon-btn.muted {
+      color: rgba(236, 208, 140, 0.42);
+    }
+
+    .hud-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Glowing Golden Pill Action Button */
+    #actionBtnWrap {
+      position: absolute;
+      left: 50%;
+      bottom: 6.4%;
+      transform: translateX(-50%);
+      z-index: 16;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #actionBtnWrap.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #actionBtn {
+      appearance: none;
+      border: 1px solid rgba(254, 243, 199, 0.72);
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 48%, #d97706 100%);
+      color: #0b0e20;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(11px, 1.65vh, 14px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow:
+        0 0 28px rgba(251, 191, 36, 0.48),
+        0 10px 26px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    #actionBtn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 0 38px rgba(251, 191, 36, 0.72),
+        0 12px 30px rgba(0, 0, 0, 0.6);
+      filter: brightness(1.06);
+    }
+
+    #actionBtn:active,
+    #actionBtn.charging {
+      transform: scale(0.96);
+      box-shadow:
+        0 0 46px rgba(255, 220, 120, 0.9),
+        0 6px 20px rgba(0, 0, 0, 0.55);
+      filter: brightness(1.12);
+    }
+
+    /* Discreet bottom key-legend footer */
+    #keyLegend {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 10px;
+      z-index: 12;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.9s ease;
+    }
+
+    #keyLegend.faded {
+      opacity: 0.26;
+    }
+
+    .legend-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(5, 8, 26, 0.45);
+      border: 1px solid rgba(236, 208, 140, 0.14);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(9px, 1.15vh, 11px);
+      letter-spacing: 0.04em;
+      color: rgba(246, 237, 217, 0.62);
+    }
+
+    .legend-inner kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      margin-right: 3px;
+      border-radius: 4px;
+      border: 1px solid rgba(236, 208, 140, 0.3);
+      background: rgba(236, 208, 140, 0.1);
+      color: #ecd08c;
+      font-family: inherit;
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+
+    :fullscreen #stageWrap,
+    :-webkit-full-screen #stageWrap {
+      border-radius: 0;
+      box-shadow: none;
+    }
+  
+    /* === Make A Wish (section-cake) integration === */
+    #section-cake{
+      user-select:none;
+      -webkit-user-select:none;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #section-cake #stageWrap{
+      width:min(88vw, 56vh);
+      aspect-ratio:800/1200;
+    }
+    @media (min-width:640px){
+      #section-cake #stageWrap{ width:min(80vw, 56vh); }
+    }
+</style>
   
 </head>
 <body class="intro-active antialiased selection:bg-amber-400/30 selection:text-amber-100">
@@ -2084,218 +2508,108 @@
     <!-- ===================================================================
          SECTION 4: MAGICAL SPACE CAKE — ಹುಟ್ಟುಹಬ್ಬದ ಕೇಕ್
          =================================================================== -->
-    <section id="section-cake" class="reveal-section relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
-      <div class="max-w-4xl mx-auto text-center">
-        <div class="wish-hero">
-          <svg class="wish-swoosh" viewBox="0 0 560 130" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="wishGoldA" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
-              </linearGradient>
-            </defs>
-            <path class="wish-trail" pathLength="1" d="M34 100 C 150 14, 400 6, 528 78" stroke="url(#wishGoldA)" stroke-width="3.5" stroke-linecap="round"/>
-            <path class="wish-spark" d="M34 80 C36 92,38 94,54 100 C38 106,36 108,34 120 C32 108,30 106,14 100 C30 94,32 92,34 80 Z" fill="#fcd34d"/>
-            <path class="wish-spark d1" d="M470 30 C471 37,472 38,480 40 C472 42,471 43,470 50 C469 43,468 42,460 40 C468 38,469 37,470 30 Z" fill="#fcd34d"/>
-            <path class="wish-spark d2" d="M512 64 C512.5 68,513 68.5,518 70 C513 71.5,512.5 72,512 76 C511.5 72,511 71.5,506 70 C511 68.5,511.5 68,512 64 Z" fill="#fcd34d"/>
+    <section id="section-cake" class="reveal-section relative min-h-screen flex flex-col items-center justify-center px-3 sm:px-6 py-14 sm:py-20 overflow-hidden">
+<body>
+  <div id="stageWrap">
+    <canvas id="sceneCanvas"></canvas>
+
+    <!-- Exact Celestial Title Overlay & Golden SVG Flourishes (from index (4).html) -->
+    <div id="wishHero" class="wish-hero" aria-hidden="true">
+      <svg class="wish-swoosh" viewBox="0 0 560 130" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wishGoldA" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fef3c7" />
+            <stop offset=".45" stop-color="#fbbf24" />
+            <stop offset="1" stop-color="#d97706" />
+          </linearGradient>
+        </defs>
+        <path class="wish-trail" pathLength="1" d="M34 100 C 150 14, 400 6, 528 78" stroke="url(#wishGoldA)" stroke-width="3.5" stroke-linecap="round" />
+        <path class="wish-spark" d="M34 80 C36 92,38 94,54 100 C38 106,36 108,34 120 C32 108,30 106,14 100 C30 94,32 92,34 80 Z" fill="#fcd34d" />
+        <path class="wish-spark d1" d="M470 30 C471 37,472 38,480 40 C472 42,471 43,470 50 C469 43,468 42,460 40 C468 38,469 37,470 30 Z" fill="#fcd34d" />
+        <path class="wish-spark d2" d="M512 64 C512.5 68,513 68.5,518 70 C513 71.5,512.5 72,512 76 C511.5 72,511 71.5,506 70 C511 68.5,511.5 68,512 64 Z" fill="#fcd34d" />
+      </svg>
+      <h2 class="wish-title">
+        <span class="wish-line1">TONIGHT,</span>
+        <span class="wish-line2">THE <span class="wish-line3" style="display:inline">STARS</span> CELEBRATE YOU...!</span>
+        <span class="wish-line3">Angel 🫶🏻</span>
+      </h2>
+      <p class="wish-sub">
+        May happiness follow you wherever your dreams take you...!! 💗
+      </p>
+      <svg class="wish-flourish" viewBox="0 0 480 80" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wishGoldB" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#d97706" />
+            <stop offset=".55" stop-color="#fbbf24" />
+            <stop offset="1" stop-color="#fef3c7" />
+          </linearGradient>
+        </defs>
+        <path class="wish-line" pathLength="1" d="M14 52 C 120 64, 210 30, 300 40 C 350 46, 390 44, 416 38" stroke="url(#wishGoldB)" stroke-width="3" stroke-linecap="round" />
+        <path d="M440 34 C436 27,426 30,426 37 C426 44,435 47,440 52 C445 47,454 44,454 37 C454 30,444 27,440 34 Z" stroke="#fbbf24" stroke-width="2.5" fill="none" />
+        <path class="wish-spark d1" d="M30 26 C30.5 30,31 30.5,36 32 C31 33.5,30.5 34,30 38 C29.5 34,29 33.5,24 32 C29 30.5,29.5 30,30 26 Z" fill="#fcd34d" />
+      </svg>
+    </div>
+
+    <!-- Minimal top-right glass/gold icon controls (Sound, Restart, Fullscreen) -->
+    <div class="hud-top-right">
+      <div class="sound-group" title="Volume &amp; Mute (M)">
+        <div class="volume-slider-wrap">
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.78" aria-label="Master Volume" />
+        </div>
+        <button id="btnSound" class="hud-icon-btn" title="Sound On/Off (M)" aria-label="Toggle Sound">
+          <svg id="iconSoundOn" viewBox="0 0 24 24">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
           </svg>
-          <h2 class="wish-title">
-            <span class="wish-line1">TONIGHT,</span>
-            <span class="wish-line2">THE <span class="wish-line3" style="display:inline">STARS</span> CELEBRATE YOU...!</span>
-            <span class="wish-line3 wish-angle">Angel 🫶🏻</span>
-          </h2>
-          <p class="wish-sub font-cormorant italic text-xl sm:text-2xl text-slate-100/90 max-w-xl mx-auto mb-2">
-            May happiness follow you wherever your dreams take you...!! 💗
-          </p>
-          <svg class="wish-flourish" viewBox="0 0 480 80" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="wishGoldB" x1="0" y1="0" x2="480" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#d97706"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#fef3c7"/>
-              </linearGradient>
-            </defs>
-            <path class="wish-line" pathLength="1" d="M14 52 C 120 64, 210 30, 300 40 C 350 46, 390 44, 416 38" stroke="url(#wishGoldB)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M440 34 C436 27,426 30,426 37 C426 44,435 47,440 52 C445 47,454 44,454 37 C454 30,444 27,440 34 Z" stroke="#fbbf24" stroke-width="2.5" fill="none"/>
-            <path class="wish-spark d1" d="M30 26 C30.5 30,31 30.5,36 32 C31 33.5,30.5 34,30 38 C29.5 34,29 33.5,24 32 C29 30.5,29.5 30,30 26 Z" fill="#fcd34d"/>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
           </svg>
-        </div>
-
-        <!-- Floating Galaxy Cake Stage -->
-        <div class="cake-stage">
-          <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-purple-700/35 via-blue-700/25 to-amber-400/20 blur-3xl pointer-events-none"></div>
-
-          <!-- Orbiting Mini Planets & Saturn Rings -->
-          <div class="planet-orbit-ring planet-orbit-1">
-            <div class="mini-planet planet-saturn"></div>
-          </div>
-          <div class="planet-orbit-ring planet-orbit-2">
-            <div class="mini-planet planet-violet"></div>
-            <div class="mini-planet planet-cyan"></div>
-          </div>
-
-          <!-- Floating 3D-Styled Multi-Tier Cosmic Cake -->
-          <div class="cake-float-wrapper relative z-10">
-            <!-- Golden Magical Beam Knife -->
-            <svg id="magic-beam-knife" class="magic-beam-knife w-36 h-16" viewBox="0 0 180 60" fill="none">
-              <defs>
-                <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="50%" stop-color="#fde047" />
-                  <stop offset="100%" stop-color="#c084fc" />
-                </linearGradient>
-              </defs>
-              <path d="M10 34 C46 18, 102 18, 130 22 L126 36 C96 39, 44 40, 10 34 Z" fill="url(#bladeGrad)" filter="drop-shadow(0 0 12px #fbbf24)" />
-              <rect x="128" y="21" width="40" height="14" rx="7" fill="#6b21a8" stroke="#fbbf24" stroke-width="2" />
-              <circle cx="24" cy="30" r="3.2" fill="#ffffff" />
-            </svg>
-
-            <svg viewBox="0 0 360 330" class="w-[300px] sm:w-[355px] h-auto drop-shadow-[0_24px_48px_rgba(0,0,0,0.7)]" aria-label="Magical Cosmic Birthday Cake">
-              <defs>
-                <linearGradient id="tierBottomGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1d4ed8" />
-                  <stop offset="48%" stop-color="#6b21a8" />
-                  <stop offset="100%" stop-color="#1e1b4b" />
-                </linearGradient>
-                <linearGradient id="tierTopGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#2563eb" />
-                  <stop offset="52%" stop-color="#9333ea" />
-                  <stop offset="100%" stop-color="#312e81" />
-                </linearGradient>
-                <linearGradient id="goldGlaze" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fef9c3" />
-                  <stop offset="50%" stop-color="#fbbf24" />
-                  <stop offset="100%" stop-color="#d97706" />
-                </linearGradient>
-                <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75" />
-                  <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.98" />
-                  <stop offset="100%" stop-color="#9333ea" stop-opacity="0.75" />
-                </linearGradient>
-                <radialGradient id="flameOuter" cx="50%" cy="65%" r="55%">
-                  <stop offset="0%" stop-color="#ffffff" />
-                  <stop offset="42%" stop-color="#fde047" />
-                  <stop offset="80%" stop-color="#f97316" />
-                  <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="candleBody" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#fde68a" />
-                  <stop offset="50%" stop-color="#ffffff" />
-                  <stop offset="100%" stop-color="#c4b5fd" />
-                </linearGradient>
-              </defs>
-
-              <!-- Floating Starlight Plate -->
-              <ellipse cx="180" cy="282" rx="146" ry="26" fill="rgba(6, 9, 26, 0.88)" stroke="url(#plateGrad)" stroke-width="3" />
-              <ellipse cx="180" cy="278" rx="126" ry="18" fill="rgba(251, 191, 36, 0.14)" />
-
-              <!-- Bottom Tier -->
-              <path d="M62 204 L62 264 C62 282, 298 282, 298 264 L298 204 Z" fill="url(#tierBottomGrad)" stroke="rgba(251,191,36,0.4)" stroke-width="1.5" />
-              <ellipse cx="180" cy="204" rx="118" ry="22" fill="#3b0764" stroke="rgba(251,191,36,0.48)" stroke-width="1.5" />
-
-              <!-- Nebula Swirl on Bottom Tier -->
-              <path d="M66 238 Q120 260 180 242 T294 236" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.4" />
-              <path d="M68 244 Q125 264 180 248 T292 242" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.78" />
-
-              <!-- Gold Glaze Drips Bottom Tier -->
-              <path d="M62 204 C62 224, 298 224, 298 204 L298 214 C286 226, 274 236, 266 220 C256 206, 244 238, 230 226 C216 212, 200 240, 184 226 C168 212, 152 242, 136 226 C120 212, 102 238, 88 222 C78 212, 68 224, 62 214 Z" fill="url(#goldGlaze)" opacity="0.94" />
-
-              <!-- Star Sprinkles -->
-              <text x="90" y="256" fill="#fbbf24" font-size="11">✦</text>
-              <text x="148" y="264" fill="#e9d5ff" font-size="10">✧</text>
-              <text x="215" y="260" fill="#fbbf24" font-size="12">✦</text>
-              <text x="262" y="250" fill="#bae6fd" font-size="10">★</text>
-
-              <!-- Top Tier -->
-              <path d="M100 132 L100 198 C100 212, 260 212, 260 198 L260 132 Z" fill="url(#tierTopGrad)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5" />
-              <ellipse cx="180" cy="132" rx="80" ry="17" fill="#581c87" stroke="#fbbf24" stroke-width="1.6" />
-
-              <!-- Gold Glaze Drips Top Tier -->
-              <path d="M100 132 C100 148, 260 148, 260 132 L260 142 C248 158, 238 144, 228 160 C216 174, 204 146, 190 162 C176 176, 162 146, 148 160 C136 174, 122 146, 112 158 C106 164, 102 152, 100 142 Z" fill="url(#goldGlaze)" />
-
-              <!-- Centerpiece Emblem -->
-              <text x="180" y="190" text-anchor="middle" fill="#fde047" font-size="16" filter="drop-shadow(0 0 6px #fbbf24)">✦ K ✦</text>
-
-              <!-- Gliding Cake Slice -->
-              <g id="cake-slice-group" class="cake-slice-group" opacity="0">
-                <path d="M180 204 L245 220 L245 270 L180 278 Z" fill="#3b0764" stroke="#fbbf24" stroke-width="1.8" />
-                <path d="M180 204 L245 220 L215 232 L180 204 Z" fill="url(#goldGlaze)" />
-                <line x1="184" y1="234" x2="242" y2="244" stroke="#fbbf24" stroke-width="3" opacity="0.88" />
-                <line x1="184" y1="254" x2="242" y2="262" stroke="#38bdf8" stroke-width="3" opacity="0.85" />
-              </g>
-
-              <!-- 5 Glowing Candles -->
-              <g id="candles-group">
-                <!-- Candle 1 -->
-                <rect x="122" y="92" width="10" height="40" rx="4" fill="url(#candleBody)" />
-                <line x1="127" y1="92" x2="127" y2="85" stroke="#334155" stroke-width="1.5" />
-                <g class="candle-flame" data-candle="0">
-                  <path d="M127 57 C134 69, 134 83, 127 86 C120 83, 120 69, 127 57 Z" fill="url(#flameOuter)" />
-                </g>
-                <path class="smoke-wisp" d="M127 82 Q122 72 129 64 T125 48" stroke="rgba(226,232,240,0.78)" stroke-width="2.2" fill="none" stroke-linecap="round" />
-
-                <!-- Candle 2 -->
-                <rect x="148" y="84" width="10" height="46" rx="4" fill="url(#candleBody)" />
-                <line x1="153" y1="84" x2="153" y2="77" stroke="#334155" stroke-width="1.5" />
-                <g class="candle-flame" data-candle="1">
-                  <path d="M153 49 C160 61, 160 75, 153 78 C146 75, 146 61, 153 49 Z" fill="url(#flameOuter)" />
-                </g>
-                <path class="smoke-wisp" d="M153 74 Q148 64 155 56 T151 40" stroke="rgba(226,232,240,0.78)" stroke-width="2.2" fill="none" stroke-linecap="round" />
-
-                <!-- Candle 3 -->
-                <rect x="175" y="76" width="11" height="54" rx="4" fill="url(#candleBody)" />
-                <line x1="180.5" y1="76" x2="180.5" y2="69" stroke="#334155" stroke-width="1.5" />
-                <g class="candle-flame" data-candle="2">
-                  <path d="M180.5 39 C188 52, 188 67, 180.5 70 C173 67, 173 52, 180.5 39 Z" fill="url(#flameOuter)" />
-                </g>
-                <path class="smoke-wisp" d="M180.5 66 Q175 56 182 48 T178 32" stroke="rgba(226,232,240,0.78)" stroke-width="2.4" fill="none" stroke-linecap="round" />
-
-                <!-- Candle 4 -->
-                <rect x="202" y="84" width="10" height="46" rx="4" fill="url(#candleBody)" />
-                <line x1="207" y1="84" x2="207" y2="77" stroke="#334155" stroke-width="1.5" />
-                <g class="candle-flame" data-candle="3">
-                  <path d="M207 49 C214 61, 214 75, 207 78 C200 75, 200 61, 207 49 Z" fill="url(#flameOuter)" />
-                </g>
-                <path class="smoke-wisp" d="M207 74 Q202 64 209 56 T205 40" stroke="rgba(226,232,240,0.78)" stroke-width="2.2" fill="none" stroke-linecap="round" />
-
-                <!-- Candle 5 -->
-                <rect x="228" y="92" width="10" height="40" rx="4" fill="url(#candleBody)" />
-                <line x1="233" y1="92" x2="233" y2="85" stroke="#334155" stroke-width="1.5" />
-                <g class="candle-flame" data-candle="4">
-                  <path d="M233 57 C240 69, 240 83, 233 86 C226 83, 226 69, 233 57 Z" fill="url(#flameOuter)" />
-                </g>
-                <path class="smoke-wisp" d="M233 82 Q228 72 235 64 T231 48" stroke="rgba(226,232,240,0.78)" stroke-width="2.2" fill="none" stroke-linecap="round" />
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Cake Action Controls -->
-        <div class="cake-actions mt-4 flex flex-col items-center gap-4">
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <button id="btn-blow-candles" type="button"
-              class="btn-cosmic-gold px-9 py-4 rounded-full text-xs sm:text-sm uppercase">
-              BLOW THE CANDLES
-            </button>
-
-            <button id="btn-cut-cake" type="button"
-              class="hidden btn-cosmic-gold px-9 py-4 rounded-full text-xs sm:text-sm uppercase">
-              CUT THE CAKE 🎂
-            </button>
-
-            <button id="btn-relight-cake" type="button"
-              class="hidden px-6 py-3 rounded-full glass-cosmic text-xs uppercase tracking-widest text-amber-200 hover:bg-white/10 transition">
-              Relight Candles
-            </button>
-          </div>
-
-          <div id="cake-closing-quote" class="opacity-0 translate-y-4 transition-all duration-1000 max-w-2xl mx-auto mt-3">
-            
-
-<p class="font-cormorant italic font-semibold text-2xl sm:text-3xl md:text-4xl text-gold-gradient drop-shadow-[0_0_22px_rgba(251,191,36,0.38)]">
-              “May your every tomorrow be brighter than yesterday.”
-            </p>
-          </div>
-        </div>
+        </button>
       </div>
-    </section>
+
+      <button id="btnRestart" class="hud-icon-btn" title="Restart (R)" aria-label="Restart Experience">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+
+      <button id="btnFullscreen" class="hud-icon-btn" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
+        <svg id="iconFsEnter" viewBox="0 0 24 24">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+          <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <svg id="iconFsExit" viewBox="0 0 24 24" style="display:none;">
+          <path d="M4 14h6v6" />
+          <path d="M20 10h-6V4" />
+          <path d="M14 10l7-7" />
+          <path d="M3 21l7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Primary Golden Pill Action Button -->
+    <div id="actionBtnWrap" class="visible">
+      <button id="actionBtn" type="button">BEGIN CELEBRATION</button>
+    </div>
+
+    <!-- Discreet key-legend footer -->
+    <div id="keyLegend">
+      <div class="legend-inner">
+        <span><kbd>ENTER</kbd>Start / Cut</span>
+        <span><kbd>SPACE</kbd>Hold &amp; Blow</span>
+        <span><kbd>M</kbd>Sound</span>
+        <span><kbd>R</kbd>Restart</span>
+        <span><kbd>F</kbd>Fullscreen</span>
+      </div>
+    </div>
+  </div>
+  </section>
 
     <!-- ===================================================================
          SECTION 5: A LETTER FROM THE HEART — ಮನದಾಳದ ಪತ್ರ
@@ -5804,99 +6118,7 @@
       /* -----------------------------------------------------------------------
          6. SECTION 4: MAGICAL SPACE CAKE INTERACTION
          ----------------------------------------------------------------------- */
-      const SpaceCake = (() => {
-        const flames = Array.from(document.querySelectorAll('.candle-flame'));
-        const smokes = Array.from(document.querySelectorAll('.smoke-wisp'));
-        const btnBlow = document.getElementById('btn-blow-candles');
-        const btnCut = document.getElementById('btn-cut-cake');
-        const btnRelight = document.getElementById('btn-relight-cake');
-        const knife = document.getElementById('magic-beam-knife');
-        const sliceGroup = document.getElementById('cake-slice-group');
-        const closingQuote = document.getElementById('cake-closing-quote');
-
-        let initialized = false;
-        let state = 'unlit';
-
-        function lightCandles() {
-          if (state !== 'unlit') return;
-          state = 'lit';
-          initialized = true;
-          flames.forEach((flame, idx) => {
-            flame.classList.remove('blown');
-            setTimeout(() => flame.classList.add('lit'), idx * 240);
-          });
-        }
-
-        function blowCandles() {
-          if (state === 'blown' || state === 'cut') return;
-          state = 'blown';
-
-          flames.forEach((flame, idx) => {
-            setTimeout(() => {
-              flame.classList.remove('lit');
-              flame.classList.add('blown');
-              const smoke = smokes[idx];
-              if (smoke) {
-                smoke.classList.remove('rise');
-                void smoke.offsetWidth;
-                smoke.classList.add('rise');
-              }
-            }, idx * 90);
-          });
-
-          CosmicAudio.playChime('sparkle');
-          const rect = btnBlow.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = Math.max(140, rect.top - 160);
-          CosmosBG.spawnCelebrationBurst(cx, cy, 90);
-          setTimeout(() => CosmosBG.spawnCelebrationBurst(cx - 125, cy - 35, 55), 250);
-          setTimeout(() => CosmosBG.spawnCelebrationBurst(cx + 125, cy - 30, 55), 470);
-
-          btnBlow.classList.add('hidden');
-          btnCut.classList.remove('hidden');
-          showToast('Wish made! Now cut your cosmic birthday cake 🎂✨');
-        }
-
-        function cutCake() {
-          if (state === 'cut') return;
-          state = 'cut';
-          knife.classList.remove('slicing');
-          void knife.offsetWidth;
-          knife.classList.add('slicing');
-          CosmicAudio.playChime('wish');
-
-          setTimeout(() => {
-            sliceGroup.setAttribute('opacity', '1');
-            sliceGroup.classList.add('sliced');
-            closingQuote.classList.remove('opacity-0', 'translate-y-4');
-            btnCut.classList.add('hidden');
-            btnRelight.classList.remove('hidden');
-            CosmosBG.spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.45, 75);
-          }, 900);
-        }
-
-        function relight() {
-          state = 'unlit';
-          sliceGroup.setAttribute('opacity', '0');
-          sliceGroup.classList.remove('sliced');
-          knife.classList.remove('slicing');
-          closingQuote.classList.add('opacity-0', 'translate-y-4');
-          btnRelight.classList.add('hidden');
-          btnCut.classList.add('hidden');
-          btnBlow.classList.remove('hidden');
-          smokes.forEach(s => s.classList.remove('rise'));
-          flames.forEach(f => f.classList.remove('lit', 'blown'));
-          lightCandles();
-        }
-
-        btnBlow.addEventListener('click', blowCandles);
-        btnCut.addEventListener('click', cutCake);
-        btnRelight.addEventListener('click', relight);
-
-        return {
-          onEnterView: () => { if (!initialized) lightCandles(); }
-        };
-      })();
+      
 
       /* -----------------------------------------------------------------------
          7. SECTION 5: 3D MAGICAL PURPLE BOOK & KANNADA LETTER REVEAL
@@ -6632,7 +6854,6 @@
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in-view');
-            if (entry.target.id === 'section-cake') SpaceCake.onEnterView();
           }
         });
       }, { threshold: 0.14 });
@@ -6866,6 +7087,2871 @@
     });
   })();
 </script>
+
+  <script data-wish>
+    (() => {
+      'use strict';
+
+      /* ======================================================================
+       * 1. CONSTANTS & EXACT PALETTE (from make_a_wish.py)
+       * ====================================================================== */
+      const W = 800;
+      const H = 1200;
+
+      const IVORY     = [246, 237, 217];
+      const CHAMPAGNE = [236, 208, 140];
+      const GOLD      = [214, 178, 96];
+      const CREAM     = [238, 226, 200];
+      const CREAM2    = [242, 231, 208];
+      const FROST     = [253, 249, 238];
+      const NAVY      = [16, 26, 70];
+      const GL        = [214, 178, 96];
+      const GLH       = [248, 226, 158];
+
+      const CW = 560;
+      const CH = 520;
+      const CAKE_X0 = 120; // centers cake horizontally on x = 400
+      const CAKE_Y  = 420; // final resting screen y of cake surface (room below .wish-hero)
+      const N_CANDLES = 9;
+
+      const SPARK_COLORS = {
+        gold:   [255, 208, 110],
+        white:  [255, 244, 225],
+        rose:   [255, 170, 150],
+        blue:   [170, 205, 255],
+        amber:  [255, 150, 60],
+        champ:  [245, 222, 160],
+        violet: [216, 180, 254]
+      };
+      const COL_NAMES = Object.keys(SPARK_COLORS);
+
+      const FONT_CINZEL = '"Cinzel", Georgia, "Palatino Linotype", serif';
+      const FONT_DECO   = '"Cinzel Decorative", "Cinzel", Georgia, serif';
+      const FONT_CORM   = '"Cormorant Garamond", Georgia, "Palatino Linotype", serif';
+
+      /* ======================================================================
+       * 2. MATH, COLOR & PRNG HELPERS
+       * ====================================================================== */
+      function clamp(v, a = 0.0, b = 1.0) {
+        return v < a ? a : v > b ? b : v;
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function smooth(t) {
+        const x = clamp(t);
+        return x * x * (3 - 2 * x);
+      }
+
+      function easeOutCubic(t) {
+        const x = clamp(t);
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function easeInOutCubic(t) {
+        const x = clamp(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+
+      function easeOutBack(t, s = 1.6) {
+        const x = clamp(t) - 1.0;
+        return 1 + x * x * ((s + 1) * x + s);
+      }
+
+      function approach(cur, target, rate, dt) {
+        return cur + (target - cur) * (1.0 - Math.exp(-rate * dt));
+      }
+
+      function scaleCol(c, k) {
+        return [
+          Math.round(clamp(c[0] * k, 0, 255)),
+          Math.round(clamp(c[1] * k, 0, 255)),
+          Math.round(clamp(c[2] * k, 0, 255))
+        ];
+      }
+
+      function rgbStr(c, a = 1) {
+        return a >= 1 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      }
+
+      /** Exact make_a_wish.py cylinder shading across nx in [-1, 1] (light from upper-left). */
+      function shade(nx) {
+        let s = 0.60 + 0.40 * Math.sqrt(Math.max(0.0, 1 - nx * nx)) - 0.12 * nx;
+        s += 0.16 * Math.exp(-Math.pow((nx + 0.5) / 0.13, 2));
+        return clamp(s, 0.25, 1.25);
+      }
+
+      /** Seeded deterministic PRNG (Mulberry32) for consistent stars & frosting drips. */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function makeOffscreen(w, h) {
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w));
+        c.height = Math.max(1, Math.round(h));
+        return c;
+      }
+
+      function drawRoundedRectPath(g, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        g.beginPath();
+        g.moveTo(x + rad, y);
+        g.arcTo(x + w, y, x + w, y + h, rad);
+        g.arcTo(x + w, y + h, x, y + h, rad);
+        g.arcTo(x, y + h, x, y, rad);
+        g.arcTo(x, y, x + w, y, rad);
+        g.closePath();
+      }
+
+      /* ======================================================================
+       * 3. 100% PROCEDURAL WEB AUDIO API SOUND ENGINE
+       * ====================================================================== */
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.reverbNode = null;
+          this.reverbGain = null;
+          this.dryGain = null;
+          this.whiteBuffer = null;
+          this.pinkBuffer = null;
+
+          this.muted = false;
+          this.volume = 0.78;
+          this.unlocked = false;
+
+          // Wish charge continuous nodes
+          this.chargeNodes = null;
+
+          // Finale Happy Birthday music scheduler
+          this.musicPlaying = false;
+          this.musicTimer = null;
+          this.musicStep = 0;
+        }
+
+        _init() {
+          if (this.ctx) return true;
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+
+            const comp = this.ctx.createDynamicsCompressor();
+            comp.threshold.value = -16;
+            comp.knee.value = 18;
+            comp.ratio.value = 4;
+            comp.attack.value = 0.004;
+            comp.release.value = 0.2;
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.muted ? 0 : this.volume;
+
+            this.dryGain = this.ctx.createGain();
+            this.dryGain.gain.value = 0.85;
+
+            this.reverbGain = this.ctx.createGain();
+            this.reverbGain.gain.value = 0.34;
+
+            this.reverbNode = this.ctx.createConvolver();
+            this.reverbNode.buffer = this._createReverbImpulse(2.2, 2.8);
+
+            this.dryGain.connect(comp);
+            this.reverbNode.connect(this.reverbGain);
+            this.reverbGain.connect(comp);
+            comp.connect(this.masterGain);
+            this.masterGain.connect(this.ctx.destination);
+
+            this.whiteBuffer = this._createWhiteNoise(2.0);
+            this.pinkBuffer = this._createPinkNoise(2.0);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        _createReverbImpulse(duration, decay) {
+          const sr = this.ctx.sampleRate;
+          const len = Math.floor(sr * duration);
+          const buf = this.ctx.createBuffer(2, len, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = buf.getChannelData(ch);
+            for (let i = 0; i < len; i++) {
+              const env = Math.pow(1 - i / len, decay);
+              data[i] = (Math.random() * 2 - 1) * env * 0.45;
+            }
+          }
+          return buf;
+        }
+
+        _createWhiteNoise(seconds) {
+          const sr = this.ctx.sampleRate;
+          const len = Math.floor(sr * seconds);
+          const buf = this.ctx.createBuffer(1, len, sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          return buf;
+        }
+
+        _createPinkNoise(seconds) {
+          const sr = this.ctx.sampleRate;
+          const len = Math.floor(sr * seconds);
+          const buf = this.ctx.createBuffer(1, len, sr);
+          const data = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < len; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+            b6 = white * 0.115926;
+          }
+          return buf;
+        }
+
+        unlock() {
+          if (!this._init()) return;
+          try {
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            this.unlocked = true;
+          } catch (e) {}
+        }
+
+        setMuted(m) {
+          this.muted = Boolean(m);
+          if (this.masterGain && this.ctx) {
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, now, 0.03);
+          }
+          if (this.muted) this.stopWishCharge();
+        }
+
+        setVolume(v) {
+          this.volume = clamp(v, 0, 1);
+          if (this.volume > 0.001 && this.muted) this.muted = false;
+          if (this.masterGain && this.ctx) {
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, now, 0.02);
+          }
+        }
+
+        _pan(canvasX) {
+          const panVal = clamp((canvasX / W) * 2 - 1, -0.85, 0.85);
+          if (typeof this.ctx.createStereoPanner === 'function') {
+            const p = this.ctx.createStereoPanner();
+            p.pan.value = panVal;
+            return p;
+          }
+          return null;
+        }
+
+        _route(node, panner, wet = 0.4) {
+          let src = node;
+          if (panner) {
+            src.connect(panner);
+            src = panner;
+          }
+          src.connect(this.dryGain);
+          if (wet > 0) {
+            const send = this.ctx.createGain();
+            send.gain.value = wet;
+            src.connect(send);
+            send.connect(this.reverbNode);
+          }
+        }
+
+        _playBellNote(freq, startTime, duration = 1.4, peak = 0.14, panX = W / 2, wet = 0.55) {
+          if (!this.ctx || this.muted) return;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          const g2 = this.ctx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, startTime);
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2.0, startTime);
+          g2.gain.setValueAtTime(0.18, startTime);
+
+          g.gain.setValueAtTime(0.0001, startTime);
+          g.gain.linearRampToValueAtTime(peak, startTime + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc1.connect(g);
+          osc2.connect(g2);
+          g2.connect(g);
+          this._route(g, this._pan(panX), wet);
+
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc1.stop(startTime + duration + 0.05);
+          osc2.stop(startTime + duration + 0.05);
+        }
+
+        playHarpBloom() {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + 0.01;
+          const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((f, i) => {
+            this._playBellNote(f, now + i * 0.055, 1.8, 0.09, lerp(240, 560, i / 7), 0.7);
+          });
+        }
+
+        playCountdownChime(num) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + 0.01;
+          const map = { 3: 392.00, 2: 440.00, 1: 523.25 };
+          const f = map[num] || 523.25;
+          this._playBellNote(f, now, 1.15, 0.16, W / 2, 0.6);
+          this._playBellNote(f * 1.5, now + 0.02, 0.85, 0.06, W / 2, 0.65);
+        }
+
+        playCakeReveal() {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + 0.01;
+          // Warm swelling pad chord
+          [261.63, 329.63, 392.00, 493.88].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = i === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.055, now + 1.1);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+            this._route(g, this._pan(lerp(260, 540, i / 3)), 0.75);
+            osc.connect(g);
+            osc.start(now);
+            osc.stop(now + 2.9);
+          });
+          // Twinkling celesta sparkle cascade
+          [587.33, 659.25, 783.99, 987.77, 1174.66, 1318.51].forEach((f, i) => {
+            this._playBellNote(f, now + 0.15 + i * 0.12, 1.3, 0.075, lerp(180, 620, i / 5), 0.75);
+          });
+        }
+
+        playCandleLight(idx, x) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + 0.005;
+          const pentatonic = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98];
+          this._playBellNote(pentatonic[idx % pentatonic.length], now, 0.9, 0.09, x, 0.6);
+
+          // Gentle flame-catch whoosh
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.pinkBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(650, now);
+          flt.frequency.exponentialRampToValueAtTime(1900, now + 0.12);
+          flt.Q.value = 1.4;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.08, now + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          src.connect(flt);
+          flt.connect(g);
+          this._route(g, this._pan(x), 0.25);
+          src.start(now);
+          src.stop(now + 0.2);
+        }
+
+        startWishCharge() {
+          if (!this._init() || this.muted || this.chargeNodes) return;
+          const now = this.ctx.currentTime;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const oscGain = this.ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(220, now);
+          osc2.frequency.setValueAtTime(330, now);
+          oscGain.gain.setValueAtTime(0.0001, now);
+          oscGain.gain.linearRampToValueAtTime(0.055, now + 0.15);
+
+          osc1.connect(oscGain);
+          osc2.connect(oscGain);
+          this._route(oscGain, null, 0.7);
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = this.pinkBuffer;
+          noise.loop = true;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(340, now);
+          flt.Q.value = 2.0;
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.0001, now);
+          nGain.gain.linearRampToValueAtTime(0.045, now + 0.15);
+
+          noise.connect(flt);
+          flt.connect(nGain);
+          this._route(nGain, null, 0.35);
+
+          osc1.start(now);
+          osc2.start(now);
+          noise.start(now);
+          this.chargeNodes = { osc1, osc2, oscGain, noise, flt, nGain };
+        }
+
+        updateWishCharge(level) {
+          if (!this.chargeNodes || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const c = clamp(level);
+          this.chargeNodes.osc1.frequency.setTargetAtTime(lerp(220, 523.25, c), now, 0.05);
+          this.chargeNodes.osc2.frequency.setTargetAtTime(lerp(330, 783.99, c), now, 0.05);
+          this.chargeNodes.oscGain.gain.setTargetAtTime(lerp(0.045, 0.11, c), now, 0.05);
+          this.chargeNodes.flt.frequency.setTargetAtTime(lerp(360, 1450, c), now, 0.05);
+          this.chargeNodes.nGain.gain.setTargetAtTime(lerp(0.035, 0.095, c), now, 0.05);
+        }
+
+        stopWishCharge() {
+          if (!this.chargeNodes || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const { osc1, osc2, oscGain, noise, nGain } = this.chargeNodes;
+          try {
+            oscGain.gain.cancelScheduledValues(now);
+            oscGain.gain.setTargetAtTime(0.0001, now, 0.04);
+            nGain.gain.cancelScheduledValues(now);
+            nGain.gain.setTargetAtTime(0.0001, now, 0.04);
+            osc1.stop(now + 0.22);
+            osc2.stop(now + 0.22);
+            noise.stop(now + 0.22);
+          } catch (e) {}
+          this.chargeNodes = null;
+        }
+
+        playWindGust(strength) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime;
+          const dur = lerp(0.55, 1.15, clamp(strength));
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.pinkBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(lerp(800, 1600, strength), now);
+          flt.frequency.exponentialRampToValueAtTime(260, now + dur);
+          flt.Q.value = 1.1;
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(lerp(0.16, 0.36, strength), now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          const panner = this._pan(W * 0.2);
+          if (panner) {
+            panner.pan.setValueAtTime(-0.65, now);
+            panner.pan.linearRampToValueAtTime(0.65, now + dur * 0.8);
+          }
+
+          src.connect(flt);
+          flt.connect(g);
+          this._route(g, panner, 0.35);
+          src.start(now);
+          src.stop(now + dur + 0.05);
+        }
+
+        playCandleSnuff(x, delay = 0) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + delay;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.whiteBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'highpass';
+          flt.frequency.setValueAtTime(2400, now);
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.09, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+          src.connect(flt);
+          flt.connect(g);
+          this._route(g, this._pan(x), 0.25);
+          src.start(now);
+          src.stop(now + 0.16);
+        }
+
+        playCakeSlice() {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime + 0.01;
+          // Magical golden shimmer swoosh
+          const notes = [659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
+          notes.forEach((f, i) => {
+            this._playBellNote(f, now + 0.12 + i * 0.065, 1.35, 0.085, lerp(520, 340, i / 5), 0.75);
+          });
+          // Soft airy knife slice
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.pinkBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(1600, now + 0.38);
+          flt.frequency.exponentialRampToValueAtTime(520, now + 0.95);
+          flt.Q.value = 1.6;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now + 0.38);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.50);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+          src.connect(flt);
+          flt.connect(g);
+          this._route(g, this._pan(430), 0.35);
+          src.start(now + 0.36);
+          src.stop(now + 1.05);
+        }
+
+        playPartyPopper() {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const og = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+          og.gain.setValueAtTime(0.28, now);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          osc.connect(og);
+          this._route(og, null, 0.25);
+          osc.start(now);
+          osc.stop(now + 0.2);
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.whiteBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.value = 1400;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.2, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          src.connect(flt);
+          flt.connect(g);
+          this._route(g, null, 0.4);
+          src.start(now);
+          src.stop(now + 0.27);
+        }
+
+        playFireworkLaunch(x) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420 + Math.random() * 160, now);
+          osc.frequency.exponentialRampToValueAtTime(1400 + Math.random() * 450, now + 0.5);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.032, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+          osc.connect(g);
+          this._route(g, this._pan(x), 0.35);
+          osc.start(now);
+          osc.stop(now + 0.58);
+        }
+
+        playFireworkBoom(x, scale = 1.0) {
+          if (!this._init() || this.muted) return;
+          const now = this.ctx.currentTime;
+          const s = clamp(scale, 0.4, 1.25);
+          // Sub-bass boom
+          const osc = this.ctx.createOscillator();
+          const og = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(115, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.42);
+          og.gain.setValueAtTime(0.22 * s, now);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+          osc.connect(og);
+          this._route(og, this._pan(x), 0.35);
+          osc.start(now);
+          osc.stop(now + 0.48);
+
+          // Crackle burst tail
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.pinkBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(1250, now);
+          flt.frequency.exponentialRampToValueAtTime(380, now + 0.75);
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.18 * s, now);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+          src.connect(flt);
+          flt.connect(ng);
+          this._route(ng, this._pan(x), 0.55);
+          src.start(now);
+          src.stop(now + 0.85);
+        }
+
+        startHappyBirthdayMusic() {
+          if (!this._init() || this.muted || this.musicPlaying) return;
+          this.musicPlaying = true;
+          this.musicStep = 0;
+
+          // Melody in C major: [freq, beats, bassFreq]
+          const melody = [
+            [392.00, 0.75, 130.81], [392.00, 0.25, 0], [440.00, 1.0, 0], [392.00, 1.0, 0],
+            [523.25, 1.0, 196.00],  [493.88, 2.0, 0],
+            [392.00, 0.75, 196.00], [392.00, 0.25, 0], [440.00, 1.0, 0], [392.00, 1.0, 0],
+            [587.33, 1.0, 130.81],  [523.25, 2.0, 0],
+            [392.00, 0.75, 130.81], [392.00, 0.25, 0], [783.99, 1.0, 0], [659.25, 1.0, 0],
+            [523.25, 1.0, 174.61],  [493.88, 1.0, 0],  [440.00, 1.8, 0],
+            [698.46, 0.75, 174.61], [698.46, 0.25, 0], [659.25, 1.0, 130.81], [523.25, 1.0, 0],
+            [587.33, 1.0, 196.00],  [523.25, 2.4, 130.81]
+          ];
+          const beatMs = 430;
+
+          const scheduleNext = () => {
+            if (!this.musicPlaying) return;
+            if (!this.muted && this.ctx && this.ctx.state === 'running') {
+              const [freq, beats, bass] = melody[this.musicStep % melody.length];
+              const now = this.ctx.currentTime + 0.02;
+              this._playBellNote(freq, now, Math.max(0.85, beats * 0.65), 0.11, lerp(300, 500, Math.random()), 0.65);
+
+              if (bass > 0) {
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(bass, now);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.linearRampToValueAtTime(0.06, now + 0.12);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+                osc.connect(g);
+                this._route(g, null, 0.6);
+                osc.start(now);
+                osc.stop(now + 1.85);
+              }
+              this.musicStep++;
+              this.musicTimer = setTimeout(scheduleNext, beats * beatMs);
+            } else {
+              this.musicTimer = setTimeout(scheduleNext, 300);
+            }
+          };
+
+          this.musicTimer = setTimeout(scheduleNext, 450);
+        }
+
+        stopHappyBirthdayMusic() {
+          this.musicPlaying = false;
+          if (this.musicTimer) {
+            clearTimeout(this.musicTimer);
+            this.musicTimer = null;
+          }
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      /* ======================================================================
+       * 4. PROCEDURAL SPRITES, SKY, VOLUMETRIC BEAM & VIGNETTE (make_a_wish.py)
+       * ====================================================================== */
+      function makeRadialGlow(rx, ry, color, power = 2.0) {
+        const w = Math.max(2, Math.round(rx * 2));
+        const h = Math.max(2, Math.round(ry * 2));
+        const c = makeOffscreen(w, h);
+        const g = c.getContext('2d');
+        const img = g.createImageData(w, h);
+        const data = img.data;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        for (let y = 0; y < h; y++) {
+          const ny = (y + 0.5 - cy) / ry;
+          for (let x = 0; x < w; x++) {
+            const nx = (x + 0.5 - cx) / rx;
+            const d = Math.sqrt(nx * nx + ny * ny);
+            const f = Math.pow(clamp(1.0 - d), power);
+            const idx = (y * w + x) * 4;
+            data[idx]     = Math.round(color[0] * f);
+            data[idx + 1] = Math.round(color[1] * f);
+            data[idx + 2] = Math.round(color[2] * f);
+            data[idx + 3] = Math.round(255 * f);
+          }
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      class SparkBank {
+        constructor() {
+          this.cache = new Map();
+        }
+        get(name, r) {
+          const rad = Math.max(2, Math.round(r));
+          const key = `${name}_${rad}`;
+          let spr = this.cache.get(key);
+          if (!spr) {
+            spr = makeRadialGlow(rad, rad, SPARK_COLORS[name] || SPARK_COLORS.gold, 2.0);
+            this.cache.set(key, spr);
+          }
+          return spr;
+        }
+      }
+
+      function makePuff(size) {
+        const c = makeOffscreen(size, size);
+        const g = c.getContext('2d');
+        const img = g.createImageData(size, size);
+        const data = img.data;
+        const half = size / 2;
+        for (let y = 0; y < size; y++) {
+          const ny = (y + 0.5 - half) / half;
+          for (let x = 0; x < size; x++) {
+            const nx = (x + 0.5 - half) / half;
+            const d = Math.sqrt(nx * nx + ny * ny);
+            const a = Math.pow(clamp(1 - d), 1.4);
+            const idx = (y * size + x) * 4;
+            data[idx] = 214;
+            data[idx + 1] = 214;
+            data[idx + 2] = 228;
+            data[idx + 3] = Math.round(a * 255);
+          }
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      function buildBeam(w = 520, h = 720) {
+        const c = makeOffscreen(w, h);
+        const g = c.getContext('2d');
+        const img = g.createImageData(w, h);
+        const data = img.data;
+
+        for (let y = 0; y < h; y++) {
+          const ys = y / h;
+          const hw = 40 + 210 * ys;
+          const along = (0.25 + 0.75 * Math.pow(ys, 0.8)) * clamp(1 - Math.pow(ys, 5));
+          for (let x = 0; x < w; x++) {
+            const xs = x - w / 2 + 0.5;
+            const prof = Math.exp(-Math.pow(xs / hw, 2) * 2.6);
+            const f = prof * along * 0.55;
+            const idx = (y * w + x) * 4;
+            data[idx]     = Math.round(255 * f);
+            data[idx + 1] = Math.round(226 * f);
+            data[idx + 2] = Math.round(160 * f);
+            data[idx + 3] = Math.round(255 * clamp(f * 1.35));
+          }
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      function buildBackground() {
+        const c = makeOffscreen(W, H);
+        const g = c.getContext('2d');
+        const grad = g.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0.0, 'rgb(5, 8, 26)');
+        grad.addColorStop(0.55, 'rgb(13, 21, 60)');
+        grad.addColorStop(1.0, 'rgb(3, 5, 15)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, W, H);
+
+        // Soft radial midnight glow at (400, 590)
+        const rg = g.createRadialGradient(400, 590, 0, 400, 590, 520);
+        rg.addColorStop(0.0, 'rgba(18, 32, 78, 0.55)');
+        rg.addColorStop(0.55, 'rgba(14, 26, 66, 0.2)');
+        rg.addColorStop(1.0, 'rgba(5, 8, 26, 0)');
+        g.fillStyle = rg;
+        g.fillRect(0, 0, W, H);
+
+        // 180 seeded stars
+        const rng = mulberry32(3);
+        const twinkleStars = [];
+        for (let i = 0; i < 180; i++) {
+          const x = Math.floor(1 + rng() * (W - 2));
+          const y = Math.floor(1 + rng() * (H * 0.65));
+          const b = 25 + rng() * 75;
+          const halo = rng() < 0.2;
+          g.fillStyle = `rgba(${Math.round(b * 2.1)}, ${Math.round(b * 2.2)}, ${Math.round(b * 2.4)}, 0.85)`;
+          g.fillRect(x, y, 1.5, 1.5);
+          if (halo) {
+            g.fillStyle = `rgba(${Math.round(b * 1.8)}, ${Math.round(b * 1.9)}, ${Math.round(b * 2.1)}, 0.35)`;
+            g.fillRect(x - 1.5, y, 4.5, 1);
+            g.fillRect(x, y - 1.5, 1, 4.5);
+          }
+          if (i % 3 === 0) {
+            twinkleStars.push({
+              x, y,
+              b: b / 100,
+              halo,
+              speed: 1.2 + rng() * 2.6,
+              phase: rng() * Math.PI * 2
+            });
+          }
+        }
+        return { canvas: c, twinkleStars };
+      }
+
+      function buildVignette() {
+        const w = W / 2;
+        const h = H / 2;
+        const c = makeOffscreen(w, h);
+        const g = c.getContext('2d');
+        const img = g.createImageData(w, h);
+        const data = img.data;
+        for (let y = 0; y < h; y++) {
+          const ny = (y + 0.5 - h / 2) / (h / 2);
+          for (let x = 0; x < w; x++) {
+            const nx = (x + 0.5 - w / 2) / (w / 2);
+            const r = Math.sqrt(nx * nx * 0.85 + ny * ny * 0.85);
+            const dark = 0.62 * Math.pow(clamp(r / 1.15), 2.2);
+            const idx = (y * w + x) * 4;
+            data[idx] = 0;
+            data[idx + 1] = 0;
+            data[idx + 2] = 0;
+            data[idx + 3] = Math.round(dark * 255);
+          }
+        }
+        g.putImageData(img, 0, 0);
+        return c;
+      }
+
+      /* ======================================================================
+       * 5. NINE DEPTH-SORTED STRIPED CANDLES & 2x SUPERSAMPLED CAKE (make_a_wish.py)
+       * ====================================================================== */
+      const CANDLE_LAYOUT = (() => {
+        const cx = 280;
+        const ty = 241;
+        const pts = [];
+        // Back arc of 4 candles
+        for (let i = 0; i < 4; i++) {
+          const ang = lerp(Math.PI * 1.16, Math.PI * 1.84, i / 3);
+          pts.push({
+            x: cx + Math.cos(ang) * 76,
+            y: ty + Math.sin(ang) * 14.5,
+            kind: i % 3
+          });
+        }
+        // Front arc of 5 candles
+        for (let i = 0; i < 5; i++) {
+          const ang = lerp(Math.PI * 0.14, Math.PI * 0.86, i / 4);
+          pts.push({
+            x: cx + Math.cos(ang) * 86,
+            y: ty + Math.sin(ang) * 16.5,
+            kind: (i + 1) % 3
+          });
+        }
+        // Painter's sort back-to-front by y
+        pts.sort((a, b) => a.y - b.y);
+        return pts;
+      })();
+
+      function buildCake(candlePos) {
+        const K = 2;
+        const hi = makeOffscreen(CW * K, CH * K);
+        const S = hi.getContext('2d');
+        const rnd = mulberry32(21);
+        const randRange = (a, b) => a + rnd() * (b - a);
+        const cx = 280;
+        const P = (v) => v * K;
+
+        function ell(x, y, rx, ry, col, width = 0) {
+          S.beginPath();
+          S.ellipse(P(x), P(y), Math.max(1, P(rx)), Math.max(1, P(ry)), 0, 0, Math.PI * 2);
+          if (width > 0) {
+            S.strokeStyle = rgbStr(col);
+            S.lineWidth = P(width);
+            S.stroke();
+          } else {
+            S.fillStyle = rgbStr(col);
+            S.fill();
+          }
+        }
+
+        function slices(x, rx, ya, yb, ry, color, k = 1.0) {
+          const xStart = Math.floor(P(x - rx));
+          const xEnd = Math.ceil(P(x + rx));
+          for (let X = xStart; X < xEnd; X++) {
+            const nx = (X + 0.5 - x * K) / (rx * K);
+            if (Math.abs(nx) >= 1.0) continue;
+            const e = Math.sqrt(1 - nx * nx) * ry;
+            S.fillStyle = rgbStr(scaleCol(color, shade(nx) * k));
+            S.fillRect(X, P(ya + e), 1.35, P(yb - ya) + 1);
+          }
+        }
+
+        function pearl(x, y, r, k = 1.0) {
+          ell(x, y + 0.5, r, r, scaleCol([140, 108, 52], k));
+          ell(x, y, r * 0.92, r * 0.92, scaleCol([238, 212, 152], k));
+          ell(x - r * 0.28, y - r * 0.3, r * 0.34, r * 0.28, [255, 251, 238]);
+        }
+
+        function rosette(x, y, r, k) {
+          ell(x, y + 0.7, r, r * 0.85, scaleCol([190, 172, 140], k));
+          ell(x, y, r * 0.96, r * 0.86, scaleCol([253, 249, 238], k));
+          S.save();
+          S.strokeStyle = rgbStr(scaleCol([205, 188, 156], k));
+          S.lineWidth = P(0.95);
+          S.beginPath();
+          S.ellipse(P(x), P(y), P(r * 0.55), P(r * 0.45), 0, 0.4, 4.4);
+          S.stroke();
+          S.restore();
+          ell(x - r * 0.25, y - r * 0.3, r * 0.26, r * 0.2, [255, 255, 252]);
+        }
+
+        function drips(x, rx, yt, ry, lo, hiL, color) {
+          let xx = x - rx + 14;
+          while (xx < x + rx - 12) {
+            const nx = (xx - x) / rx;
+            const e = Math.sqrt(Math.max(0.0, 1 - nx * nx)) * ry;
+            const L = randRange(lo, hiL);
+            const wd = randRange(10, 15);
+            const col = scaleCol(color, shade(nx) * 0.98);
+            const ye = yt + e;
+            S.fillStyle = rgbStr(col);
+            S.fillRect(P(xx - wd / 2), P(ye - 2), P(wd), P(L + 2));
+            S.beginPath();
+            S.arc(P(xx), P(ye + L), P(wd / 2), 0, Math.PI * 2);
+            S.fill();
+
+            S.strokeStyle = rgbStr(scaleCol([255, 255, 250], shade(nx)));
+            S.lineWidth = P(1.2);
+            S.lineCap = 'round';
+            S.beginPath();
+            S.moveTo(P(xx - wd * 0.18), P(ye + 2));
+            S.lineTo(P(xx - wd * 0.18), P(ye + L - 1));
+            S.stroke();
+            xx += randRange(17, 26);
+          }
+        }
+
+        function flakes(x, rx, ya, yb, ry, n, gold) {
+          for (let i = 0; i < n; i++) {
+            const nx = randRange(-0.88, 0.88);
+            const e = Math.sqrt(1 - nx * nx) * ry;
+            const px = x + rx * nx;
+            const py = randRange(ya, yb) + e;
+            const r = randRange(1.6, 3.4);
+            S.fillStyle = rgbStr(scaleCol(gold, shade(nx) * randRange(0.85, 1.1)));
+            S.beginPath();
+            for (let j = 0; j < 6; j++) {
+              const a = (j / 6) * Math.PI * 2;
+              const rxp = P(px + Math.cos(a) * r * randRange(0.5, 1.2));
+              const ryp = P(py + Math.sin(a) * r * randRange(0.5, 1.2));
+              if (j === 0) S.moveTo(rxp, ryp);
+              else S.lineTo(rxp, ryp);
+            }
+            S.closePath();
+            S.fill();
+          }
+        }
+
+        // --- Plate / Golden Stand ---
+        ell(cx, 466, 270, 45, [84, 62, 26]);
+        ell(cx, 456, 270, 45, [228, 196, 128]);
+        ell(cx, 456, 254, 40, [206, 172, 98]);
+        ell(cx, 454, 238, 36, [240, 220, 172]);
+        ell(cx, 456, 270, 45, [255, 236, 178], 1.5);
+
+        // Soft shadow on plate
+        S.save();
+        S.translate(P(cx), P(454));
+        S.scale(1, 46 / 214);
+        const shdGrad = S.createRadialGradient(0, 0, 0, 0, 0, P(214));
+        shdGrad.addColorStop(0.0, 'rgba(38, 26, 10, 0.58)');
+        shdGrad.addColorStop(0.75, 'rgba(38, 26, 10, 0.22)');
+        shdGrad.addColorStop(1.0, 'rgba(38, 26, 10, 0)');
+        S.fillStyle = shdGrad;
+        S.beginPath();
+        S.arc(0, 0, P(214), 0, Math.PI * 2);
+        S.fill();
+        S.restore();
+
+        // --- Bottom Tier ---
+        const bx = 190, bry = 38, byt = 336, byb = 446;
+        slices(cx, bx, byt, byb, bry, CREAM);
+        // Navy satin ribbon with gold trim & highlight
+        slices(cx, bx, byb - 60, byb - 24, bry, NAVY);
+        slices(cx, bx, byb - 52, byb - 50, bry, [44, 60, 128]);
+        slices(cx, bx, byb - 62, byb - 59, bry, GL);
+        slices(cx, bx, byb - 25, byb - 22, bry, GL);
+        slices(cx, bx, byb - 62, byb - 61, bry, GLH);
+        for (let a = -78; a <= 78.1; a += 7.5) {
+          const rad = (a * Math.PI) / 180;
+          const px = cx + bx * Math.sin(rad);
+          const py = byb - 42 + Math.cos(rad) * bry;
+          const s = shade(Math.sin(rad));
+          ell(px, py, 2.2, 2.2, scaleCol(GLH, s));
+          ell(px - 0.5, py - 0.6, 0.8, 0.8, scaleCol([255, 250, 225], s));
+        }
+        flakes(cx, bx, byb - 20, byb - 9, bry, 12, GL);
+        for (let a = -86; a <= 86.1; a += 4.8) {
+          const rad = (a * Math.PI) / 180;
+          pearl(cx + bx * Math.sin(rad), byb + Math.cos(rad) * bry - 3.5, 3.3, shade(Math.sin(rad)));
+        }
+        drips(cx, bx, byt, bry, 12, 36, FROST);
+        ell(cx, byt, bx, bry, scaleCol(FROST, 0.93));
+        ell(cx, byt + 0.8, bx - 4, bry - 1.8, FROST);
+        ell(cx - 14, byt - 1, bx * 0.78, bry * 0.55, [255, 253, 246]);
+        ell(cx, byt, bx, bry, [255, 255, 250], 1);
+
+        function rosetteRing(front) {
+          for (let a = 0; a < 360; a += 9) {
+            const rad = (a * Math.PI) / 180;
+            const sx = Math.cos(rad), sy = Math.sin(rad);
+            if ((sy >= 0) !== front) continue;
+            rosette(cx + 162 * sx, byt + 32 * sy, 6.2, shade(sx));
+          }
+        }
+        rosetteRing(false);
+
+        // --- Top Tier ---
+        const tx = 125, try_ = 25, tyt = 241, tyb = 336;
+        slices(cx, tx, tyt, tyb, try_, CREAM2);
+        flakes(cx, tx, tyt + 62, tyb - 12, try_, 16, GL);
+        // Catenary pearl swags
+        const pts = [];
+        for (let i = 0; i < 7; i++) {
+          const a = lerp(-70, 70, i / 6);
+          const rad = (a * Math.PI) / 180;
+          pts.push([cx + tx * Math.sin(rad), tyt + 44 + Math.cos(rad) * try_, Math.sin(rad)]);
+        }
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [x1, y1, n1] = pts[i];
+          const [x2, y2, n2] = pts[i + 1];
+          for (let j = 1; j < 6; j++) {
+            const u = j / 6;
+            pearl(lerp(x1, x2, u), lerp(y1, y2, u) + 13 * Math.sin(Math.PI * u), 2.1, shade(lerp(n1, n2, u)));
+          }
+        }
+        for (const [x1, y1, n1] of pts) pearl(x1, y1, 3.2, shade(n1));
+        for (let a = -86; a <= 86.1; a += 6.0) {
+          const rad = (a * Math.PI) / 180;
+          pearl(cx + tx * Math.sin(rad), tyb + Math.cos(rad) * try_ - 3.3, 3.0, shade(Math.sin(rad)));
+        }
+        drips(cx, tx, tyt, try_, 10, 30, FROST);
+        ell(cx, tyt, tx, try_, scaleCol(FROST, 0.93));
+        ell(cx, tyt + 0.8, tx - 4, try_ - 1.6, FROST);
+        ell(cx - 12, tyt - 1, tx * 0.74, try_ * 0.55, [255, 253, 246]);
+        ell(cx, tyt, tx, try_, [255, 255, 250], 1);
+
+        for (let a = 0; a < 360; a += 9) {
+          const rad = (a * Math.PI) / 180;
+          pearl(cx + 112 * Math.cos(rad), tyt + 22 * Math.sin(rad), 3.0, 0.95);
+        }
+        // Gold dust on top face
+        for (let i = 0; i < 26; i++) {
+          const a = randRange(0, Math.PI * 2);
+          const r = Math.sqrt(rnd()) * 0.8;
+          ell(cx + tx * r * Math.cos(a), tyt + try_ * r * Math.sin(a), randRange(0.5, 1.1), randRange(0.5, 1.1), [230, 196, 112]);
+        }
+        // Candle contact shadows
+        for (const c of candlePos) {
+          S.fillStyle = 'rgba(120, 95, 50, 0.42)';
+          S.beginPath();
+          S.ellipse(P(c.x), P(c.y), P(12), P(5), 0, 0, Math.PI * 2);
+          S.fill();
+        }
+        rosetteRing(true);
+
+        // Downsample 2x -> 1x smoothly
+        const out = makeOffscreen(CW, CH);
+        const og = out.getContext('2d');
+        og.imageSmoothingEnabled = true;
+        og.imageSmoothingQuality = 'high';
+        og.drawImage(hi, 0, 0, CW, CH);
+        return out;
+      }
+
+      function buildCandleSprite(kind) {
+        const K = 3;
+        const cw = 9, ch = 58;
+        const SW = 18, SH = 72;
+        const ox = 9, by = 65;
+        const hi = makeOffscreen(SW * K, SH * K);
+        const S = hi.getContext('2d');
+        const P = (v) => v * K;
+
+        const bodies  = [[250, 243, 226], [234, 208, 144], [24, 34, 84]];
+        const stripes = [[214, 178, 96],  [252, 244, 226], [214, 178, 96]];
+        const body = bodies[kind];
+        const st   = stripes[kind];
+
+        for (let X = Math.floor(P(ox - cw / 2)); X < Math.ceil(P(ox + cw / 2)); X++) {
+          const nx = (X + 0.5 - ox * K) / ((cw / 2) * K);
+          S.fillStyle = rgbStr(scaleCol(body, shade(nx)));
+          S.fillRect(X, P(by - ch), 1.3, P(ch));
+        }
+
+        // Bottom rounded rim
+        S.fillStyle = rgbStr(scaleCol(body, 0.7));
+        S.beginPath();
+        S.ellipse(P(ox), P(by), P(cw / 2), P(1.6), 0, 0, Math.PI * 2);
+        S.fill();
+
+        // Spiral diagonal stripes
+        for (let yy = -6; yy < ch; yy += 9) {
+          const y0 = by - ch + yy;
+          for (let X = Math.floor(P(ox - cw / 2)); X < Math.ceil(P(ox + cw / 2)); X++) {
+            const nx = (X + 0.5 - ox * K) / ((cw / 2) * K);
+            const yl = y0 + (nx + 1) * 0.5 * 4.5;
+            if (yl >= by - ch + 1 && yl <= by - 1) {
+              S.fillStyle = rgbStr(scaleCol(st, shade(nx)));
+              S.fillRect(X, P(yl), 1.3, P(1.2));
+            }
+          }
+        }
+
+        // Top wax cap & recessed cup
+        S.fillStyle = rgbStr(scaleCol(body, 1.08));
+        S.beginPath();
+        S.ellipse(P(ox), P(by - ch), P(cw / 2), P(1.6), 0, 0, Math.PI * 2);
+        S.fill();
+
+        S.fillStyle = rgbStr(scaleCol(body, 0.55));
+        S.beginPath();
+        S.ellipse(P(ox), P(by - ch), P(2.4), P(0.7), 0, 0, Math.PI * 2);
+        S.fill();
+
+        // Wick
+        S.strokeStyle = 'rgb(36, 28, 26)';
+        S.lineWidth = P(1.2);
+        S.lineCap = 'round';
+        S.beginPath();
+        S.moveTo(P(ox), P(by - ch));
+        S.lineTo(P(ox + 0.4), P(by - ch - 4.5));
+        S.stroke();
+
+        const out = makeOffscreen(SW, SH);
+        const og = out.getContext('2d');
+        og.imageSmoothingEnabled = true;
+        og.imageSmoothingQuality = 'high';
+        og.drawImage(hi, 0, 0, SW, SH);
+        return out;
+      }
+
+      /* ======================================================================
+       * 6. PROCEDURAL GOLD-GRADIENT LetterLine (from make_a_wish.py) & GLYPHS
+       * ====================================================================== */
+      function renderGoldGlyph(char, fontSize, fontFamily = FONT_CINZEL) {
+        const fontStr = `700 ${fontSize}px ${fontFamily}`;
+        const tmp = makeOffscreen(4, 4).getContext('2d');
+        tmp.font = fontStr;
+        const m = tmp.measureText(char);
+        const w = Math.ceil(Math.max(m.width, fontSize * 0.35)) + 20;
+        const h = Math.ceil(fontSize * 1.45);
+
+        const c = makeOffscreen(w, h);
+        const g = c.getContext('2d');
+        g.font = fontStr;
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+
+        g.fillStyle = '#ffffff';
+        g.fillText(char, w / 2, h / 2);
+
+        g.globalCompositeOperation = 'source-in';
+        const grad = g.createLinearGradient(0, h * 0.2, 0, h * 0.82);
+        grad.addColorStop(0.0, '#fff6d6');
+        grad.addColorStop(0.5, '#eecb7a');
+        grad.addColorStop(1.0, '#b08638');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, w, h);
+
+        return { canvas: c, advance: m.width, w, h };
+      }
+
+      class LetterLine {
+        constructor(text, fontSize, spacing, fontFamily = FONT_CINZEL) {
+          this.letters = [];
+          let x = 0;
+          const tmp = makeOffscreen(4, 4).getContext('2d');
+          tmp.font = `700 ${fontSize}px ${fontFamily}`;
+          for (const ch of text) {
+            const adv = tmp.measureText(ch).width;
+            if (ch === ' ') {
+              this.letters.push({ glyph: null, x, w: adv });
+            } else {
+              const glyph = renderGoldGlyph(ch, fontSize, fontFamily);
+              this.letters.push({ glyph, x, w: glyph.advance });
+            }
+            x += adv + spacing;
+          }
+          this.width = x - spacing;
+        }
+
+        draw(ctx, cx, cy, t, alpha = 1.0, waveT = null, stagger = 0.07) {
+          const x0 = cx - this.width / 2;
+          for (let i = 0; i < this.letters.length; i++) {
+            const { glyph, x, w } = this.letters[i];
+            if (!glyph) continue;
+            const lt = (t - i * stagger) / 0.8;
+            if (lt <= 0) continue;
+            const e = easeOutCubic(lt);
+            const a = clamp(lt * 1.8) * alpha;
+            if (a <= 0.01) continue;
+
+            let yo = (1 - e) * 60;
+            if (waveT !== null) {
+              yo += Math.sin(waveT * 2.0 + i * 0.55) * 3.0;
+            }
+            const sc = lt < 1.0 ? lerp(1.5, 1.0, easeOutBack(lt)) : 1.0;
+
+            ctx.save();
+            ctx.globalAlpha = clamp(a);
+            ctx.translate(x0 + x + w / 2, cy + yo);
+            ctx.scale(sc, sc);
+            ctx.shadowColor = 'rgba(251, 191, 36, 0.38)';
+            ctx.shadowBlur = 16;
+            ctx.drawImage(glyph.canvas, -glyph.w / 2, -glyph.h / 2);
+            ctx.restore();
+          }
+        }
+      }
+
+      /* ======================================================================
+       * 7. PROCEDURAL CAKE CUTTING VISUALS (Cutaway Cavity + Detached Slice + Knife)
+       * ====================================================================== */
+      function drawSlicedCakeEffect(ctx, sliceProgress) {
+        if (sliceProgress <= 0.005) return;
+        const p = easeOutCubic(sliceProgress);
+
+        const cx = CAKE_X0 + 280; // 400
+        const topY = state.cakeY + 336;
+        const botY = state.cakeY + 446;
+
+        // 1. Cutaway interior cavity inside bottom tier
+        ctx.save();
+        ctx.globalAlpha = clamp(p * 1.4);
+
+        ctx.beginPath();
+        ctx.moveTo(cx + 8, topY + 24);
+        ctx.lineTo(cx + 122, topY + 22);
+        ctx.lineTo(cx + 122, botY + 22);
+        ctx.lineTo(cx + 8, botY + 34);
+        ctx.closePath();
+
+        const cavGrad = ctx.createLinearGradient(cx + 8, topY + 24, cx + 122, botY + 28);
+        cavGrad.addColorStop(0.0, '#4a2e1b');
+        cavGrad.addColorStop(0.5, '#2b1a18');
+        cavGrad.addColorStop(1.0, '#180e14');
+        ctx.fillStyle = cavGrad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.clip();
+        [0.22, 0.44, 0.66, 0.84].forEach((f, idx) => {
+          const ly = lerp(topY + 26, botY + 26, f);
+          ctx.strokeStyle = idx % 2 === 0 ? 'rgba(245, 224, 180, 0.35)' : 'rgba(139, 92, 246, 0.38)';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(cx + 6, ly + 8);
+          ctx.lineTo(cx + 126, ly - 2);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.strokeStyle = 'rgba(248, 226, 158, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + 8, topY + 24);
+        ctx.lineTo(cx + 8, botY + 34);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Detached 3D triangular cake wedge gliding outward
+        const dx = p * 84;
+        const dy = p * 30;
+        const rot = p * 0.075;
+
+        ctx.save();
+        ctx.translate(cx + 14 + dx, topY + 28 + dy);
+        ctx.rotate(rot);
+
+        // Soft drop shadow on platter beneath gliding slice
+        ctx.fillStyle = `rgba(10, 8, 20, ${0.42 * p})`;
+        ctx.beginPath();
+        ctx.ellipse(54, 118, 66, 16, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Exposed left cutaway face (sponge + cream + berry-navy layers)
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(106, -4);
+        ctx.lineTo(106, 98);
+        ctx.lineTo(0, 108);
+        ctx.closePath();
+
+        const spongeGrad = ctx.createLinearGradient(0, 0, 0, 108);
+        spongeGrad.addColorStop(0.0, '#fdf5e2');
+        spongeGrad.addColorStop(0.18, '#f0d8a8');
+        spongeGrad.addColorStop(0.32, '#e8c78a');
+        spongeGrad.addColorStop(0.42, '#5b21b6');
+        spongeGrad.addColorStop(0.50, '#fdf9ee');
+        spongeGrad.addColorStop(0.68, '#edd29c');
+        spongeGrad.addColorStop(0.78, '#4c1d95');
+        spongeGrad.addColorStop(0.86, '#fdf9ee');
+        spongeGrad.addColorStop(1.0, '#dfc084');
+        ctx.fillStyle = spongeGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Outer frosted crust on right edge of slice
+        ctx.beginPath();
+        ctx.moveTo(106, -4);
+        ctx.quadraticCurveTo(126, 4, 128, 16);
+        ctx.lineTo(128, 92);
+        ctx.quadraticCurveTo(122, 102, 106, 98);
+        ctx.closePath();
+        const crustGrad = ctx.createLinearGradient(106, 0, 128, 0);
+        crustGrad.addColorStop(0, '#eee0c4');
+        crustGrad.addColorStop(1, '#cbb68e');
+        ctx.fillStyle = crustGrad;
+        ctx.fill();
+
+        // Navy satin ribbon band on slice outer edge
+        ctx.fillStyle = '#142058';
+        ctx.fillRect(106, 48, 22, 28);
+        ctx.fillStyle = '#d6b260';
+        ctx.fillRect(106, 46, 22, 3);
+        ctx.fillRect(106, 75, 22, 3);
+
+        // Top glossy frosting wedge
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(106, -4);
+        ctx.quadraticCurveTo(128, 3, 114, 18);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#fdf9ee';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.6)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Gold pearl accent on top of slice
+        ctx.fillStyle = '#f8e29e';
+        ctx.beginPath();
+        ctx.arc(96, 5, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawMagicalKnife(ctx, cutAnimT) {
+        if (cutAnimT <= 0 || cutAnimT >= 1.55) return;
+
+        let kx, ky, rot, alpha;
+        const cx = CAKE_X0 + 280; // 400
+        const cakeTop = state.cakeY + 305;
+
+        if (cutAnimT < 0.42) {
+          const u = easeOutCubic(cutAnimT / 0.42);
+          kx = lerp(cx + 210, cx + 66, u);
+          ky = lerp(cakeTop - 95, cakeTop - 8, u);
+          rot = lerp(-0.55, -0.26, u);
+          alpha = clamp(u * 1.5);
+        } else if (cutAnimT < 1.05) {
+          const u = easeInOutCubic((cutAnimT - 0.42) / 0.63);
+          kx = lerp(cx + 66, cx + 32, u);
+          ky = lerp(cakeTop - 8, cakeTop + 148, u);
+          rot = lerp(-0.26, -0.06, u);
+          alpha = 1.0;
+        } else {
+          const u = (cutAnimT - 1.05) / 0.5;
+          kx = lerp(cx + 32, cx + 95, u);
+          ky = lerp(cakeTop + 148, cakeTop + 115, u);
+          rot = lerp(-0.06, 0.14, u);
+          alpha = clamp(1 - u);
+        }
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(kx, ky);
+        ctx.rotate(rot);
+
+        const bladeGrad = ctx.createLinearGradient(-110, 0, 20, 0);
+        bladeGrad.addColorStop(0.0, '#ffffff');
+        bladeGrad.addColorStop(0.55, '#fde047');
+        bladeGrad.addColorStop(1.0, '#e9d5ff');
+
+        ctx.shadowColor = 'rgba(251, 191, 36, 0.85)';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = bladeGrad;
+        ctx.beginPath();
+        ctx.moveTo(-108, 4);
+        ctx.quadraticCurveTo(-55, -14, 18, -8);
+        ctx.lineTo(15, 8);
+        ctx.quadraticCurveTo(-50, 12, -108, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(-98, 2);
+        ctx.quadraticCurveTo(-45, -7, 14, -4);
+        ctx.stroke();
+
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#581c87';
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.2;
+        drawRoundedRectPath(ctx, 16, -9, 54, 18, 9);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(36, 0, 3.2, 0, Math.PI * 2);
+        ctx.arc(54, 0, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      /* ======================================================================
+       * 8. PARTICLE SYSTEMS (Ambient Motes & Additive Sparks)
+       * ====================================================================== */
+      class Motes {
+        constructor(n) {
+          this.items = [];
+          for (let i = 0; i < n; i++) {
+            this.items.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              vx: lerp(-8, 8, Math.random()),
+              vy: lerp(-24, -6, Math.random()),
+              ph: Math.random() * Math.PI * 2,
+              tw: lerp(0.8, 2.4, Math.random()),
+              sz: [2, 2, 3, 3, 4][Math.floor(Math.random() * 5)]
+            });
+          }
+        }
+        update(dt, t, wind) {
+          for (const m of this.items) {
+            m.x = (m.x + (m.vx + Math.sin(t * 0.6 + m.ph) * 10 + wind * 75) * dt + W) % W;
+            m.y = (m.y + m.vy * dt + H) % H;
+          }
+        }
+        draw(ctx, bank, t, k) {
+          if (k <= 0.01) return;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (const m of this.items) {
+            const br = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * m.tw + m.ph))) * k;
+            if (br <= 0.04) continue;
+            const spr = bank.get('gold', m.sz * 2);
+            ctx.globalAlpha = clamp(br * 0.9);
+            ctx.drawImage(spr, m.x - spr.width / 2, m.y - spr.height / 2);
+          }
+          ctx.restore();
+        }
+      }
+
+      class Sparks {
+        constructor() {
+          this.items = [];
+        }
+        clear() {
+          this.items.length = 0;
+        }
+        burst(x, y, count, opts = {}) {
+          const {
+            speedMin = 40,
+            speedMax = 210,
+            lifeMin = 0.55,
+            lifeMax = 1.35,
+            gravity = 120,
+            drag = 0.96,
+            sizeMin = 3,
+            sizeMax = 6,
+            colors = ['gold', 'white', 'champ'],
+            trail = false,
+            upBias = 0
+          } = opts;
+          for (let i = 0; i < count; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = lerp(speedMin, speedMax, Math.pow(Math.random(), 0.7));
+            this.items.push({
+              x, y, px: x, py: y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - upBias,
+              age: 0,
+              life: lerp(lifeMin, lifeMax, Math.random()),
+              gravity, drag,
+              r: lerp(sizeMin, sizeMax, Math.random()),
+              color: colors[Math.floor(Math.random() * colors.length)],
+              trail,
+              twinkle: Math.random() * Math.PI * 2
+            });
+          }
+        }
+        update(dt, wind = 0) {
+          for (let i = this.items.length - 1; i >= 0; i--) {
+            const s = this.items[i];
+            s.age += dt;
+            if (s.age >= s.life) {
+              this.items.splice(i, 1);
+              continue;
+            }
+            s.px = s.x; s.py = s.y;
+            const dFactor = Math.pow(s.drag, dt * 60);
+            s.vx = s.vx * dFactor + wind * 25 * dt;
+            s.vy = s.vy * dFactor + s.gravity * dt;
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+          }
+        }
+        draw(ctx, bank, t) {
+          if (!this.items.length) return;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (const s of this.items) {
+            const u = s.age / s.life;
+            const fade = Math.pow(1 - u, 1.4);
+            const tw = 0.72 + 0.28 * Math.sin(t * 22 + s.twinkle);
+            const alpha = clamp(fade * tw);
+            if (alpha <= 0.02) continue;
+
+            if (s.trail) {
+              const col = SPARK_COLORS[s.color] || SPARK_COLORS.gold;
+              ctx.strokeStyle = rgbStr(col, alpha * 0.55);
+              ctx.lineWidth = Math.max(1, s.r * 0.42 * (1 - u * 0.5));
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(s.px, s.py);
+              ctx.lineTo(s.x, s.y);
+              ctx.stroke();
+            }
+
+            const spr = bank.get(s.color, s.r);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(spr, s.x - spr.width / 2, s.y - spr.height / 2);
+          }
+          ctx.restore();
+        }
+      }
+
+      /* ======================================================================
+       * 9. PRE-RENDER PROCEDURAL ASSETS ONCE
+       * ====================================================================== */
+      const bgData        = buildBackground();
+      const beamCanvas    = buildBeam(520, 720);
+      const vignetteCan   = buildVignette();
+      const cakeCanvas    = buildCake(CANDLE_LAYOUT);
+      const candleSprites = [buildCandleSprite(0), buildCandleSprite(1), buildCandleSprite(2)];
+      const puffSprite    = makePuff(48);
+      const sparkBank     = new SparkBank();
+
+      const flameHaloGlow = makeRadialGlow(56, 56, [255, 192, 92], 2.2);
+      const cakeWarmGlow  = makeRadialGlow(210, 120, [255, 196, 102], 2.0);
+      const sceneWarmGlow = makeRadialGlow(340, 290, [255, 178, 82], 2.4);
+
+      const countdownGlyphs = {
+        3: renderGoldGlyph('3', 148, FONT_CINZEL),
+        2: renderGoldGlyph('2', 148, FONT_CINZEL),
+        1: renderGoldGlyph('1', 148, FONT_CINZEL)
+      };
+
+      const introLine   = new LetterLine('MAKE A WISH', 60, 5, FONT_CINZEL);
+      const finaleLine1 = new LetterLine('HAPPY BIRTHDAY', 56, 4, FONT_CINZEL);
+      const finaleLine2 = new LetterLine('ANGEL', 64, 8, FONT_DECO);
+
+      /* ======================================================================
+       * 10. APPLICATION STATE & SCENE CONTROLLER
+       * ====================================================================== */
+      const SCENES = {
+        INTRO:        'INTRO',
+        COUNTDOWN:    'COUNTDOWN',
+        CAKE_REVEAL:  'CAKE_REVEAL',
+        BLOW_CANDLES: 'BLOW_CANDLES',
+        CUT_CAKE:     'CUT_CAKE',
+        FINALE:       'FINALE'
+      };
+
+      const motes  = new Motes(76);
+      const sparks = new Sparks();
+
+      const state = {
+        scene: SCENES.INTRO,
+        time: 0,
+        sceneTime: 0,
+
+        countNum: 3,
+        countTimer: 0,
+
+        cakeY: CAKE_Y,
+        cakeScale: 1,
+        cakeAlpha: 0,
+        spotlightAlpha: 0,
+        revealBurstDone: false,
+        igniteIndex: 0,
+        igniteTimer: 0,
+
+        candles: [],
+
+        isCharging: false,
+        windCharge: 0,
+        windForce: 0,
+        wishParticles: [],
+        windRibbons: [],
+        smokePuffs: [],
+        pendingSnuffs: [],
+
+        // Cake Cutting State
+        isCutting: false,
+        cutAnimT: 0,
+        sliceProgress: 0,
+        sliceBurstDone: false,
+        quoteAlpha: 0,
+        afterCutTimer: 0,
+        swipeStartY: null,
+
+        rockets: [],
+        confetti: [],
+        fireworkTimer: 0
+      };
+
+      function initCandles() {
+        state.candles = CANDLE_LAYOUT.map((c, idx) => ({
+          idx,
+          cx: c.x,
+          cy: c.y,
+          kind: c.kind,
+          lit: false,
+          igniteAnim: 0,
+          extinguished: false,
+          smokeTimer: 0,
+          flickerPh: Math.random() * Math.PI * 2,
+          flickerSpd: lerp(8.5, 13.5, Math.random()),
+          bend: 0
+        }));
+      }
+
+      /* ======================================================================
+       * 11. DOM ELEMENTS & RESPONSIVE 800x1200 VIEWPORT SCALING
+       * ====================================================================== */
+      const stageWrap     = document.getElementById('stageWrap');
+      const canvas        = document.getElementById('sceneCanvas');
+      const ctx           = canvas.getContext('2d');
+      const wishHero      = document.getElementById('wishHero');
+      const actionBtnWrap = document.getElementById('actionBtnWrap');
+      const actionBtn     = document.getElementById('actionBtn');
+      const keyLegend     = document.getElementById('keyLegend');
+      const btnSound      = document.getElementById('btnSound');
+      const iconSoundOn   = document.getElementById('iconSoundOn');
+      const iconSoundOff  = document.getElementById('iconSoundOff');
+      const volumeSlider  = document.getElementById('volumeSlider');
+      const btnRestart    = document.getElementById('btnRestart');
+      const btnFullscreen = document.getElementById('btnFullscreen');
+      const iconFsEnter   = document.getElementById('iconFsEnter');
+      const iconFsExit    = document.getElementById('iconFsExit');
+
+      function updateSoundIcons() {
+        const isMuted = sound.muted || sound.volume <= 0.001;
+        iconSoundOn.style.display = isMuted ? 'none' : 'block';
+        iconSoundOff.style.display = isMuted ? 'block' : 'none';
+        btnSound.classList.toggle('muted', isMuted);
+      }
+
+      function resizeViewport() {
+        const host = stageWrap.parentElement;
+        const isFs = Boolean(document.fullscreenElement);
+        let vw, vh;
+        if (isFs) {
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+        } else {
+          const hr = host.getBoundingClientRect();
+          const hcs = getComputedStyle(host);
+          vw = hr.width - parseFloat(hcs.paddingLeft) - parseFloat(hcs.paddingRight);
+          vh = hr.height - parseFloat(hcs.paddingTop) - parseFloat(hcs.paddingBottom);
+        }
+        const pad = 0;
+        const availW = Math.max(200, vw - pad * 2);
+        const availH = Math.max(300, vh - pad * 2);
+
+        const aspect = W / H;
+        let displayW = availW;
+        let displayH = displayW / aspect;
+        if (displayH > availH) {
+          displayH = availH;
+          displayW = displayH * aspect;
+        }
+
+        stageWrap.style.width = `${Math.floor(displayW)}px`;
+        stageWrap.style.height = `${Math.floor(displayH)}px`;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(displayW * dpr);
+        canvas.height = Math.round(displayH * dpr);
+
+        ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      }
+
+      function updateActionButton() {
+        actionBtn.classList.remove('charging');
+        if (state.scene === SCENES.INTRO) {
+          actionBtn.textContent = 'BEGIN CELEBRATION';
+          actionBtnWrap.classList.add('visible');
+        } else if (state.scene === SCENES.BLOW_CANDLES) {
+          actionBtn.textContent = state.isCharging ? 'MAKING A WISH...' : 'BLOW THE CANDLES';
+          actionBtnWrap.classList.add('visible');
+        } else if (state.scene === SCENES.CUT_CAKE && !state.isCutting && state.sliceProgress === 0) {
+          actionBtn.textContent = 'CUT THE CAKE 🎂';
+          actionBtnWrap.classList.add('visible');
+        } else if (state.scene === SCENES.FINALE) {
+          actionBtn.textContent = 'RELIGHT & REPLAY ✨';
+          actionBtnWrap.classList.add('visible');
+        } else {
+          actionBtnWrap.classList.remove('visible');
+        }
+      }
+
+      function triggerWishHero() {
+        wishHero.classList.remove('in-view');
+        void wishHero.offsetWidth; // force reflow so SVG stroke-dashoffset replays cleanly
+        wishHero.classList.add('in-view');
+      }
+
+      function hideWishHero() {
+        wishHero.classList.remove('in-view');
+      }
+
+      /* ======================================================================
+       * 12. SCENE TRANSITIONS
+       * ====================================================================== */
+      function setScene(next, withAudio = true) {
+        state.scene = next;
+        state.sceneTime = 0;
+
+        keyLegend.classList.toggle('faded', next === SCENES.FINALE);
+
+        if (next === SCENES.INTRO) {
+          sound.stopWishCharge();
+          sound.stopHappyBirthdayMusic();
+          hideWishHero();
+          state.isCharging = false;
+          state.windCharge = 0;
+          state.windForce = 0;
+          state.spotlightAlpha = 0.45;
+          state.cakeY = CAKE_Y + 30;
+          state.cakeScale = 0.78;
+          state.cakeAlpha = 0;
+          state.revealBurstDone = false;
+          state.igniteIndex = 0;
+          state.igniteTimer = 0;
+          state.isCutting = false;
+          state.cutAnimT = 0;
+          state.sliceProgress = 0;
+          state.sliceBurstDone = false;
+          state.quoteAlpha = 0;
+          state.afterCutTimer = 0;
+          state.wishParticles.length = 0;
+          state.windRibbons.length = 0;
+          state.smokePuffs.length = 0;
+          state.pendingSnuffs.length = 0;
+          state.rockets.length = 0;
+          state.confetti.length = 0;
+          sparks.clear();
+          initCandles();
+        }
+
+        if (next === SCENES.COUNTDOWN) {
+          hideWishHero();
+          state.countNum = 3;
+          state.countTimer = 0;
+          sparks.burst(W / 2, H * 0.48, 42, {
+            speedMin: 60, speedMax: 240, colors: ['gold', 'champ', 'white'],
+            lifeMin: 0.55, lifeMax: 1.15, gravity: 70, sizeMin: 3, sizeMax: 6
+          });
+          if (withAudio) {
+            sound.playHarpBloom();
+            sound.playCountdownChime(3);
+          }
+        }
+
+        if (next === SCENES.CAKE_REVEAL) {
+          state.cakeY = CAKE_Y + 30;
+          state.cakeScale = 0.78;
+          state.cakeAlpha = 0;
+          state.revealBurstDone = false;
+          state.igniteIndex = 0;
+          state.igniteTimer = 0;
+          initCandles();
+          triggerWishHero();
+          if (withAudio) sound.playCakeReveal();
+        }
+
+        if (next === SCENES.BLOW_CANDLES) {
+          state.cakeY = CAKE_Y;
+          state.cakeScale = 1.0;
+          state.cakeAlpha = 1.0;
+          state.spotlightAlpha = 1;
+          for (const c of state.candles) {
+            if (!c.extinguished) {
+              c.lit = true;
+              c.igniteAnim = 1;
+            }
+          }
+          state.isCharging = false;
+          state.windCharge = 0;
+        }
+
+        if (next === SCENES.CUT_CAKE) {
+          sound.stopWishCharge();
+          state.isCharging = false;
+          state.windCharge = 0;
+          state.isCutting = false;
+          state.cutAnimT = 0;
+          state.sliceProgress = 0;
+          state.sliceBurstDone = false;
+          state.quoteAlpha = 0;
+          state.afterCutTimer = 0;
+        }
+
+        if (next === SCENES.FINALE) {
+          hideWishHero();
+          state.fireworkTimer = 0;
+          state.cakeY = CAKE_Y;
+          state.cakeScale = 1.0;
+          state.cakeAlpha = 1.0;
+          state.sliceProgress = 1;
+          state.quoteAlpha = 1;
+          if (withAudio) {
+            sound.playPartyPopper();
+            sound.startHappyBirthdayMusic();
+          }
+          spawnFireworkBurst(200, 320, 'gold', 'white', 0.95);
+          spawnFireworkBurst(600, 300, 'rose', 'violet', 0.95);
+          spawnConfetti(88);
+        }
+
+        updateActionButton();
+      }
+
+      /* ======================================================================
+       * 13. WISH CHARGING, BLOWING & CAKE CUTTING ACTIONS
+       * ====================================================================== */
+      function getCandleFlameScreenPos(candle) {
+        return {
+          x: CAKE_X0 + candle.cx,
+          y: state.cakeY + candle.cy - 63.5
+        };
+      }
+
+      function extinguishCandleNow(c) {
+        if (!c.lit) return;
+        c.lit = false;
+        c.extinguished = true;
+        c.smokeTimer = lerp(4.2, 6.2, Math.random());
+
+        const pos = getCandleFlameScreenPos(c);
+        sound.playCandleSnuff(pos.x, 0);
+
+        sparks.burst(pos.x, pos.y, 12, {
+          speedMin: 25, speedMax: 110, lifeMin: 0.35, lifeMax: 0.75,
+          gravity: 95, sizeMin: 2, sizeMax: 4, colors: ['amber', 'gold'], upBias: 35
+        });
+        for (let k = 0; k < 5; k++) spawnSmokePuff(pos.x, pos.y + 2, 1.15);
+
+        if (state.candles.every((item) => !item.lit) && state.scene === SCENES.BLOW_CANDLES) {
+          setScene(SCENES.CUT_CAKE, true);
+        }
+      }
+
+      function startCharging() {
+        sound.unlock();
+        if (state.scene !== SCENES.BLOW_CANDLES || state.isCharging) return;
+        state.isCharging = true;
+        actionBtn.classList.add('charging');
+        actionBtn.textContent = 'MAKING A WISH...';
+        sound.startWishCharge();
+      }
+
+      function releaseBlow() {
+        if (state.scene !== SCENES.BLOW_CANDLES || !state.isCharging) return;
+        state.isCharging = false;
+        actionBtn.classList.remove('charging');
+        actionBtn.textContent = 'BLOW THE CANDLES';
+        sound.stopWishCharge();
+
+        const charge = state.windCharge;
+        state.windCharge = 0;
+        if (charge < 0.06) return;
+
+        state.windForce = Math.max(state.windForce, 0.75 + charge * 1.85);
+        spawnWindRibbons(Math.floor(8 + charge * 14), charge);
+        sound.playWindGust(charge);
+
+        const litCandles = state.candles.filter((c) => c.lit);
+        if (!litCandles.length) return;
+
+        let extinguishCount = 0;
+        if (charge >= 0.75) {
+          extinguishCount = litCandles.length;
+        } else if (charge >= 0.14) {
+          extinguishCount = Math.max(1, Math.round(charge * litCandles.length));
+        }
+
+        if (extinguishCount > 0) {
+          const ordered = [...litCandles].sort(
+            (a, b) => (a.cx + (Math.random() - 0.5) * 36) - (b.cx + (Math.random() - 0.5) * 36)
+          );
+          const chosen = ordered.slice(0, Math.min(extinguishCount, ordered.length));
+          const minX = Math.min(...chosen.map((c) => c.cx));
+          const maxX = Math.max(...chosen.map((c) => c.cx));
+          const spanX = Math.max(1, maxX - minX);
+
+          for (const c of chosen) {
+            const frac = (c.cx - minX) / spanX;
+            state.pendingSnuffs.push({ candle: c, delay: 0.04 + frac * 0.22 });
+          }
+        }
+      }
+
+      function triggerCakeCut() {
+        sound.unlock();
+        if (state.scene !== SCENES.CUT_CAKE || state.isCutting || state.sliceProgress > 0) return;
+        state.isCutting = true;
+        state.cutAnimT = 0;
+        state.sliceBurstDone = false;
+        actionBtnWrap.classList.remove('visible');
+        sound.playCakeSlice();
+      }
+
+      /* ======================================================================
+       * 14. PARTICLE SPAWNERS
+       * ====================================================================== */
+      function spawnWishEnergySpark() {
+        const lit = state.candles.filter((c) => c.lit);
+        const targetCandle = lit.length ? lit[Math.floor(Math.random() * lit.length)] : state.candles[4];
+        const target = getCandleFlameScreenPos(targetCandle);
+        const angle = Math.random() * Math.PI * 2;
+        const radius = lerp(170, 320, Math.random());
+
+        state.wishParticles.push({
+          tx: target.x, ty: target.y,
+          angle, radius,
+          angVel: lerp(1.8, 3.2, Math.random()) * (Math.random() < 0.5 ? 1 : -1),
+          r: lerp(2.5, 4.5, Math.random()),
+          color: Math.random() < 0.65 ? 'gold' : 'champ'
+        });
+      }
+
+      function spawnWindRibbons(count, strength) {
+        const bandY = state.cakeY + 175;
+        for (let i = 0; i < count; i++) {
+          state.windRibbons.push({
+            x: lerp(-180, 120, Math.random()),
+            y: bandY + lerp(-85, 70, Math.random()),
+            vx: lerp(520, 880, Math.random()) * (0.75 + strength * 0.55),
+            len: lerp(90, 210, Math.random()) * (0.75 + strength * 0.5),
+            amp: lerp(8, 22, Math.random()),
+            freq: lerp(0.015, 0.028, Math.random()),
+            phase: Math.random() * Math.PI * 2,
+            age: 0,
+            life: lerp(0.55, 0.95, Math.random()),
+            alpha: lerp(0.18, 0.42, strength)
+          });
+        }
+      }
+
+      function spawnSmokePuff(x, y, boost = 1.0) {
+        state.smokePuffs.push({
+          x: x + lerp(-2.5, 2.5, Math.random()),
+          y,
+          vx: lerp(-9, 9, Math.random()) + state.windForce * 32,
+          vy: -lerp(28, 52, Math.random()) * boost,
+          size: lerp(12, 19, Math.random()) * boost,
+          grow: lerp(22, 36, Math.random()),
+          alpha: lerp(0.24, 0.4, Math.random()),
+          phase: Math.random() * Math.PI * 2,
+          age: 0,
+          life: lerp(2.4, 3.8, Math.random())
+        });
+      }
+
+      function launchRocket(targetX = null, targetY = null) {
+        const tx = targetX !== null ? clamp(targetX, 90, W - 90) : lerp(110, W - 110, Math.random());
+        const ty = targetY !== null ? clamp(targetY, 120, 440) : lerp(130, 410, Math.random());
+        const sx = tx + lerp(-90, 90, Math.random());
+        const c1 = COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
+        const c2 = COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
+
+        sound.playFireworkLaunch(sx);
+        state.rockets.push({
+          x: sx, y: H + 15, tx, ty,
+          vx: (tx - sx) * 1.15,
+          vy: -lerp(760, 960, Math.random()),
+          c1, c2
+        });
+      }
+
+      function spawnFireworkBurst(x, y, c1 = null, c2 = null, soundScale = 1.0) {
+        const primary = c1 || COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
+        const secondary = c2 || COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
+        sound.playFireworkBoom(x, soundScale);
+
+        sparks.burst(x, y, 44 + Math.floor(Math.random() * 24), {
+          speedMin: 110, speedMax: 270, lifeMin: 0.95, lifeMax: 1.75,
+          gravity: 135, drag: 0.962, sizeMin: 3, sizeMax: 6,
+          colors: [primary, 'white'], trail: true
+        });
+        sparks.burst(x, y, 20 + Math.floor(Math.random() * 12), {
+          speedMin: 45, speedMax: 130, lifeMin: 0.75, lifeMax: 1.35,
+          gravity: 110, drag: 0.955, sizeMin: 2.5, sizeMax: 5,
+          colors: [secondary, 'gold'], trail: true
+        });
+      }
+
+      function spawnConfetti(count) {
+        const palette = [
+          [248, 226, 158], [214, 178, 96], [246, 237, 217],
+          [255, 170, 150], [170, 205, 255], [255, 208, 110], [216, 180, 254]
+        ];
+        for (let i = 0; i < count; i++) {
+          state.confetti.push({
+            x: Math.random() * W,
+            y: lerp(-H * 0.65, -20, Math.random()),
+            vx: lerp(-24, 24, Math.random()),
+            vy: lerp(65, 145, Math.random()),
+            w: lerp(7, 13, Math.random()),
+            h: lerp(4, 8, Math.random()),
+            rot: Math.random() * Math.PI * 2,
+            rotV: lerp(-5.5, 5.5, Math.random()),
+            flip: Math.random() * Math.PI * 2,
+            flipV: lerp(3.5, 7.5, Math.random()),
+            swayPh: Math.random() * Math.PI * 2,
+            swaySpd: lerp(1.5, 3.2, Math.random()),
+            col: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      /* ======================================================================
+       * 15. UPDATE LOOP
+       * ====================================================================== */
+      function update(dt) {
+        state.time += dt;
+        state.sceneTime += dt;
+
+        state.windForce = approach(state.windForce, 0, 2.3, dt);
+        motes.update(dt, state.time, state.windForce);
+
+        for (let i = state.pendingSnuffs.length - 1; i >= 0; i--) {
+          const item = state.pendingSnuffs[i];
+          item.delay -= dt;
+          if (item.delay <= 0) {
+            state.pendingSnuffs.splice(i, 1);
+            extinguishCandleNow(item.candle);
+          }
+        }
+
+        if (state.scene === SCENES.COUNTDOWN) {
+          state.countTimer += dt;
+          if (state.countTimer >= 1.0) {
+            state.countTimer = 0;
+            state.countNum -= 1;
+            if (state.countNum >= 1) {
+              sound.playCountdownChime(state.countNum);
+              sparks.burst(W / 2, H * 0.48, 46, {
+                speedMin: 60, speedMax: 250, colors: ['gold', 'champ', 'white'],
+                lifeMin: 0.55, lifeMax: 1.15, gravity: 70, sizeMin: 3, sizeMax: 6
+              });
+            } else {
+              setScene(SCENES.CAKE_REVEAL, true);
+            }
+          }
+        } else if (state.scene === SCENES.CAKE_REVEAL) {
+          // Exact index (4).html timing:
+          // 0.0s -> 1.6s: .wish-hero swoosh + lines + bottom flourish draw in
+          // 1.6s -> 2.6s: cake scales 0.78 -> 1.0 and rises 30px smoothly
+          // 2.2s+: 9 candles ignite sequentially + golden action pill fades in
+          state.spotlightAlpha = approach(state.spotlightAlpha, 1.0, 2.0, dt);
+
+          const riseProg = clamp((state.sceneTime - 1.6) / 1.0);
+          const easedRise = easeOutCubic(riseProg);
+          state.cakeAlpha = easedRise;
+          state.cakeScale = lerp(0.78, 1.0, easedRise);
+          state.cakeY = lerp(CAKE_Y + 30, CAKE_Y, easedRise);
+
+          if (riseProg > 0.25 && !state.revealBurstDone) {
+            state.revealBurstDone = true;
+            sparks.burst(W / 2, CAKE_Y + 230, 58, {
+              speedMin: 70, speedMax: 280, lifeMin: 0.7, lifeMax: 1.5,
+              gravity: 85, sizeMin: 3, sizeMax: 6, colors: ['gold', 'champ', 'white']
+            });
+          }
+
+          if (state.sceneTime >= 2.2) {
+            state.igniteTimer += dt;
+            if (state.igniteIndex < N_CANDLES && state.igniteTimer >= 0.13) {
+              state.igniteTimer = 0;
+              const c = state.candles[state.igniteIndex];
+              c.lit = true;
+              c.igniteAnim = 0.01;
+              const pos = getCandleFlameScreenPos(c);
+              sound.playCandleLight(state.igniteIndex, pos.x);
+              sparks.burst(pos.x, pos.y, 12, {
+                speedMin: 25, speedMax: 105, lifeMin: 0.3, lifeMax: 0.65,
+                gravity: 65, sizeMin: 2, sizeMax: 4, colors: ['gold', 'white', 'amber'], upBias: 35
+              });
+              state.igniteIndex++;
+            } else if (state.igniteIndex >= N_CANDLES && state.igniteTimer >= 0.45 && riseProg >= 1.0) {
+              setScene(SCENES.BLOW_CANDLES, true);
+            }
+          }
+        } else if (state.scene === SCENES.BLOW_CANDLES) {
+          state.spotlightAlpha = approach(state.spotlightAlpha, 1.0, 3.0, dt);
+          if (state.isCharging) {
+            state.windCharge = clamp(state.windCharge + dt * 0.62);
+            sound.updateWishCharge(state.windCharge);
+            if (Math.random() < 0.55 + state.windCharge * 0.45) {
+              spawnWishEnergySpark();
+            }
+          }
+        } else if (state.scene === SCENES.CUT_CAKE) {
+          state.spotlightAlpha = approach(state.spotlightAlpha, 0.9, 1.8, dt);
+          if (state.isCutting) {
+            state.cutAnimT += dt;
+
+            if (state.cutAnimT >= 0.42 && state.cutAnimT <= 1.05 && Math.random() < 0.78) {
+              const u = (state.cutAnimT - 0.42) / 0.63;
+              const sx = CAKE_X0 + 280 + lerp(18, -10, u) + lerp(-8, 8, Math.random());
+              const sy = state.cakeY + 305 + lerp(0, 145, u);
+              sparks.burst(sx, sy, 2, {
+                speedMin: 20, speedMax: 85, lifeMin: 0.35, lifeMax: 0.75,
+                gravity: 50, sizeMin: 2, sizeMax: 4.5, colors: ['gold', 'white', 'violet']
+              });
+            }
+
+            if (state.cutAnimT >= 0.92) {
+              state.sliceProgress = clamp((state.cutAnimT - 0.92) / 0.95);
+              state.quoteAlpha = clamp((state.cutAnimT - 1.0) / 0.85);
+
+              if (!state.sliceBurstDone) {
+                state.sliceBurstDone = true;
+                sparks.burst(CAKE_X0 + 345, state.cakeY + 385, 78, {
+                  speedMin: 60, speedMax: 290, lifeMin: 0.75, lifeMax: 1.65,
+                  gravity: 110, sizeMin: 3, sizeMax: 6,
+                  colors: ['gold', 'violet', 'rose', 'white'], trail: true
+                });
+              }
+            }
+
+            if (state.sliceProgress >= 1.0) {
+              state.afterCutTimer += dt;
+              if (state.afterCutTimer >= 2.0) {
+                setScene(SCENES.FINALE, true);
+              }
+            }
+          }
+        } else if (state.scene === SCENES.FINALE) {
+          state.spotlightAlpha = approach(state.spotlightAlpha, 0.75, 1.2, dt);
+          state.fireworkTimer += dt;
+          if (state.fireworkTimer >= 0.85) {
+            state.fireworkTimer = 0;
+            launchRocket();
+            if (Math.random() < 0.34) launchRocket();
+          }
+          if (state.confetti.length < 95 && Math.random() < 0.25) {
+            spawnConfetti(4);
+          }
+        }
+
+        // Update candles
+        for (const c of state.candles) {
+          if (c.lit && c.igniteAnim < 1) {
+            c.igniteAnim = clamp(c.igniteAnim + dt * 5.0);
+          }
+          const shiver = state.isCharging
+            ? Math.sin(state.time * 26 + c.flickerPh) * 0.16 * state.windCharge
+            : 0;
+          c.bend = approach(c.bend, state.windForce * 1.15 + shiver, 14, dt);
+
+          if (c.smokeTimer > 0) {
+            c.smokeTimer -= dt;
+            if (Math.random() < dt * 11) {
+              const pos = getCandleFlameScreenPos(c);
+              spawnSmokePuff(pos.x, pos.y + 3, 1.0);
+            }
+          }
+        }
+
+        for (let i = state.wishParticles.length - 1; i >= 0; i--) {
+          const p = state.wishParticles[i];
+          p.radius -= (190 + state.windCharge * 190) * dt;
+          p.angle += p.angVel * dt;
+          if (p.radius <= 6) state.wishParticles.splice(i, 1);
+        }
+
+        for (let i = state.windRibbons.length - 1; i >= 0; i--) {
+          const w = state.windRibbons[i];
+          w.age += dt;
+          w.x += w.vx * dt;
+          if (w.age >= w.life || w.x - w.len > W + 40) state.windRibbons.splice(i, 1);
+        }
+
+        for (let i = state.smokePuffs.length - 1; i >= 0; i--) {
+          const s = state.smokePuffs[i];
+          s.age += dt;
+          if (s.age >= s.life) {
+            state.smokePuffs.splice(i, 1);
+            continue;
+          }
+          s.x += (s.vx + Math.sin(state.time * 2.4 + s.phase) * 16 + state.windForce * 50) * dt;
+          s.y += s.vy * dt;
+          s.vx = approach(s.vx, 0, 1.2, dt);
+          s.size += s.grow * dt;
+        }
+
+        for (let i = state.rockets.length - 1; i >= 0; i--) {
+          const r = state.rockets[i];
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+          r.vy += 320 * dt;
+          if (Math.random() < 0.7) {
+            sparks.items.push({
+              x: r.x, y: r.y, px: r.x, py: r.y,
+              vx: lerp(-16, 16, Math.random()), vy: lerp(20, 60, Math.random()),
+              age: 0, life: 0.28, gravity: 60, drag: 0.95,
+              r: 2.5, color: 'champ', trail: false, twinkle: Math.random() * 6
+            });
+          }
+          if (r.y <= r.ty || r.vy >= -40) {
+            spawnFireworkBurst(r.x, r.y, r.c1, r.c2, lerp(0.82, 1.15, Math.random()));
+            state.rockets.splice(i, 1);
+          }
+        }
+
+        sparks.update(dt, state.windForce);
+
+        for (let i = state.confetti.length - 1; i >= 0; i--) {
+          const cf = state.confetti[i];
+          cf.swayPh += cf.swaySpd * dt;
+          cf.rot += cf.rotV * dt;
+          cf.flip += cf.flipV * dt;
+          cf.x += (cf.vx + Math.sin(cf.swayPh) * 34 + state.windForce * 55) * dt;
+          cf.y += cf.vy * dt;
+          if (cf.y > H + 30) {
+            if (state.scene === SCENES.FINALE) {
+              cf.y = -20;
+              cf.x = Math.random() * W;
+            } else {
+              state.confetti.splice(i, 1);
+            }
+          }
+        }
+      }
+
+      /* ======================================================================
+       * 16. RENDER PIPELINE
+       * ====================================================================== */
+      function drawStarTwinkle() {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (const st of bgData.twinkleStars) {
+          const tw = 0.5 + 0.5 * Math.sin(state.time * st.speed + st.phase);
+          const a = tw * st.b * 0.65;
+          if (a < 0.08) continue;
+          ctx.fillStyle = `rgba(246, 240, 224, ${a})`;
+          ctx.fillRect(st.x - 0.5, st.y - 0.5, 2, 2);
+          if (st.halo && tw > 0.55) {
+            ctx.fillStyle = `rgba(236, 218, 175, ${a * 0.45})`;
+            ctx.fillRect(st.x - 3, st.y, 7, 1);
+            ctx.fillRect(st.x, st.y - 3, 1, 7);
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawSpotlightBeam() {
+        if (state.spotlightAlpha <= 0.01) return;
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = clamp(state.spotlightAlpha * 0.9);
+        ctx.drawImage(beamCanvas, (W - beamCanvas.width) / 2, 0);
+        ctx.restore();
+      }
+
+      function drawCandleFlame(candle) {
+        if (!candle.lit) return;
+        const pos = getCandleFlameScreenPos(candle);
+        const anim = easeOutCubic(candle.igniteAnim);
+        const t = state.time;
+        const f1 = Math.sin(t * candle.flickerSpd + candle.flickerPh);
+        const f2 = Math.cos(t * (candle.flickerSpd * 1.63) + candle.flickerPh * 1.3);
+
+        const fh = (23 + f1 * 2.2) * anim;
+        const fw = (9.2 + f2 * 0.85) * anim;
+        const bendX = (candle.bend * 22 + f1 * 1.4) * anim;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = clamp((0.52 + 0.08 * f1) * anim);
+        ctx.drawImage(
+          flameHaloGlow,
+          pos.x + bendX * 0.35 - flameHaloGlow.width / 2,
+          pos.y - fh * 0.42 - flameHaloGlow.height / 2
+        );
+        ctx.restore();
+
+        const outerGrad = ctx.createLinearGradient(pos.x, pos.y + 2, pos.x + bendX, pos.y - fh);
+        outerGrad.addColorStop(0.0, 'rgba(255, 130, 35, 0.95)');
+        outerGrad.addColorStop(0.55, 'rgba(255, 200, 82, 0.96)');
+        outerGrad.addColorStop(1.0, 'rgba(255, 244, 205, 0.92)');
+
+        ctx.fillStyle = outerGrad;
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y + 2.5 * anim);
+        ctx.bezierCurveTo(
+          pos.x - fw * 0.95, pos.y - fh * 0.22,
+          pos.x - fw * 0.55 + bendX * 0.55, pos.y - fh * 0.78,
+          pos.x + bendX, pos.y - fh
+        );
+        ctx.bezierCurveTo(
+          pos.x + fw * 0.55 + bendX * 0.55, pos.y - fh * 0.78,
+          pos.x + fw * 0.95, pos.y - fh * 0.22,
+          pos.x, pos.y + 2.5 * anim
+        );
+        ctx.fill();
+
+        ctx.fillStyle = '#fffdf0';
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y + 0.5 * anim);
+        ctx.bezierCurveTo(
+          pos.x - fw * 0.44, pos.y - fh * 0.18,
+          pos.x - fw * 0.24 + bendX * 0.32, pos.y - fh * 0.52,
+          pos.x + bendX * 0.42, pos.y - fh * 0.62
+        );
+        ctx.bezierCurveTo(
+          pos.x + fw * 0.24 + bendX * 0.32, pos.y - fh * 0.52,
+          pos.x + fw * 0.44, pos.y - fh * 0.18,
+          pos.x, pos.y + 0.5 * anim
+        );
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(120, 175, 255, 0.62)';
+        ctx.beginPath();
+        ctx.ellipse(pos.x, pos.y + 0.2 * anim, fw * 0.28, fh * 0.12, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawCakeAndCandles() {
+        if (state.scene === SCENES.INTRO || state.scene === SCENES.COUNTDOWN) return;
+        if (state.cakeAlpha <= 0.01) return;
+
+        let litPower = 0;
+        for (const c of state.candles) if (c.lit) litPower += c.igniteAnim;
+        const lightRatio = litPower / N_CANDLES;
+        const flickerMod = 0.94 + 0.06 * Math.sin(state.time * 11.5);
+        const chargeAura = state.isCharging ? state.windCharge * 0.28 : 0;
+
+        ctx.save();
+        ctx.globalAlpha = clamp(state.cakeAlpha);
+        if (state.cakeScale !== 1.0) {
+          const pivX = W / 2;
+          const pivY = state.cakeY + CH * 0.55;
+          ctx.translate(pivX, pivY);
+          ctx.scale(state.cakeScale, state.cakeScale);
+          ctx.translate(-pivX, -pivY);
+        }
+
+        if (lightRatio > 0.01 || chargeAura > 0.01 || state.sliceProgress > 0) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = clamp((lightRatio * 0.42 + chargeAura + state.sliceProgress * 0.16) * flickerMod * state.cakeAlpha);
+          ctx.drawImage(
+            sceneWarmGlow,
+            W / 2 - sceneWarmGlow.width / 2,
+            state.cakeY + 170 - sceneWarmGlow.height / 2
+          );
+          ctx.restore();
+        }
+
+        ctx.drawImage(cakeCanvas, CAKE_X0, state.cakeY);
+
+        if (lightRatio > 0.01) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = clamp((lightRatio * 0.45 + chargeAura * 0.5) * flickerMod * state.cakeAlpha);
+          ctx.drawImage(
+            cakeWarmGlow,
+            CAKE_X0 + 280 - cakeWarmGlow.width / 2,
+            state.cakeY + 238 - cakeWarmGlow.height / 2
+          );
+          ctx.restore();
+        }
+
+        for (const c of state.candles) {
+          const spr = candleSprites[c.kind];
+          ctx.drawImage(spr, CAKE_X0 + c.cx - 9, state.cakeY + c.cy - 65);
+          drawCandleFlame(c);
+        }
+
+        drawSlicedCakeEffect(ctx, state.sliceProgress);
+        if (state.scene === SCENES.CUT_CAKE && state.isCutting) {
+          drawMagicalKnife(ctx, state.cutAnimT);
+        }
+
+        ctx.restore();
+      }
+
+      function drawWishAndWindEffects() {
+        // 1. Inward-spiraling golden wish sparks
+        if (state.wishParticles.length) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (const p of state.wishParticles) {
+            const x = p.tx + Math.cos(p.angle) * p.radius;
+            const y = p.ty + Math.sin(p.angle) * p.radius * 0.65;
+            const spr = sparkBank.get(p.color, p.r * 2);
+            ctx.globalAlpha = clamp(1 - p.radius / 340);
+            ctx.drawImage(spr, x - spr.width / 2, y - spr.height / 2);
+          }
+          ctx.restore();
+        }
+
+        // 2. Translucent wind gust ribbons
+        if (state.windRibbons.length) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          for (const w of state.windRibbons) {
+            const u = w.age / w.life;
+            const a = w.alpha * Math.sin(Math.PI * clamp(u));
+            if (a <= 0.01) continue;
+            const grad = ctx.createLinearGradient(w.x - w.len, w.y, w.x, w.y);
+            grad.addColorStop(0.0, 'rgba(246, 237, 217, 0)');
+            grad.addColorStop(0.55, `rgba(246, 237, 217, ${a})`);
+            grad.addColorStop(1.0, 'rgba(246, 237, 217, 0)');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            const segs = 12;
+            for (let i = 0; i <= segs; i++) {
+              const px = w.x - w.len + (w.len * i) / segs;
+              const py = w.y + Math.sin(px * w.freq + w.phase) * w.amp;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // 3. Curling smoke puffs rising from extinguished candles
+        if (state.smokePuffs.length) {
+          ctx.save();
+          for (const s of state.smokePuffs) {
+            const u = s.age / s.life;
+            const a = s.alpha * Math.sin(Math.PI * Math.pow(clamp(u), 0.7));
+            if (a <= 0.01) continue;
+            ctx.globalAlpha = clamp(a);
+            ctx.drawImage(puffSprite, s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawConfetti() {
+        if (!state.confetti.length) return;
+        ctx.save();
+        for (const cf of state.confetti) {
+          ctx.save();
+          ctx.translate(cf.x, cf.y);
+          ctx.rotate(cf.rot);
+          const scaleY = Math.cos(cf.flip);
+          ctx.scale(1, Math.max(0.15, Math.abs(scaleY)));
+          const shadeK = 0.72 + 0.28 * Math.abs(scaleY);
+          ctx.fillStyle = rgbStr(scaleCol(cf.col, shadeK));
+          ctx.fillRect(-cf.w / 2, -cf.h / 2, cf.w, cf.h);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function drawSceneTypography() {
+        // 1. INTRO: Exact make_a_wish.py LetterLine gold-gradient staggered entrance
+        if (state.scene === SCENES.INTRO) {
+          introLine.draw(ctx, W / 2, H * 0.44, state.sceneTime, 1.0, state.time, 0.07);
+          const subFade = smooth((state.sceneTime - 0.9) / 0.8);
+          if (subFade > 0.01) {
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `italic 500 24px ${FONT_CORM}`;
+            ctx.fillStyle = rgbStr(CHAMPAGNE, 0.88 * subFade);
+            ctx.fillText('An Interactive Birthday Experience', W / 2, H * 0.51);
+            ctx.restore();
+          }
+        }
+
+        // 2. FINALE: Exact make_a_wish.py LetterLine gold-gradient celebration header
+        if (state.scene === SCENES.FINALE) {
+          finaleLine1.draw(ctx, W / 2, 168, state.sceneTime, 1.0, state.time, 0.055);
+          finaleLine2.draw(ctx, W / 2, 246, Math.max(0, state.sceneTime - 0.45), 1.0, state.time, 0.08);
+        }
+
+        // 3. COUNTDOWN (3 - 2 - 1)
+        if (state.scene === SCENES.COUNTDOWN) {
+          const glyph = countdownGlyphs[state.countNum];
+          if (glyph) {
+            const ct = clamp(state.countTimer);
+            const sc = lerp(1.65, 1.0, easeOutBack(Math.min(1, ct * 2.1)));
+            const alpha = ct < 0.18
+              ? ct / 0.18
+              : (ct > 0.78 ? clamp(1 - (ct - 0.78) / 0.22) : 1.0);
+
+            ctx.save();
+            ctx.strokeStyle = rgbStr(CHAMPAGNE, clamp((1 - ct) * 0.45));
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(W / 2, H * 0.48, 58 + easeOutCubic(ct) * 125, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.globalAlpha = alpha * 0.42;
+            ctx.drawImage(flameHaloGlow, W / 2 - 120, H * 0.48 - 120, 240, 240);
+            ctx.restore();
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(W / 2, H * 0.48);
+            ctx.scale(sc, sc);
+            ctx.shadowColor = 'rgba(236, 208, 140, 0.5)';
+            ctx.shadowBlur = 24;
+            ctx.drawImage(glyph.canvas, -glyph.w / 2, -glyph.h / 2);
+            ctx.restore();
+          }
+        }
+
+        // 4. BLOW CANDLES HUD & GOLDEN CRESCENT CHARGE GAUGE
+        if (state.scene === SCENES.BLOW_CANDLES) {
+          const fade = smooth(state.sceneTime / 0.65);
+          const litCount = state.candles.filter((c) => c.lit).length;
+
+          const arcCx = W / 2;
+          const arcCy = 922;
+          const arcRx = 188;
+          const arcRy = 46;
+          const startAng = Math.PI * 0.18;
+          const endAng   = Math.PI * 0.82;
+          const midAng   = Math.PI * 0.5;
+          const halfSpan = (endAng - startAng) / 2;
+
+          ctx.save();
+          ctx.globalAlpha = fade;
+          ctx.strokeStyle = 'rgba(236, 208, 140, 0.22)';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.ellipse(arcCx, arcCy, arcRx, arcRy, 0, startAng, endAng);
+          ctx.stroke();
+
+          if (state.windCharge > 0.005) {
+            const span = halfSpan * state.windCharge;
+            const a0 = midAng - span;
+            const a1 = midAng + span;
+            ctx.save();
+            ctx.strokeStyle = '#f8e29e';
+            ctx.lineWidth = 3.6;
+            ctx.shadowColor = 'rgba(255, 208, 110, 0.9)';
+            ctx.shadowBlur = 16;
+            ctx.beginPath();
+            ctx.ellipse(arcCx, arcCy, arcRx, arcRy, 0, a0, a1);
+            ctx.stroke();
+
+            ctx.globalCompositeOperation = 'lighter';
+            for (const ang of [a0, a1]) {
+              const tipX = arcCx + Math.cos(ang) * arcRx;
+              const tipY = arcCy + Math.sin(ang) * arcRy;
+              const tipSpr = sparkBank.get('white', 7);
+              ctx.drawImage(tipSpr, tipX - tipSpr.width / 2, tipY - tipSpr.height / 2);
+            }
+            ctx.restore();
+          }
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `italic 500 22px ${FONT_CORM}`;
+          ctx.fillStyle = rgbStr(IVORY, 0.85 * fade);
+          const hint = litCount === N_CANDLES
+            ? 'Hold SPACE or press & hold button to make a wish & blow'
+            : `${litCount} candle${litCount === 1 ? '' : 's'} still burning — hold & release to blow`;
+          ctx.fillText(hint, W / 2, 1006);
+          ctx.restore();
+        }
+
+        // 5. CUT THE CAKE PROMPT
+        if (state.scene === SCENES.CUT_CAKE) {
+          if (!state.isCutting && state.sliceProgress === 0) {
+            const fade = smooth(state.sceneTime / 0.6);
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `italic 600 26px ${FONT_CORM}`;
+            ctx.fillStyle = rgbStr(CHAMPAGNE, 0.96 * fade);
+            ctx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+            ctx.shadowBlur = 14;
+            ctx.fillText('Wish made! Now cut your birthday cake 🎂✨', W / 2, 968);
+
+            ctx.shadowBlur = 0;
+            ctx.font = `italic 500 19px ${FONT_CORM}`;
+            ctx.fillStyle = rgbStr(IVORY, 0.72 * fade);
+            ctx.fillText('Tap button, press ENTER, or swipe down across the cake', W / 2, 1006);
+            ctx.restore();
+          }
+        }
+
+        // 6. CAKE-CUTTING BLESSING QUOTE (Persists from Cut Cake into Finale)
+        if ((state.scene === SCENES.CUT_CAKE || state.scene === SCENES.FINALE) && state.quoteAlpha > 0.01) {
+          const qa = easeOutCubic(state.quoteAlpha);
+          ctx.save();
+          ctx.globalAlpha = qa;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `italic 600 31px ${FONT_CORM}`;
+
+          const qGrad = ctx.createLinearGradient(120, 960, 680, 1000);
+          qGrad.addColorStop(0.0, '#fef3c7');
+          qGrad.addColorStop(0.5, '#fbbf24');
+          qGrad.addColorStop(1.0, '#fef3c7');
+
+          ctx.fillStyle = qGrad;
+          ctx.shadowColor = 'rgba(251, 191, 36, 0.48)';
+          ctx.shadowBlur = 18;
+          ctx.fillText('“May your every tomorrow be brighter than yesterday.”', W / 2, 982 + (1 - qa) * 16);
+          ctx.restore();
+        }
+      }
+
+      function render() {
+        ctx.drawImage(bgData.canvas, 0, 0);
+        drawStarTwinkle();
+        drawSpotlightBeam();
+        motes.draw(ctx, sparkBank, state.time, state.scene === SCENES.INTRO ? 0.85 : 1.0);
+        sparks.draw(ctx, sparkBank, state.time);
+        drawCakeAndCandles();
+        drawWishAndWindEffects();
+        drawConfetti();
+        drawSceneTypography();
+        ctx.drawImage(vignetteCan, 0, 0, W, H);
+      }
+
+      /* ======================================================================
+       * 17. ANIMATION LOOP
+       * ====================================================================== */
+      let lastTs = 0;
+      function frame(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+
+        update(dt);
+        render();
+        requestAnimationFrame(frame);
+      }
+
+      /* ======================================================================
+       * 18. INPUT HANDLERS (Keyboard, Mouse, Touch, Swipe-to-Cut, HUD)
+       * ====================================================================== */
+      function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        } catch (e) {}
+      }
+
+      function toggleSound() {
+        sound.unlock();
+        if (sound.muted || sound.volume <= 0.001) {
+          if (sound.volume <= 0.001) {
+            sound.volume = 0.78;
+            volumeSlider.value = '0.78';
+          }
+          sound.setMuted(false);
+          if (state.scene === SCENES.FINALE) sound.startHappyBirthdayMusic();
+        } else {
+          sound.setMuted(true);
+        }
+        updateSoundIcons();
+      }
+
+      function advanceScene() {
+        sound.unlock();
+        if (state.scene === SCENES.INTRO) {
+          setScene(SCENES.COUNTDOWN, true);
+        } else if (state.scene === SCENES.COUNTDOWN) {
+          setScene(SCENES.CAKE_REVEAL, true);
+        } else if (state.scene === SCENES.CAKE_REVEAL) {
+          sound.playHarpBloom();
+          setScene(SCENES.BLOW_CANDLES, true);
+        } else if (state.scene === SCENES.CUT_CAKE) {
+          triggerCakeCut();
+        }
+      }
+
+      window.addEventListener('keydown', (e) => {
+        const cakeSec = document.getElementById('section-cake');
+        if (cakeSec) {
+          const cr = cakeSec.getBoundingClientRect();
+          if (cr.bottom < 80 || cr.top > window.innerHeight - 80) return;
+        }
+        sound.unlock();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          advanceScene();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          if (!e.repeat) {
+            if (state.scene === SCENES.BLOW_CANDLES) {
+              startCharging();
+            } else if (state.scene === SCENES.CUT_CAKE) {
+              triggerCakeCut();
+            } else if (state.scene === SCENES.INTRO) {
+              advanceScene();
+            }
+          }
+        } else if (e.key === 'm' || e.key === 'M') {
+          toggleSound();
+        } else if (e.key === 'r' || e.key === 'R') {
+          setScene(SCENES.INTRO, false);
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        } else if (e.key === 'Escape') {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else if (state.scene !== SCENES.INTRO) setScene(SCENES.INTRO, false);
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          releaseBlow();
+        }
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        sound.unlock();
+        if (state.scene === SCENES.INTRO || state.scene === SCENES.COUNTDOWN || state.scene === SCENES.CAKE_REVEAL) {
+          advanceScene();
+        } else if (state.scene === SCENES.BLOW_CANDLES) {
+          startCharging();
+        } else if (state.scene === SCENES.CUT_CAKE && !state.isCutting && state.sliceProgress === 0) {
+          state.swipeStartY = e.clientY;
+        } else if (state.scene === SCENES.FINALE) {
+          const rect = canvas.getBoundingClientRect();
+          const vx = ((e.clientX - rect.left) / rect.width) * W;
+          const vy = ((e.clientY - rect.top) / rect.height) * H;
+          launchRocket(vx, Math.min(vy, 440));
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (state.scene === SCENES.CUT_CAKE && state.swipeStartY !== null && !state.isCutting) {
+          if (e.clientY - state.swipeStartY > 42) {
+            state.swipeStartY = null;
+            triggerCakeCut();
+          }
+        }
+      });
+
+      actionBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        sound.unlock();
+        if (state.scene === SCENES.INTRO) {
+          advanceScene();
+        } else if (state.scene === SCENES.BLOW_CANDLES) {
+          startCharging();
+        } else if (state.scene === SCENES.CUT_CAKE) {
+          triggerCakeCut();
+        } else if (state.scene === SCENES.FINALE) {
+          setScene(SCENES.INTRO, false);
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        state.swipeStartY = null;
+        releaseBlow();
+      });
+
+      window.addEventListener('pointercancel', () => {
+        state.swipeStartY = null;
+        releaseBlow();
+      });
+
+      window.addEventListener('blur', () => {
+        state.swipeStartY = null;
+        if (state.isCharging) {
+          state.isCharging = false;
+          state.windCharge = 0;
+          updateActionButton();
+          sound.stopWishCharge();
+        }
+      });
+
+      btnSound.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSound();
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        e.stopPropagation();
+        sound.unlock();
+        const val = parseFloat(e.target.value);
+        sound.setVolume(val);
+        if (val <= 0.001) sound.setMuted(true);
+        else if (state.scene === SCENES.FINALE && !sound.musicPlaying) sound.startHappyBirthdayMusic();
+        updateSoundIcons();
+      });
+
+      btnRestart.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.unlock();
+        setScene(SCENES.INTRO, false);
+      });
+
+      btnFullscreen.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFullscreen();
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        const isFs = Boolean(document.fullscreenElement);
+        iconFsEnter.style.display = isFs ? 'none' : 'block';
+        iconFsExit.style.display = isFs ? 'block' : 'none';
+        setTimeout(resizeViewport, 30);
+      });
+
+      window.addEventListener('resize', resizeViewport);
+
+      /* ======================================================================
+       * 19. BOOTSTRAP
+       * ====================================================================== */
+      function boot() {
+        resizeViewport();
+        updateSoundIcons();
+        setScene(SCENES.INTRO, false);
+        requestAnimationFrame(frame);
+      }
+      boot();
+      if (window.ResizeObserver) {
+        try { new ResizeObserver(() => resizeViewport()).observe(stageWrap.parentElement); } catch (e) {}
+      }
+    })();
+  </script>
 </body>
 <script src="finale.js" defer></script>
 </html>
