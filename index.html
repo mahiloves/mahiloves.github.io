@@ -9064,7 +9064,7 @@
         const c1 = COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
         const c2 = COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
 
-        sound.playFireworkLaunch(sx);
+        if (state.scene !== SCENES.FINALE || state.sceneTime < 10) sound.playFireworkLaunch(sx);
         state.rockets.push({
           x: sx, y: H + 15, tx, ty,
           vx: (tx - sx) * 1.15,
@@ -9076,7 +9076,7 @@
       function spawnFireworkBurst(x, y, c1 = null, c2 = null, soundScale = 1.0) {
         const primary = c1 || COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
         const secondary = c2 || COL_NAMES[Math.floor(Math.random() * COL_NAMES.length)];
-        sound.playFireworkBoom(x, soundScale);
+        if (state.scene !== SCENES.FINALE || state.sceneTime < 10) sound.playFireworkBoom(x, soundScale);
 
         sparks.burst(x, y, 44 + Math.floor(Math.random() * 24), {
           speedMin: 110, speedMax: 270, lifeMin: 0.95, lifeMax: 1.75,
