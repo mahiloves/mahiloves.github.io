@@ -1899,13 +1899,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 14px;
       overflow: hidden;
-      box-shadow:
-        0 0 0 1px rgba(214, 178, 96, 0.22),
-        0 26px 85px rgba(0, 0, 0, 0.88),
-        0 0 95px rgba(16, 26, 70, 0.48);
-      background: #03050f;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     #sceneCanvas {
@@ -7852,12 +7849,7 @@
       function buildBackground() {
         const c = makeOffscreen(W, H);
         const g = c.getContext('2d');
-        const grad = g.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0.0, 'rgb(5, 8, 26)');
-        grad.addColorStop(0.55, 'rgb(13, 21, 60)');
-        grad.addColorStop(1.0, 'rgb(3, 5, 15)');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, W, H);
+        
 
         // Soft radial midnight glow at (400, 590)
         const rg = g.createRadialGradient(400, 590, 0, 400, 590, 520);
@@ -7907,7 +7899,7 @@
           for (let x = 0; x < w; x++) {
             const nx = (x + 0.5 - w / 2) / (w / 2);
             const r = Math.sqrt(nx * nx * 0.85 + ny * ny * 0.85);
-            const dark = 0.62 * Math.pow(clamp(r / 1.15), 2.2);
+            const dark = 0.20 * Math.pow(clamp(r / 1.15), 2.2);
             const idx = (y * w + x) * 4;
             data[idx] = 0;
             data[idx + 1] = 0;
@@ -9949,6 +9941,21 @@
       boot();
       if (window.ResizeObserver) {
         try { new ResizeObserver(() => resizeViewport()).observe(stageWrap.parentElement); } catch (e) {}
+      }
+      if (window.IntersectionObserver) {
+        try {
+          const cakeSec = document.getElementById('section-cake');
+          let cakeSeen = false;
+          new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              const vis = en.isIntersecting && en.intersectionRatio >= 0.25;
+              if (vis && !cakeSeen && state.scene === SCENES.INTRO) {
+                setScene(SCENES.INTRO, false);
+              }
+              cakeSeen = vis;
+            });
+          }, { threshold: [0, 0.25, 0.5] }).observe(cakeSec);
+        } catch (e) {}
       }
     })();
   </script>
