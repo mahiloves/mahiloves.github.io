@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var IMG_URL = 'assets/finale-scene.jpg';
+  var IMG_URL = (window.innerHeight > window.innerWidth) ? 'assets/finale-scene-tall.jpg' : 'assets/finale-scene.jpg';
   var CINEMA_MS = 15600;
   var cinemaTimer = null;
 
@@ -14,7 +14,7 @@
     '.finale-scene-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}',
     '.finale-scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transform-origin:center 62%;will-change:transform;animation:fsSceneDrift 44s ease-in-out infinite alternate}',
     '@keyframes fsSceneDrift{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.18) translateY(-2.4%)}}',
-    '.finale-scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,16,.84) 0%,rgba(3,5,16,.22) 30%,rgba(3,5,16,.26) 56%,rgba(3,5,16,.92) 100%),radial-gradient(ellipse at 50% 60%,rgba(255,116,38,.14),rgba(3,5,16,0) 62%)}',
+    '.finale-scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,#030510 0%,rgba(3,5,16,.6) 14%,rgba(3,5,16,.22) 34%,rgba(3,5,16,.26) 56%,rgba(3,5,16,.92) 100%),radial-gradient(ellipse at 50% 60%,rgba(255,116,38,.14),rgba(3,5,16,0) 62%)}',
     '.fs-petal-host{position:absolute;inset:0;overflow:hidden}',
     '.fs-petal{position:absolute;top:-5vh;left:var(--fspx,50%);width:13px;height:19px;border-radius:62% 38% 55% 45%/55% 60% 40% 45%;background:radial-gradient(ellipse at 32% 30%,#ff8a97 0%,#b3122e 55%,#520a1b 100%);box-shadow:0 0 6px rgba(255,60,90,.35);opacity:0;will-change:transform,opacity;animation:fsPetalFall var(--fsdu,14s) linear infinite var(--fsde,0s)}',
     '@keyframes fsPetalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:var(--fspo,.85)}90%{opacity:var(--fspo,.85)}100%{transform:translate3d(var(--fssw,4vw),112vh,0) rotate(540deg);opacity:0}}',
