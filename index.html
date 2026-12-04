@@ -7115,6 +7115,7 @@
       visuals(false);
       subEl.textContent = 'ವಿರಾಮ…';
     }
+    window.hbVinylPause = pause;
     function next() { load((idx + 1) % songs.length, true); }
     function prev() { load((idx - 1 + songs.length) % songs.length, true); }
 

@@ -22,20 +22,13 @@
     '#btn-fs-cinema:hover{background:linear-gradient(135deg,rgba(234,88,12,.7),rgba(159,18,57,.7));border-color:rgba(255,180,120,.85);color:#fff}',
     '#fs-cinema{position:fixed;inset:0;z-index:120;background:#02030a;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .7s ease}',
     '#fs-cinema.show{opacity:1;pointer-events:auto}',
-    '#fs-cinema-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05)}',
-    '#fs-cinema.playing #fs-cinema-img{animation:fsZoom 15s ease-out forwards}',
+    '#fs-cinema-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(2px)}',
+    '#fs-cinema-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02030a;opacity:0;transition:opacity .8s ease}',
+    '#fs-cinema.playing #fs-cinema-video{opacity:1}',
     '@keyframes fsZoom{0%{opacity:0;transform:scale(1.05) translateY(0)}12%{opacity:1}100%{opacity:1;transform:scale(1.24) translateY(-1.6%)}}',
     '#fs-cinema-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 38%,rgba(0,0,0,.5) 100%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)}',
     '#fs-cinema-veil{position:absolute;inset:0;background:#02030a;opacity:0;pointer-events:none}',
-    '#fs-cinema.playing #fs-cinema-veil{animation:fsVeil 15s ease-in forwards}',
-    '@keyframes fsVeil{0%{opacity:0}70%{opacity:0}100%{opacity:1}}',
-    '#fs-cinema-text{position:absolute;left:0;right:0;bottom:12%;text-align:center;padding:0 7vw;opacity:0;transform:translateY(16px);font-family:"Noto Sans Kannada","Baloo Tamma 2",system-ui,-apple-system,sans-serif}',
-    '#fs-cinema.playing #fs-cinema-text{animation:fsText 15s ease-out forwards}',
-    '@keyframes fsText{0%{opacity:0;transform:translateY(16px)}20%{opacity:0;transform:translateY(16px)}32%{opacity:1;transform:translateY(0)}72%{opacity:1;transform:translateY(0)}86%{opacity:0;transform:translateY(-8px)}100%{opacity:0}}',
-    '#fs-cinema-text p{margin:0}',
-    '#fs-cinema-text .fs-kn{font-size:clamp(1.15rem,2.6vw,1.9rem);line-height:1.7;color:rgba(255,240,225,.96);text-shadow:0 2px 22px rgba(0,0,0,.85),0 0 46px rgba(255,150,80,.35)}',
-    '#fs-cinema-text .fs-en{margin-top:.9rem;font-size:clamp(.68rem,1.4vw,.85rem);letter-spacing:.35em;text-transform:uppercase;color:#f5c98a;text-shadow:0 1px 12px rgba(0,0,0,.8)}',
-    '#fs-cinema-skip{position:absolute;top:max(1.2rem,env(safe-area-inset-top));right:1.2rem;z-index:5;padding:.5rem 1rem;border-radius:9999px;font-size:.72rem;letter-spacing:.18em;color:rgba(254,205,170,.9);border:1px solid rgba(254,205,170,.4);background:rgba(2,3,10,.45);backdrop-filter:blur(6px);cursor:pointer;font-family:inherit}',
+                                    '#fs-cinema-skip{position:absolute;top:max(1.2rem,env(safe-area-inset-top));right:1.2rem;z-index:5;padding:.5rem 1rem;border-radius:9999px;font-size:.72rem;letter-spacing:.18em;color:rgba(254,205,170,.9);border:1px solid rgba(254,205,170,.4);background:rgba(2,3,10,.45);backdrop-filter:blur(6px);cursor:pointer;font-family:inherit}',
     '#fs-cinema-skip:hover{border-color:rgba(254,205,170,.9);color:#fff}',
     '@media (prefers-reduced-motion:reduce){.finale-scene-img,.fs-petal,#fs-cinema.playing #fs-cinema-img,#fs-cinema.playing #fs-cinema-veil,#fs-cinema.playing #fs-cinema-text{animation-duration:.01s!important;animation-iteration-count:1!important}}'
   ].join('\n');
@@ -124,24 +117,18 @@
   applyImage(cimg);
   cinema.appendChild(cimg);
 
+  var cvid = document.createElement('video');
+  cvid.id = 'fs-cinema-video';
+  cvid.src = 'assets/last-scene.mp4';
+  cvid.preload = 'none';
+  cvid.playsInline = true;
+  cvid.setAttribute('playsinline', '');
+  cvid.setAttribute('webkit-playsinline', '');
+  cinema.appendChild(cvid);
+
   var vignette = el('div');
   vignette.id = 'fs-cinema-vignette';
   cinema.appendChild(vignette);
-
-  var cpetals = el('div', 'fs-petal-host');
-  cpetals.id = 'fs-cinema-petals';
-  cinema.appendChild(cpetals);
-
-  var veil = el('div');
-  veil.id = 'fs-cinema-veil';
-  cinema.appendChild(veil);
-
-  var text = el('div');
-  text.id = 'fs-cinema-text';
-  text.innerHTML =
-    '<p class="fs-kn">\u0CA8\u0CBF\u0CA8\u0CCD\u0CA8 \u0CA8\u0CC6\u0CA8\u0CAA\u0CC1\u0C97\u0CB3\u0CC1 \u0CA8\u0CA8\u0CCD\u0CA8 \u0CAA\u0CCD\u0CB0\u0CAA\u0C82\u0C9A\u0CB5\u0CA8\u0CCD\u0CA8\u0CC7 \u0CAC\u0CC6\u0CB3\u0C97\u0CBF\u0CB8\u0CBF\u0CA6\u0CC6.</p>' +
-    '<p class="fs-en">Until you became the best part of mine \u2728</p>';
-  cinema.appendChild(text);
 
   var skip = el('button');
   skip.type = 'button';
@@ -156,18 +143,23 @@
     cinema.classList.remove('show');
     cinema.classList.remove('playing');
     cinema.setAttribute('aria-hidden', 'true');
+    if (typeof cvid !== 'undefined') {
+      cvid.pause();
+      try { cvid.currentTime = 0; } catch (e) {}
+    }
   }
 
   function playCinema() {
     if (cinema.classList.contains('show')) return;
     endCinema();
-    makePetals(cpetals, 12);
+    if (window.hbVinylPause) { try { window.hbVinylPause(); } catch (e) {} }
     cinema.classList.add('show');
     cinema.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { cinema.classList.add('playing'); });
     });
-    cinemaTimer = setTimeout(endCinema, CINEMA_MS);
+    var p = cvid.play();
+    if (p && p.catch) p.catch(function () {});
   }
 
   if (btn) btn.addEventListener('click', playCinema);
