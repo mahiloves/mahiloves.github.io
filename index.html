@@ -1053,7 +1053,7 @@
       font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;color:#fff;text-align:center;line-height:1.5}
     .vinyl-label::after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#0b0620}
     .vinyl-photo{overflow:hidden;box-shadow:0 0 26px rgba(255,95,162,.45),0 0 52px rgba(124,58,237,.35)}
-    .vinyl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;filter:saturate(1.05)}
+    .vinyl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.18);opacity:0;transition:opacity .9s ease;filter:saturate(1.05)}
     .vinyl-photo img.show{opacity:1}
     .vinyl-photo::after{z-index:4;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
     .vph-cap{position:absolute;bottom:8%;left:0;right:0;z-index:3;font-size:.5rem;letter-spacing:.25em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
@@ -7031,7 +7031,9 @@
     // --- photo gallery inside the vinyl centre ---
     var phA = document.getElementById('vphA'), phB = document.getElementById('vphB');
     var phFront = phA, phBack = phB, phIdx = 0, phTimer = null, phStarted = false;
-    function phFile(n) { return 'photos/photo_' + ('0' + (n + 1)).slice(-2) + '.jpg'; }
+    var phList = ['01','02','03','04','07','08','09','10','11','12','14','15','16','17','18','19','20','21','23','24','25','26','27','29','30','31','32','33','34','35','36','38','39','41','42','45','46','47','49','51','53','54','58','59','61','62','63','64','65','66','67','68','72','73','74','75','76','77','79','80','81','82','84','85','86','88','89','90','91','93','95','96','97','98','99','100','101','110','112','113','114','116','118','119','121','122','123','125','126','127','128','130','132','133','134','136','138','139','140','141','143','144','145','146','147','148','149','150','151','152','153','154','155','156','157','159','160','161'];
+    var phLen = phList.length;
+    function phFile(n) { return 'photos/photo_' + phList[n] + '.jpg'; }
     function phShow(n) {
       var img = phBack;
       img.onload = function () {
@@ -7042,15 +7044,15 @@
       img.src = phFile(n);
       phIdx = n;
       var pre = new Image();
-      pre.src = phFile((n + 1) % 161);
+      pre.src = phFile((n + 1) % phLen);
     }
     function phJump(i) {
       if (!phStarted) {
         phStarted = true;
-        phShow((i * 3) % 161);
-        phTimer = setInterval(function () { phShow((phIdx + 1) % 161); }, 7500);
+        phShow((i * 3) % phLen);
+        phTimer = setInterval(function () { phShow((phIdx + 1) % phLen); }, 7500);
       } else {
-        phShow((i * 3 + 1) % 161);
+        phShow((i * 3 + 1) % phLen);
       }
     }
 
