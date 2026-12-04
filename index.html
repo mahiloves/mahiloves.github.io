@@ -1052,6 +1052,11 @@
       background:radial-gradient(circle at 50% 50%,#ff5fa2,#7c3aed 70%);box-shadow:0 0 24px rgba(255,95,162,.5);
       font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;color:#fff;text-align:center;line-height:1.5}
     .vinyl-label::after{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:#0b0620}
+    .vinyl-photo{overflow:hidden;box-shadow:0 0 26px rgba(255,95,162,.45),0 0 52px rgba(124,58,237,.35)}
+    .vinyl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;filter:saturate(1.05)}
+    .vinyl-photo img.show{opacity:1}
+    .vinyl-photo::after{z-index:4;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+    .vph-cap{position:absolute;bottom:8%;left:0;right:0;z-index:3;font-size:.5rem;letter-spacing:.25em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
     .vinyl-shine{position:absolute;inset:0;border-radius:50%;
       background:conic-gradient(from 200deg,transparent 0 40%,rgba(255,255,255,.09) 45%,transparent 55% 100%)}
     .vinyl-arm{position:absolute;top:-8px;right:-26px;width:130px;height:170px;transform:rotate(18deg);
@@ -4941,7 +4946,7 @@
           <div class="vinyl-stage">
             <div class="vinyl-disc" id="vinylDisc">
               <div class="vinyl-grooves"></div>
-              <div class="vinyl-label"><span>KEERTHI<br>&#10022; UNIVERSE &#10022;</span></div>
+              <div class="vinyl-label vinyl-photo" id="vinylPhoto"><img id="vphA" alt="Keerthi memory"><img id="vphB" alt="Keerthi memory"><span class="vph-cap">&#10022; KEERTHI &#10022;</span></div>
               <div class="vinyl-shine"></div>
             </div>
             <div class="vinyl-arm" id="vinylArm"><div class="arm-stick"></div><div class="arm-head"></div></div>
@@ -7023,6 +7028,32 @@
     var noteEl = document.getElementById('vinylNote');
     if (!listEl) return;
 
+    // --- photo gallery inside the vinyl centre ---
+    var phA = document.getElementById('vphA'), phB = document.getElementById('vphB');
+    var phFront = phA, phBack = phB, phIdx = 0, phTimer = null, phStarted = false;
+    function phFile(n) { return 'photos/photo_' + ('0' + (n + 1)).slice(-2) + '.jpg'; }
+    function phShow(n) {
+      var img = phBack;
+      img.onload = function () {
+        img.classList.add('show');
+        phFront.classList.remove('show');
+        var t = phFront; phFront = img; phBack = t;
+      };
+      img.src = phFile(n);
+      phIdx = n;
+      var pre = new Image();
+      pre.src = phFile((n + 1) % 161);
+    }
+    function phJump(i) {
+      if (!phStarted) {
+        phStarted = true;
+        phShow((i * 3) % 161);
+        phTimer = setInterval(function () { phShow((phIdx + 1) % 161); }, 7500);
+      } else {
+        phShow((i * 3 + 1) % 161);
+      }
+    }
+
     var audio = new Audio();
     audio.preload = 'auto';
     var idx = -1, playing = false, fadeTimer = null, bgmPaused = false, retryDone = false;
@@ -7055,6 +7086,7 @@
       retryDone = false;
       audio.src = src(i);
       highlight();
+      phJump(i);
       titleEl.textContent = (i + 1) + '. ' + songs[i];
       subEl.textContent = 'ಹಾಡು ಲೋಡ್ ಆಗುತ್ತಿದೆ…';
       if (autoplay) play();
