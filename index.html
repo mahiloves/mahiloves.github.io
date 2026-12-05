@@ -356,6 +356,27 @@
       animation:wsIn .95s cubic-bezier(.22,1,.36,1) backwards;
       animation-delay:var(--d,0s);
     }
+    .section-welcome.welcome-go .sp{
+      animation:spIn .8s cubic-bezier(.22,1,.36,1) backwards;
+    }
+    @keyframes spIn{
+      from{opacity:0;transform:translateY(14px);filter:blur(6px)}
+      to{opacity:1;transform:translateY(0);filter:blur(0)}
+    }
+    .gold-grad-wide{
+      background:linear-gradient(115deg,#ffffff 0%,#fef08a 22%,#fbbf24 38%,#fff7d6 47%,#f59e0b 60%,#fef08a 78%,#fbbf24 100%);
+      background-size:220% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+    }
+    .section-welcome.welcome-go .ws-title{
+      animation:wsTitle 1.5s cubic-bezier(.22,1,.36,1) backwards .3s,
+                goldSweep 5.5s ease-in-out 2s infinite;
+    }
+    @keyframes wsTitle{
+      from{opacity:0;letter-spacing:.6em;filter:blur(12px);transform:scale(1.05)}
+      to{opacity:1;letter-spacing:.2em;filter:blur(0);transform:scale(1)}
+    }
     @keyframes wsIn{
       from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(7px)}
       to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
@@ -2404,23 +2425,23 @@
         <div class="halo-orbit-1" aria-hidden="true"></div>
         <div class="halo-orbit-2" aria-hidden="true"></div>
 
-        <p class="ws relative z-10 text-xs sm:text-sm uppercase tracking-[0.42em] text-amber-300/85 mb-4 font-poppins" style="--d:.15s">
+        <p class="relative z-10 text-xs sm:text-sm uppercase tracking-[0.42em] text-amber-300/85 mb-4 font-poppins" data-split="chars" data-d="0.15" data-step="0.04">
           You Are My Universe
         </p>
 
-        <h1 class="ws gold-shine relative z-10 font-cinzel font-bold text-5xl sm:text-7xl md:text-8xl tracking-[0.2em] text-gold-gradient keerthi-glow mb-5" style="--d:.3s">
+        <h1 class="ws-title gold-grad-wide relative z-10 font-cinzel font-bold text-5xl sm:text-7xl md:text-8xl tracking-[0.2em] text-gold-gradient keerthi-glow mb-5">
           KEERTHI
         </h1>
 
-        <h2 class="ws scroll-reveal sr-d1 relative z-10 font-cormorant italic font-semibold text-3xl sm:text-4xl md:text-5xl text-white/95 mb-7 drop-shadow-[0_0_24px_rgba(251,191,36,0.38)]" style="--d:.55s">
+        <h2 class="scroll-reveal sr-d1 relative z-10 font-cormorant italic font-semibold text-3xl sm:text-4xl md:text-5xl text-white/95 mb-7 drop-shadow-[0_0_24px_rgba(251,191,36,0.38)]" data-split="words" data-d="0.55" data-step="0.12">
           Welcome to Your Universe ✨
         </h2>
 
-        <div class="ws relative z-10 space-y-2.5 max-w-xl mx-auto mb-11" style="--d:.75s">
-          <p class="font-cormorant text-xl sm:text-2xl text-slate-100/95 leading-relaxed">
+        <div class="relative z-10 space-y-2.5 max-w-xl mx-auto mb-11">
+          <p class="font-cormorant text-xl sm:text-2xl text-slate-100/95 leading-relaxed" data-split="words" data-d="0.75" data-step="0.07">
             Tonight, the stars have a reason to shine.
           </p>
-          <p class="font-cormorant text-xl sm:text-2xl text-amber-200/95 leading-relaxed">
+          <p class="font-cormorant text-xl sm:text-2xl text-amber-200/95 leading-relaxed" data-split="words" data-d="0.95" data-step="0.07">
             Because this universe celebrates you.
           </p>
         </div>
@@ -2434,6 +2455,33 @@
         </a>
       </div>
     </section>
+
+    <script>
+      (function () {
+        var sec = document.getElementById('section-welcome');
+        if (!sec) return;
+        sec.querySelectorAll('[data-split]').forEach(function (el) {
+          var mode = el.getAttribute('data-split');
+          var base = parseFloat(el.getAttribute('data-d') || '0');
+          var step = parseFloat(el.getAttribute('data-step') || '0.06');
+          var text = el.textContent;
+          el.textContent = '';
+          var units = mode === 'chars' ? Array.from(text) : text.split(/\s+/).filter(Boolean);
+          var i = 0;
+          units.forEach(function (u) {
+            if (!u || u === ' ') { el.appendChild(document.createTextNode(' ')); return; }
+            var sp = document.createElement('span');
+            sp.className = 'sp';
+            sp.style.display = 'inline-block';
+            sp.textContent = u;
+            sp.style.animationDelay = (base + i * step).toFixed(2) + 's';
+            el.appendChild(sp);
+            if (mode === 'words') el.appendChild(document.createTextNode(' '));
+            i++;
+          });
+        });
+      })();
+    </script>
 
     <!-- ===================================================================
          SECTION 3: LIFE JOURNEY — ಕಾಲದೊಂದಿಗೆ ಸಾಗಿದ ಪಯಣ
