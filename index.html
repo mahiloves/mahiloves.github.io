@@ -5685,9 +5685,17 @@
           requestAnimationFrame(step);
         }
 
+        const suppressors = {};
+        function suppress(reason, on) {
+          suppressors[reason] = !!on;
+          let any = false;
+          for (const k in suppressors) { if (suppressors[k]) { any = true; break; } }
+          if (!useExternalMp3) return;
+          if (any) fadeAudioElTo(0, 0.6);
+          else if (isPlaying && !userPaused) fadeAudioElTo(normalVol, 1.4);
+        }
         function duck(down) {
-          if (!useExternalMp3 || !isPlaying) return;
-          fadeAudioElTo(down ? 0.04 : normalVol, 0.9);
+          suppress('countdown', down);
         }
 
         function updateUI() {
@@ -5798,7 +5806,7 @@
         window.addEventListener('pointerdown', unlockSilently, { passive: true });
         window.addEventListener('keydown', unlockSilently, { passive: true });
 
-        const CosmicAudioAPI = { play, pause, toggle, unmute, playChime, setCustomLocalMp3, duck };
+        const CosmicAudioAPI = { play, pause, toggle, unmute, playChime, setCustomLocalMp3, duck, suppress };
         try { window.CosmicAudio = CosmicAudioAPI; } catch (e) {}
         return CosmicAudioAPI;
       })();
@@ -7340,12 +7348,7 @@
       if (idx < 0) { load(0, true); return; }
       var first = !bgmPaused;
       audio.play().then(function () {
-        if (first) {
-          bgmPaused = true;
-          document.querySelectorAll('audio').forEach(function (a) {
-            if (a !== audio && !a.paused) a.pause();
-          });
-        }
+        try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('vinyl', true); } catch (e) {}
         subEl.textContent = '✨ ಈಗ ಬಾರಿಸುತ್ತಿದೆ…';
         visuals(true);
         audio.volume = 0;
@@ -7359,6 +7362,7 @@
     function pause() {
       if (fadeTimer) { fade(0, 0.8, function () { audio.pause(); }); }
       else { audio.pause(); }
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('vinyl', false); } catch (e) {}
       visuals(false);
       subEl.textContent = 'ವಿರಾಮ…';
     }
@@ -7395,6 +7399,7 @@
         return;
       }
       retryDone = false;
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('vinyl', false); } catch (e) {}
       subEl.textContent = '📁 ' + src(idx) + ' ಸಿಗಲಿಲ್ಲ — ಆ ಫೈಲ್ ಸೇರಿಸಿ';
       visuals(false);
     });
@@ -10332,11 +10337,13 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         var p = player.play();
+        try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('video', true); } catch (e) {}
         if (p && p.catch) { p.catch(function () {}); }
         var closeBtn = modal.querySelector('.video-modal-close');
         if (closeBtn) { closeBtn.focus(); }
       }
       function closeVideo() {
+        try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('video', false); } catch (e) {}
         try { player.pause(); } catch (e) {}
         player.removeAttribute('src');
         player.load();
