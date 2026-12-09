@@ -96,13 +96,13 @@
   /* 2. The Last Scene button */
   var replay = document.getElementById('btn-replay-intro-finale');
   var btn = null;
-  var fsFooter = document.querySelector('#section-finale footer');
-  if (fsFooter && !document.getElementById('btn-fs-cinema')) {
+  var fsSec = document.getElementById('section-finale');
+  if (fsSec && !document.getElementById('btn-fs-cinema')) {
     btn = el('button');
     btn.type = 'button';
     btn.id = 'btn-fs-cinema';
     btn.textContent = 'The Last Scene \uD83C\uDF39';
-    fsFooter.parentNode.appendChild(btn);
+    fsSec.appendChild(btn);
   }
 
   /* 3. Cinematic overlay */
