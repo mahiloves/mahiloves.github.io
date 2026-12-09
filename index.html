@@ -4075,9 +4075,12 @@
 
     function exitMiniGame() {
       clearMiniCleanups();
-      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
       document.getElementById("miniModal").classList.remove("open");
       startLevel(mgActiveLevel || 1);
+      isPaused = true;
+      document.getElementById("pauseOverlay").classList.remove("hidden");
+      document.getElementById("pauseBtn").textContent = "\u25B6";
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
     }
 
     function openMiniGameIntro(lvl) {
