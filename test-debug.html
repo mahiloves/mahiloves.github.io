@@ -10522,27 +10522,26 @@
     try { var r = origSpr.apply(this, arguments); out.push('showPoemReward OK'); return r; }
     catch (e) { out.push('showPoemReward THREW: ' + e.message + ' || ' + String(e.stack || '').split('\n').slice(0, 3).join(' ~ ')); }
   };
+  var origSl = window.startLevel;
+  window.startLevel = function (n) {
+    out.push('startLevel CALLED with ' + n);
+    try { return origSl.apply(this, arguments); } catch (e) { out.push('startLevel THREW: ' + e.message); }
+  };
+  function cov(sc) {
+    try {
+      var d = sc.getContext('2d').getImageData(0, 0, sc.width, sc.height).data;
+      var clear = 0;
+      for (var i = 3; i < d.length; i += 4) { if (d[i] === 0) clear++; }
+      return (100 * clear / (d.length / 4)).toFixed(1);
+    } catch (e) { return 'ERR:' + e.message; }
+  }
   function stateLine() {
     var mm = document.getElementById('miniModal');
     var po = document.getElementById('pauseOverlay');
     var acts = Array.prototype.map.call(document.getElementById('mgActions').querySelectorAll('button'), function (b) { return b.textContent.trim(); }).join('|');
     var sc = document.getElementById('scratchCanvas');
     var rect = sc ? sc.getBoundingClientRect() : null;
-    var cov = '';
-    if (sc) {
-      try {
-        var d = sc.getContext('2d').getImageData(0, 0, 300, 170).data;
-        var clear = 0;
-        for (var i = 3; i < d.length; i += 4) { if (d[i] === 0) clear++; }
-        cov = ' cleared%=' + (100 * clear / (d.length / 4)).toFixed(1);
-      } catch (e) { cov = ' covERR=' + e.message; }
-    }
-    var stack = '';
-    try {
-      var els = document.elementsFromPoint(636, 331);
-      stack = ' STACK[' + els.slice(0, 6).map(function (el) { return el.tagName + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').slice(0, 2).join('.') : '') + '(pe:' + getComputedStyle(el).pointerEvents + ',z:' + getComputedStyle(el).zIndex + ')'; }).join(' > ') + ']';
-    } catch (e2) { stack = ' STACKERR=' + e2.message; }
-    return 'STATE modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' kicker=' + document.getElementById('mgKicker').textContent + ' actions=[' + acts + '] scratch=' + !!sc + (rect ? ' rect=[' + Math.round(rect.left) + ',' + Math.round(rect.top) + ' ' + Math.round(rect.width) + 'x' + Math.round(rect.height) + ']' : '') + cov + stack + ' status=' + document.getElementById('mgStatus').textContent;
+    return 'STATE modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' kicker=' + document.getElementById('mgKicker').textContent + ' hudLevel=' + document.getElementById('hudLevel').textContent + ' actions=[' + acts + '] scratch=' + !!sc + (rect ? ' rect=[' + Math.round(rect.left) + ',' + Math.round(rect.top) + ' ' + Math.round(rect.width) + 'x' + Math.round(rect.height) + ']' : '') + (sc ? ' cov=' + cov(sc) : '') + ' status=' + document.getElementById('mgStatus').textContent;
   }
   var pre = null;
   function ensurePre() {
@@ -10551,37 +10550,72 @@
     pre.id = 'fo_dbg_report';
     pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:60vh;overflow:auto;';
     document.body.appendChild(pre);
+    setInterval(function () { pre.textContent = 'FO DBG REPORT v7 (live)\n' + out.join('\n') + '\n' + stateLine(); }, 500);
   }
-  if (!localStorage.getItem('fo_dbg_v6')) {
-    localStorage.setItem('fo_dbg_v6', '1');
-    localStorage.setItem('keerthi_universe_poetry_v1', JSON.stringify({ unlockedPoems: [1], bonusUnlocked: false, nextLevel: 2 }));
-    location.reload();
-    return;
+  function mkEv(type, x, y) {
+    if (window.PointerEvent) return new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y });
+    var e = new Event(type, { bubbles: true }); e.clientX = x; e.clientY = y; return e;
   }
-  setTimeout(function () {
+  function sleep(ms) { return new Promise(function (res) { origST.call(window, res, ms); }); }
+  async function run() {
     try {
-      out.push('S0 loaded');
+      var introOv = document.getElementById('intro-overlay');
+      out.push('intro-finished at load? ' + introOv.classList.contains('intro-finished'));
+      var waited = 0;
+      while (!introOv.classList.contains('intro-finished') && waited < 24000) { await sleep(500); waited += 500; }
+      out.push('intro finished after ' + waited + 'ms');
+      stateLine && out.push(stateLine());
       openMiniGameIntro(2);
       out.push('S1 intro open');
       var b1 = document.querySelector('#mgActions .btn-primary');
-      if (b1) b1.click();
-      out.push('S2 play clicked');
-      setTimeout(function () {
-        var sc = document.getElementById('scratchCanvas');
-        if (sc) {
-          sc.addEventListener('pointerdown', function (ev) { out.push('MY-LISTENER pointerdown clientX=' + Math.round(ev.clientX) + ' clientY=' + Math.round(ev.clientY)); });
-          sc.addEventListener('pointermove', function (ev) { /* quiet */ });
-          out.push('MY-LISTENER attached to live canvas');
+      if (b1) b1.click(); else out.push('NO PLAY BTN');
+      await sleep(800);
+      out.push('S2 launched');
+      var all = document.querySelectorAll('canvas');
+      out.push('CANVASES in document: ' + all.length);
+      for (var i = 0; i < all.length; i++) {
+        var c = all[i];
+        if (c.width === 300 && c.height === 170) {
+          var p = c.parentElement;
+          out.push('scratch-like canvas[' + i + '] id=' + c.id + ' connected=' + c.isConnected + ' parent=' + (p ? (p.id || p.className) : 'none') + ' cov=' + cov(c));
         }
-        ensurePre();
-        setInterval(function () { pre.textContent = 'FO DBG REPORT v6 (live)\n' + out.join('\n') + '\n' + stateLine(); }, 500);
-      }, 900);
+      }
+      var sc = document.getElementById('scratchCanvas');
+      if (!sc) { out.push('NO SCRATCH CANVAS'); ensurePre(); return; }
+      var r0 = sc.getBoundingClientRect();
+      out.push('scratch rect before dispatch: [' + Math.round(r0.left) + ',' + Math.round(r0.top) + ' ' + Math.round(r0.width) + 'x' + Math.round(r0.height) + '] cov=' + cov(sc));
+      sc.addEventListener('pointerdown', function (ev) { out.push('MY-LISTENER fired clientX=' + Math.round(ev.clientX)); });
+      sc.dispatchEvent(mkEv('pointerdown', 150, 85));
+      await sleep(80);
+      out.push('after PROBE dispatch: cov=' + cov(sc));
+      if (parseFloat(cov(sc)) < 0.2) {
+        var c2 = sc.getContext('2d');
+        c2.globalCompositeOperation = 'destination-out';
+        c2.beginPath(); c2.arc(60, 40, 22, 0, Math.PI * 2); c2.fill();
+        out.push('after MANUAL erasure: cov=' + cov(sc) + ' (if >0, canvas fine; listeners are the problem)');
+      }
+      for (var r = 0; r < 6; r++) {
+        for (var x = 6; x <= 294; x += 8) {
+          sc.dispatchEvent(mkEv('pointerdown', x, [20, 45, 70, 95, 120, 145][r]));
+          sc.dispatchEvent(mkEv('pointermove', x + 4, [20, 45, 70, 95, 120, 145][r] + 4));
+          sc.dispatchEvent(mkEv('pointerup', x, [20, 45, 70, 95, 120, 145][r]));
+          await sleep(6);
+        }
+      }
+      out.push('dense scratch done, cov=' + cov(sc));
+      await sleep(2600);
+      out.push('S3 after scratch+wait: ' + stateLine());
+      var nxt = null;
+      document.querySelectorAll('#mgActions button').forEach(function (b) { if (b.textContent.indexOf('\u0CAE\u0CC1\u0C82\u0CA6\u0CBF\u0CA8') !== -1) nxt = b; });
+      if (nxt) { nxt.click(); out.push('clicked next-level'); }
+      else out.push('NEXT-LEVEL BTN NOT FOUND');
+      await sleep(800);
+      out.push('S4 final: ' + stateLine());
     } catch (e) {
-      out.push('FATAL: ' + (e && e.message));
-      ensurePre();
-      pre.textContent = 'FO DBG REPORT v5\n' + out.join('\n');
+      out.push('FATAL: ' + (e && e.message) + ' || ' + String(e.stack || '').split('\n').slice(0, 2).join(' ~ '));
     }
-  }, 600);
+  }
+  setTimeout(function () { ensurePre(); run(); }, 600);
 })();
 </script>
 </body>
