@@ -3531,6 +3531,7 @@
     function togglePause() {
       if (!isPlaying && !isPaused) return;
       isPaused = !isPaused;
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', isPaused ? false : 0.3); } catch (e) {}
       document.getElementById("pauseOverlay").classList.toggle("hidden", !isPaused);
       document.getElementById("pauseBtn").textContent = isPaused ? "▶" : "❚❚";
       if (!isPaused) {
@@ -3565,6 +3566,7 @@
       rockWarnings = [];
       isPaused = false;
       isPlaying = true;
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', 0.3); } catch (e) {}
 
       document.getElementById("pauseBtn").textContent = "❚❚";
       hideStageOverlays();
@@ -3955,6 +3957,7 @@
               hudDirty = true;
               if (lives <= 0) {
                 isPlaying = false;
+                try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
                 updateHUD();
                 document.getElementById("gameOverOverlay").classList.remove("hidden");
                 return;
@@ -5686,12 +5689,18 @@
         }
 
         const suppressors = {};
-        function suppress(reason, on) {
-          suppressors[reason] = !!on;
-          let any = false;
-          for (const k in suppressors) { if (suppressors[k]) { any = true; break; } }
+        function suppress(reason, level) {
+          let v = false;
+          if (typeof level === 'number') v = Math.max(0, Math.min(1, level));
+          else if (level) v = 0;
+          suppressors[reason] = v;
+          let target = null;
+          for (const k in suppressors) {
+            const sv = suppressors[k];
+            if (sv !== false) target = (target === null) ? sv : Math.min(target, sv);
+          }
           if (!useExternalMp3) return;
-          if (any) { fadeToken++; audioEl.volume = 0; }
+          if (target !== null) { fadeToken++; audioEl.volume = target; }
           else if (isPlaying && !userPaused) fadeAudioElTo(normalVol, 1.2);
         }
         function duck(down) {
