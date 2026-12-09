@@ -152,6 +152,10 @@
     }
 
     /* Gold Radiant Typography */
+    .vid-frame { width: 100%; height: auto; display: block; border-radius: 1.25rem; background: rgba(0,0,0,0.45); border: 1px solid rgba(252,211,77,0.28); box-shadow: 0 8px 34px rgba(0,0,0,0.5), 0 0 22px rgba(252,211,77,0.08); }
+    .vid-frame:focus-visible { outline: 2px solid rgba(252,211,77,0.6); outline-offset: 3px; }
+    .vid-tile { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease; }
+    .vid-tile:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(0,0,0,0.55), 0 0 34px rgba(252,211,77,0.14); }
     .text-gold-gradient {
       background: linear-gradient(135deg, #ffffff 0%, #fef08a 34%, #fbbf24 68%, #f59e0b 100%);
       -webkit-background-clip: text;
@@ -2393,6 +2397,7 @@
     <button class="nav-dot-btn" data-target="section-gallery" title="360° Universe of Memories"></button>
         <button class="nav-dot-btn" data-target="section-mystery" title="The Mystery of the Universe"></button>
         <button class="nav-dot-btn" data-target="section-music" title="Cosmic Vinyl Player"></button>
+    <button class="nav-dot-btn" data-target="section-videos" title="Little Films of Us"></button>
     <button class="nav-dot-btn" data-target="section-finale" title="Cosmic Finale"></button>
   </nav>
 
@@ -5071,6 +5076,40 @@
     </section>
 
 <!-- ===================================================================
+         SECTION: LITTLE FILMS OF US — ನಾಲ್ಕು ವಿಶೇಷ ವಿಡಿಯೊಗಳು
+         =================================================================== -->
+    <section id="section-videos" class="reveal-section relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
+      <div class="relative z-10 max-w-5xl mx-auto text-center">
+        <p class="text-xs sm:text-sm text-amber-200/90 tracking-[0.4em] uppercase mb-3">&#10022; FEEL EVERY MOMENT &#10022;</p>
+        <h2 class="scroll-reveal sr-d1 font-cinzel font-bold text-3xl sm:text-5xl text-stone-100 tracking-[0.08em] mb-4" style="text-shadow: 0 0 28px rgba(253,224,71,0.22), 0 2px 18px rgba(0,0,0,0.55);">LITTLE FILMS <span class="text-gold-gradient keerthi-glow">OF US</span></h2>
+        <div class="flex items-center justify-center gap-3 mb-12" aria-hidden="true">
+          <span class="block h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-amber-300/60"></span>
+          <span class="text-amber-300/80 text-xs">&#10022;</span>
+          <span class="block h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-amber-300/60"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <figure class="scroll-reveal sr-d1 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
+            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Birthday wish</figcaption>
+            <video class="vid-frame" src="assets/videos/birthday-wish.mp4" controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="scroll-reveal sr-d2 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
+            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Your moments</figcaption>
+            <video class="vid-frame" src="assets/videos/your-moments.mp4" controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="scroll-reveal sr-d3 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
+            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Once special</figcaption>
+            <video class="vid-frame" src="assets/videos/once-special.mp4" controls playsinline preload="metadata"></video>
+          </figure>
+          <figure class="scroll-reveal sr-d4 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
+            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Remember you</figcaption>
+            <video class="vid-frame" src="assets/videos/remember-you.mp4" controls playsinline preload="metadata"></video>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+<!-- ===================================================================
          SECTION 7: COSMIC FINALE — ಅಂತಿಮ ಶುಭಹಾರೈಕೆ
          =================================================================== -->
     <section id="section-finale" class="reveal-section cosmic-horizon relative min-h-[82vh] flex flex-col items-center justify-center px-5 py-28 text-center">
@@ -7035,6 +7074,7 @@
         'section-gallery',
         'section-mystery',
         'section-music',
+        'section-videos',
         'section-finale'
       ];
       const navObserver = new IntersectionObserver((entries) => {
