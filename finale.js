@@ -12,7 +12,7 @@
   var CSS = [
     '/* Eternal scene: knight & glowing bride */',
     '.finale-scene-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}',
-    '.finale-scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;transform-origin:center 62%;will-change:transform;animation:fsSceneDrift 44s ease-in-out infinite alternate}',
+    '.finale-scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;transform-origin:center 62%;will-change:transform;animation:fsSceneDrift 44s ease-in-out infinite alternate}',
     '@keyframes fsSceneDrift{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.18) translateY(-2.4%)}}',
     '.finale-scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,#030510 0%,rgba(3,5,16,.6) 14%,rgba(3,5,16,.22) 34%,rgba(3,5,16,.26) 56%,rgba(3,5,16,.92) 100%),radial-gradient(ellipse at 50% 60%,rgba(255,116,38,.14),rgba(3,5,16,0) 62%)}',
     '.fs-petal-host{position:absolute;inset:0;overflow:hidden}',
