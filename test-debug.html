@@ -10507,7 +10507,7 @@
   window.setTimeout = function (fn, ms) {
     var txt = '';
     try { txt = String(fn); } catch (e) {}
-    var tag = (txt.indexOf('showPoemReward') !== -1) ? 'SCRATCH_POEM_TIMER' : null;
+    var tag = (txt.indexOf('showPoemReward(lvl)') !== -1) ? 'SCRATCH_POEM_TIMER' : null;
     if (tag) out.push('TIMER REGISTERED: ' + tag + ' ' + ms + 'ms');
     var wrapped = function () {
       if (tag) out.push('TIMER FIRED: ' + tag);
@@ -10521,24 +10521,45 @@
     try { var r = origSpr.apply(this, arguments); out.push('showPoemReward OK'); return r; }
     catch (e) { out.push('showPoemReward THREW: ' + e.message + ' || ' + String(e.stack || '').split('\n').slice(0, 3).join(' ~ ')); }
   };
-  var origMpu = window.markPoemUnlocked;
-  window.markPoemUnlocked = function () {
-    out.push('markPoemUnlocked CALLED lvl=' + arguments[0]);
-    try { return origMpu.apply(this, arguments); } catch (e) { out.push('markPoemUnlocked THREW: ' + e.message); }
-  };
-  var origChime = window.playCelebrationChime;
-  window.playCelebrationChime = function () {
-    out.push('playCelebrationChime CALLED');
-    try { return origChime.apply(this, arguments); } catch (e) { out.push('playCelebrationChime THREW: ' + e.message); }
+  var origSl = window.startLevel;
+  window.startLevel = function (n) {
+    out.push('startLevel CALLED with ' + n);
+    try { return origSl.apply(this, arguments); } catch (e) { out.push('startLevel THREW: ' + e.message); }
   };
   function state(tag) {
     var mm = document.getElementById('miniModal');
     var po = document.getElementById('pauseOverlay');
     var acts = Array.prototype.map.call(document.getElementById('mgActions').querySelectorAll('button'), function (b) { return b.textContent.trim(); }).join('|');
-    out.push(tag + ' || modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' || kicker=' + document.getElementById('mgKicker').textContent + ' || actions=' + acts + ' || stageHasScratch=' + !!document.getElementById('scratchCanvas') + ' || status=' + document.getElementById('mgStatus').textContent);
+    out.push(tag + ' || modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' || kicker=' + document.getElementById('mgKicker').textContent + ' || hudLevel=' + document.getElementById('hudLevel').textContent + ' || actions=' + acts + ' || scratch=' + !!document.getElementById('scratchCanvas') + ' || status=' + document.getElementById('mgStatus').textContent);
   }
-  if (!localStorage.getItem('fo_dbg_v2')) {
-    localStorage.setItem('fo_dbg_v2', '1');
+  function denseScratch() {
+    var sc = document.getElementById('scratchCanvas');
+    if (!sc) { out.push('NO SCRATCH CANVAS'); return; }
+    var ys = [20, 45, 70, 95, 120, 145], n = 0;
+    for (var r = 0; r < 6; r++) {
+      for (var x = 6; x <= 294; x += 8) {
+        var e = new Event('pointerdown', { bubbles: true }); e.clientX = x; e.clientY = ys[r]; sc.dispatchEvent(e);
+        var m = new Event('pointermove', { bubbles: true }); m.clientX = x + 4; m.clientY = ys[r] + 4; sc.dispatchEvent(m);
+        var u = new Event('pointerup', { bubbles: true }); sc.dispatchEvent(u);
+        n++;
+      }
+    }
+    var sctx = sc.getContext('2d');
+    var d = sctx.getImageData(0, 0, 300, 170).data;
+    var clear = 0;
+    for (var i = 3; i < d.length; i += 4) { if (d[i] === 0) clear++; }
+    out.push('scratch triples: ' + n + ' | cleared%: ' + (100 * clear / (d.length / 4)).toFixed(1));
+  }
+  function dump(tag) {
+    var pre = document.createElement('pre');
+    pre.id = 'fo_dbg_report';
+    pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:94vh;overflow:auto;';
+    pre.textContent = 'FO DBG REPORT v3\n' + out.join('\n');
+    document.body.appendChild(pre);
+    document.title = tag;
+  }
+  if (!localStorage.getItem('fo_dbg_v3')) {
+    localStorage.setItem('fo_dbg_v3', '1');
     localStorage.setItem('keerthi_universe_poetry_v1', JSON.stringify({ unlockedPoems: [1], bonusUnlocked: false, nextLevel: 2 }));
     location.reload();
     return;
@@ -10550,44 +10571,43 @@
       var b1 = document.querySelector('#mgActions .btn-primary');
       if (b1) b1.click();
       setTimeout(function () {
-        state('S2 mini-game launched (NO back this time)');
-        var sc = document.getElementById('scratchCanvas');
-        if (sc) {
-          var ys = [30, 85, 140];
-          var n = 0;
-          for (var r = 0; r < 3; r++) {
-            for (var x = 10; x <= 290; x += 14) {
-              var e = new Event('pointerdown', { bubbles: true }); e.clientX = x; e.clientY = ys[r]; sc.dispatchEvent(e);
-              var m = new Event('pointermove', { bubbles: true }); m.clientX = x + 2; m.clientY = ys[r] + 2; sc.dispatchEvent(m);
-              var u = new Event('pointerup', { bubbles: true }); sc.dispatchEvent(u);
-              n++;
-            }
-          }
-          out.push('scratch moves: ' + n);
-        } else { out.push('NO SCRATCH CANVAS'); }
+        state('S2 launched A');
+        denseScratch();
         setTimeout(function () {
-          state('S3 after scratch +2s');
-          if (!document.getElementById('mgActions').querySelector('button')) {
-            out.push('--- poem did not open; trying DIRECT showPoemReward(2) ---');
-            try { showPoemReward(2); out.push('direct call returned'); } catch (e2) { out.push('direct call THREW: ' + e2.message + ' || ' + String(e2.stack || '').split('\n').slice(0, 3).join(' ~ ')); }
-            state('S4 after direct call');
-          }
-          var pre = document.createElement('pre');
-          pre.id = 'fo_dbg_report';
-          pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:94vh;overflow:auto;';
-          pre.textContent = 'FO DBG REPORT v2\n' + out.join('\n');
-          document.body.appendChild(pre);
-          document.title = 'DBGDONE2';
-        }, 2100);
-      }, 400);
+          state('S3 after scratch A');
+          /* ---- Scenario B: back mid-cycle then continue ---- */
+          var backBtn = document.querySelector('#miniModal .btn-ghost');
+          if (backBtn) backBtn.click(); else out.push('NO BACK BTN');
+          setTimeout(function () {
+            state('S4 after back');
+            var cont = document.querySelector('#pauseOverlay button');
+            if (cont) cont.click(); else out.push('NO CONTINUE BTN');
+            setTimeout(function () {
+              state('S5 after continue');
+              var b2 = document.querySelector('#mgActions .btn-primary');
+              if (b2) b2.click(); else out.push('NO PLAY BTN');
+              setTimeout(function () {
+                state('S6 relaunched B');
+                denseScratch();
+                setTimeout(function () {
+                  state('S7 after scratch B');
+                  var nxt = null;
+                  document.querySelectorAll('#mgActions button').forEach(function (b) { if (b.textContent.indexOf('ಮುಂದಿನ ಮಟ್ಟ') !== -1) nxt = b; });
+                  if (nxt) { nxt.click(); out.push('clicked next-level btn'); }
+                  else out.push('NEXT-LEVEL BTN NOT FOUND');
+                  setTimeout(function () {
+                    state('S8 after next-level click');
+                    dump('DBGDONE3');
+                  }, 700);
+                }, 2200);
+              }, 500);
+            }, 300);
+          }, 300);
+        }, 2200);
+      }, 500);
     } catch (e) {
       out.push('FATAL: ' + (e && e.message));
-      var pre = document.createElement('pre');
-      pre.id = 'fo_dbg_report';
-      pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#f66;font-size:11px;padding:8px;white-space:pre-wrap;';
-      pre.textContent = 'FO DBG REPORT v2\n' + out.join('\n');
-      document.body.appendChild(pre);
-      document.title = 'DBGERR';
+      dump('DBGERR');
     }
   }, 600);
 })();
