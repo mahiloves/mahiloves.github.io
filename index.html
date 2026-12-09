@@ -5461,6 +5461,7 @@
         let wantsToPlay = false;
         let userPaused = false;
         let normalVol = 0.72;
+        let mutedStart = false;
         let useExternalMp3 = false;
         let probed = false;
         let synthInterval = null;
@@ -5496,7 +5497,15 @@
           audioEl.volume = 0;
           const p = audioEl.play();
           if (p && typeof p.then === 'function') {
-            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4); }).catch(() => {});
+            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4); }).catch(() => {
+              try {
+                audioEl.muted = true;
+                const mp = audioEl.play();
+                const markMuted = () => { mutedStart = true; wantsToPlay = true; isPlaying = true; updateUI(); };
+                if (mp && typeof mp.then === 'function') { mp.then(markMuted).catch(() => {}); }
+                else { markMuted(); }
+              } catch (e) {}
+            });
           } else {
             wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4);
           }
@@ -5635,6 +5644,8 @@
 
         function play(fadeSeconds = 3.2) {
           userPaused = false;
+          mutedStart = false;
+          try { audioEl.muted = false; } catch (e) {}
           wantsToPlay = true;
           isPlaying = true;
           updateUI();
@@ -5695,6 +5706,12 @@
         function unlockSilently() {
           ensureContext();
           if (useExternalMp3) {
+            if (mutedStart) {
+              mutedStart = false;
+              try { audioEl.muted = false; } catch (e) {}
+              fadeAudioElTo(normalVol, 1.5);
+              return;
+            }
             if (!isPlaying && !userPaused) play(2.0);
           }
         }
