@@ -4130,6 +4130,7 @@
       clearMiniCleanups();
       markPoemUnlocked(lvl);
       playCelebrationChime();
+      try { document.getElementById("miniModal").classList.add("open"); } catch (e) {}
 
       const cfg = LEVELS[lvl - 1];
       activeNextBuff = cfg.buffKey;
