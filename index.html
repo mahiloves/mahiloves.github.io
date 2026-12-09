@@ -328,33 +328,72 @@
     /* =====================================================================
        SECTION 2 POLISH: WELCOME NEBULA, GOLD SHIMMER, STAGGERED ENTRANCE
        ===================================================================== */
-    .halo-nebula{
-      position:absolute;
-      width:min(780px,124vw);
-      height:min(780px,124vw);
-      border-radius:50%;
+    /* ===== NEW WELCOME: orbital portrait design ===== */
+    .wsl-wrap{position:relative;z-index:1}
+    .wsl-aurora{
+      position:absolute;left:-12%;right:-12%;bottom:-32%;height:62%;
       background:
-        radial-gradient(circle at 50% 50%, rgba(251,191,36,.16) 0%, rgba(251,191,36,0) 32%),
-        radial-gradient(circle at 36% 44%, rgba(147,51,234,.20) 0%, rgba(147,51,234,0) 44%),
-        radial-gradient(circle at 66% 58%, rgba(56,189,248,.14) 0%, rgba(56,189,248,0) 46%);
-      filter:blur(6px);
+        radial-gradient(ellipse at 28% 100%, rgba(56,189,248,.13), transparent 62%),
+        radial-gradient(ellipse at 72% 100%, rgba(168,85,247,.16), transparent 62%),
+        radial-gradient(ellipse at 50% 108%, rgba(251,191,36,.10), transparent 55%);
+      filter:blur(26px);pointer-events:none;
       animation:nebulaBreath 9s ease-in-out infinite;
-      pointer-events:none;
     }
-    @keyframes nebulaBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
-
-    .gold-shine{
-      background:linear-gradient(115deg,#ffffff 0%,#fef08a 22%,#fbbf24 38%,#fff7d6 47%,#f59e0b 60%,#fef08a 78%,#fbbf24 100%);
-      background-size:220% 100%;
-      -webkit-background-clip:text;
-      background-clip:text;
-      animation:goldSweep 5.5s ease-in-out infinite;
+    @keyframes nebulaBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+    .wsl-shoot{
+      position:absolute;width:150px;height:2px;z-index:0;opacity:0;
+      background:linear-gradient(90deg,rgba(255,255,255,0),rgba(254,243,187,.95));
+      border-radius:2px;filter:drop-shadow(0 0 6px rgba(254,243,187,.8));
+      animation:wslShoot 8s linear infinite;
     }
-    @keyframes goldSweep{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+    .wsl-shoot-1{top:13%;left:-14%;animation-delay:2.2s}
+    .wsl-shoot-2{top:34%;left:-14%;animation-delay:6.4s;animation-duration:10s}
+    @keyframes wslShoot{
+      0%{transform:rotate(-28deg) translateX(0);opacity:0}
+      3%{opacity:.9}
+      26%{transform:rotate(-28deg) translateX(135vw);opacity:0}
+      100%{transform:rotate(-28deg) translateX(135vw);opacity:0}
+    }
+    .wsl-avatar-wrap{position:relative;width:190px;height:190px;margin:0 auto 1.5rem}
+    .wsl-glow{
+      position:absolute;inset:-34%;border-radius:50%;z-index:0;pointer-events:none;
+      background:radial-gradient(circle,rgba(251,191,36,.34) 0%,rgba(147,51,234,.20) 42%,transparent 68%);
+      filter:blur(20px);
+      animation:nebulaBreath 7s ease-in-out infinite;
+    }
+    .wsl-avatar{
+      position:absolute;inset:0;border-radius:50%;overflow:hidden;z-index:2;
+      border:3px solid rgba(254,243,187,.9);
+      box-shadow:0 0 34px rgba(251,191,36,.5),0 0 90px rgba(147,51,234,.4),0 14px 40px rgba(0,0,0,.55);
+    }
+    .wsl-photo{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.12)}
+    .wsl-orbit{
+      position:absolute;border-radius:50%;z-index:3;pointer-events:none;
+      border:1px dashed rgba(254,243,187,.38);
+      animation:wslSpin 18s linear infinite;
+    }
+    .wsl-orbit-a{inset:-16%}
+    .wsl-orbit-b{inset:-34%;border-color:rgba(167,139,250,.32);animation-duration:30s;animation-direction:reverse}
+    .wsl-orbit span{
+      position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;
+      border-radius:50%;background:#fde68a;box-shadow:0 0 12px rgba(253,230,138,.95);
+    }
+    .wsl-orbit-b span{background:#c4b5fd;box-shadow:0 0 12px rgba(196,181,253,.95)}
+    @keyframes wslSpin{to{transform:rotate(360deg)}}
+    @media (max-width:640px){.wsl-avatar-wrap{width:148px;height:148px}}
 
-    .section-welcome.welcome-go .ws{
+    .section-welcome.welcome-go .wsl-fade{
       animation:wsIn .95s cubic-bezier(.22,1,.36,1) backwards;
       animation-delay:var(--d,0s);
+    }
+    .section-welcome.welcome-go .wsl-avatar-wrap{
+      animation:wslAvatarIn 1.3s cubic-bezier(.22,1,.36,1) backwards .15s;
+    }
+    @keyframes wslAvatarIn{
+      0%{opacity:0;transform:scale(.55)}
+      60%{opacity:1}
+      74%{transform:scale(1.07)}
+      100%{opacity:1;transform:scale(1)}
     }
     .gold-grad-wide{
       background:linear-gradient(115deg,#ffffff 0%,#fef08a 22%,#fbbf24 38%,#fff7d6 47%,#f59e0b 60%,#fef08a 78%,#fbbf24 100%);
@@ -362,30 +401,16 @@
       -webkit-background-clip:text;
       background-clip:text;
     }
-    .section-welcome.welcome-go .ws-wipe{
-      animation:wsWipe 1.2s cubic-bezier(.77,0,.18,1) backwards .55s;
+    @keyframes goldSweep{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+    .section-welcome.welcome-go .wsl-name{
+      animation:wslName 1.6s cubic-bezier(.22,1,.36,1) backwards 1.1s,
+                goldSweep 6s ease-in-out 3s infinite;
     }
-    @keyframes wsWipe{
-      from{clip-path:inset(-10% 105% -10% 0);opacity:.35}
-      to{clip-path:inset(-10% -12% -10% 0);opacity:1}
-    }
-    .type-caret{
-      display:inline-block;
-      color:#fde68a;
-      margin-left:2px;
-      text-shadow:0 0 12px rgba(253,230,138,.9);
-      animation:caretBlink .8s steps(1) infinite;
-    }
-    @keyframes caretBlink{50%{opacity:0}}
-    .section-welcome.welcome-go .ws-title{
-      animation:wsTitle 1.5s cubic-bezier(.22,1,.36,1) backwards .3s,
-                goldSweep 5.5s ease-in-out 2s infinite;
-    }
-    @keyframes wsTitle{
-      0%{opacity:0;filter:blur(16px);transform:scale(1.28)}
+    @keyframes wslName{
+      0%{opacity:0;filter:blur(18px);transform:translateY(30px) scale(1.1)}
       55%{opacity:1}
-      70%{filter:blur(0);transform:scale(1)}
-      82%{text-shadow:0 0 34px rgba(254,243,187,.95),0 0 90px rgba(251,191,36,.8),0 0 140px rgba(56,189,248,.4)}
+      78%{filter:blur(0);transform:translateY(0) scale(1)}
+      88%{text-shadow:0 0 36px rgba(254,243,187,.95),0 0 95px rgba(251,191,36,.8),0 0 150px rgba(56,189,248,.4)}
       100%{text-shadow:0 0 22px rgba(251,191,36,.48),0 0 58px rgba(147,51,234,.5),0 0 110px rgba(56,189,248,.25)}
     }
     @keyframes wsIn{
@@ -394,10 +419,12 @@
     }
     .section-welcome.welcome-go #welcome-cta{
       animation:wsIn .95s cubic-bezier(.22,1,.36,1) backwards var(--d,0s),
-                btnPulse 2.6s ease-in-out 2.2s infinite;
+                btnPulse 2.6s ease-in-out 3.6s infinite;
     }
     @keyframes btnPulse{
       0%,100%{box-shadow:0 0 26px rgba(251,191,36,.42),0 10px 26px rgba(0,0,0,.48)}
+      50%{box-shadow:0 0 46px rgba(251,191,36,.78),0 10px 26px rgba(0,0,0,.48)}
+    }
       50%{box-shadow:0 0 46px rgba(251,191,36,.78),0 10px 26px rgba(0,0,0,.48)}
     }
 
@@ -2429,99 +2456,50 @@
          SECTION 2: KEERTHI WELCOME — ನಕ್ಷತ್ರಗಳ ಸ್ವಾಗತ
          =================================================================== -->
     <section id="section-welcome" class="relative min-h-screen flex flex-col items-center justify-center px-5 py-20 text-center overflow-hidden">
-      <div class="cosmic-halo max-w-3xl mx-auto">
-        <div class="halo-nebula" aria-hidden="true"></div>
-        <div class="halo-rays" aria-hidden="true"></div>
-        <div class="halo-ring-outer" aria-hidden="true"></div>
-        <div class="halo-orbit-1" aria-hidden="true"></div>
-        <div class="halo-orbit-2" aria-hidden="true"></div>
+      <div class="wsl-wrap max-w-3xl mx-auto">
+        <div class="wsl-aurora" aria-hidden="true"></div>
+        <div class="wsl-shoot wsl-shoot-1" aria-hidden="true"></div>
+        <div class="wsl-shoot wsl-shoot-2" aria-hidden="true"></div>
 
-        <p class="ws relative z-10 text-xs sm:text-sm uppercase tracking-[0.42em] text-amber-300/85 mb-4 font-poppins" style="--d:.1s">
+        <div class="wsl-avatar-wrap">
+          <div class="wsl-glow" aria-hidden="true"></div>
+          <div class="wsl-avatar">
+            <img class="wsl-photo" src="photos/photo_01.jpg" alt="Keerthi">
+          </div>
+          <div class="wsl-orbit wsl-orbit-a" aria-hidden="true"><span></span></div>
+          <div class="wsl-orbit wsl-orbit-b" aria-hidden="true"><span></span></div>
+        </div>
+
+        <p class="wsl-fade relative z-10 text-xs sm:text-sm uppercase tracking-[0.42em] text-amber-300/85 mb-4 font-poppins" style="--d:.8s">
           You Are My Universe
         </p>
 
-        <h1 class="ws-title gold-grad-wide relative z-10 font-cinzel font-bold text-5xl sm:text-7xl md:text-8xl tracking-[0.2em] text-gold-gradient keerthi-glow mb-5">
+        <h1 class="wsl-name gold-grad-wide relative z-10 font-cinzel font-bold text-5xl sm:text-7xl md:text-8xl tracking-[0.2em] text-gold-gradient keerthi-glow mb-5">
           KEERTHI
         </h1>
 
-        <h2 class="ws-wipe scroll-reveal sr-d1 relative z-10 font-cormorant italic font-semibold text-3xl sm:text-4xl md:text-5xl text-white/95 mb-7 drop-shadow-[0_0_24px_rgba(251,191,36,0.38)]">
+        <h2 class="wsl-fade relative z-10 font-cormorant italic font-semibold text-3xl sm:text-4xl md:text-5xl text-white/95 mb-7 drop-shadow-[0_0_24px_rgba(251,191,36,0.38)]" style="--d:2.5s">
           Welcome to Your Universe ✨
         </h2>
 
         <div class="relative z-10 space-y-2.5 max-w-xl mx-auto mb-11">
-          <p class="font-cormorant text-xl sm:text-2xl text-slate-100/95 leading-relaxed" data-type>
+          <p class="wsl-fade font-cormorant text-xl sm:text-2xl text-slate-100/95 leading-relaxed" style="--d:2.8s">
             Tonight, the stars have a reason to shine.
           </p>
-          <p class="font-cormorant text-xl sm:text-2xl text-amber-200/95 leading-relaxed" data-type>
+          <p class="wsl-fade font-cormorant text-xl sm:text-2xl text-amber-200/95 leading-relaxed" style="--d:3s">
             Because this universe celebrates you.
           </p>
         </div>
 
         <a href="#section-journey"
           id="welcome-cta"
-          class="relative z-10 btn-cosmic-gold inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs sm:text-sm uppercase"
-          style="--d:.95s">
+          class="wsl-fade relative z-10 btn-cosmic-gold inline-flex items-center gap-3 px-8 py-4 rounded-full text-xs sm:text-sm uppercase"
+          style="--d:3.2s">
           <span>Explore Your Universe</span>
           <span class="text-base leading-none animate-bounce">↓</span>
         </a>
       </div>
     </section>
-
-    <script>
-      (function () {
-        var sec = document.getElementById('section-welcome');
-        if (!sec) return;
-        var lines = Array.prototype.slice.call(sec.querySelectorAll('[data-type]'));
-        var orig = lines.map(function (el) {
-          return el.textContent.replace(/\s+/g, ' ').trim();
-        });
-        var caret = document.createElement('span');
-        caret.className = 'type-caret';
-        caret.textContent = '|';
-        var timer = null, doneTimer = null, startTimer = null;
-        function clearTimers() {
-          if (timer) { clearInterval(timer); timer = null; }
-          if (startTimer) { clearTimeout(startTimer); startTimer = null; }
-          if (doneTimer) { clearTimeout(doneTimer); doneTimer = null; }
-        }
-        function reset() {
-          clearTimers();
-          if (caret.parentNode) caret.parentNode.removeChild(caret);
-          lines.forEach(function (el, i) { el.textContent = orig[i]; });
-        }
-        function run() {
-          clearTimers();
-          lines.forEach(function (el) { el.textContent = ''; });
-          var li = 0, ci = 0, cur = null;
-          startTimer = setTimeout(function () { startLine(); }, 700);
-          function startLine() {
-            if (li >= lines.length) {
-              doneTimer = setTimeout(function () {
-                if (caret.parentNode) caret.parentNode.removeChild(caret);
-              }, 2600);
-              return;
-            }
-            cur = lines[li]; ci = 0;
-            cur.textContent = '';
-            cur.appendChild(caret);
-            timer = setInterval(function () {
-              var t = orig[li];
-              if (ci < t.length) {
-                cur.insertBefore(document.createTextNode(t.charAt(ci)), caret);
-                ci++;
-              } else {
-                clearInterval(timer); timer = null;
-                li++;
-                startTimer = setTimeout(startLine, 280);
-              }
-            }, 32);
-          }
-        }
-        new MutationObserver(function () {
-          if (sec.classList.contains('welcome-go')) run(); else reset();
-        }).observe(sec, { attributes: true, attributeFilter: ['class'] });
-      })();
-    </script>
 
     <!-- ===================================================================
          SECTION 3: LIFE JOURNEY — ಕಾಲದೊಂದಿಗೆ ಸಾಗಿದ ಪಯಣ
