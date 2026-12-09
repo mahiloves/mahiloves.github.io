@@ -9180,7 +9180,7 @@
        * 12. SCENE TRANSITIONS
        * ====================================================================== */
       function setScene(next, withAudio = true) {
-        try { if (window.CosmicAudio && window.CosmicAudio.duck) window.CosmicAudio.duck(next === SCENES.COUNTDOWN); } catch (e) {}
+        try { if (window.CosmicAudio && window.CosmicAudio.duck) window.CosmicAudio.duck(next !== SCENES.INTRO && next !== SCENES.FINALE); } catch (e) {}
         state.scene = next;
         state.sceneTime = 0;
         canvas.style.touchAction = (next === SCENES.CUT_CAKE) ? 'none' : 'pan-y';
