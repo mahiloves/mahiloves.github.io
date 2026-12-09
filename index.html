@@ -5684,14 +5684,13 @@
           isPlaying = true;
           updateUI();
           stopSynth();
-            audioEl.volume = 0;
-            const p = audioEl.play();
-            if (p && typeof p.then === 'function') {
-              p.then(() => fadeAudioElTo(normalVol, fadeSeconds))
-               .catch(() => { isPlaying = false; wantsToPlay = false; updateUI(); });
-            } else {
-              fadeAudioElTo(normalVol, fadeSeconds);
-            }
+          audioEl.volume = 0;
+          const p = audioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => fadeAudioElTo(normalVol, fadeSeconds))
+             .catch(() => { isPlaying = false; wantsToPlay = false; updateUI(); });
+          } else {
+            fadeAudioElTo(normalVol, fadeSeconds);
           }
         }
 
