@@ -5459,6 +5459,7 @@
         let masterGain = null;
         let isPlaying = false;
         let wantsToPlay = false;
+        let userPaused = false;
         let useExternalMp3 = false;
         let probed = false;
         let synthInterval = null;
@@ -5489,13 +5490,24 @@
           return ctx;
         }
 
+        function autoTry() {
+          if (!useExternalMp3 || userPaused || isPlaying) return;
+          audioEl.volume = 0;
+          const p = audioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(0.72, 4); }).catch(() => {});
+          } else {
+            wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(0.72, 4);
+          }
+        }
+
         function probeDefaultMp3() {
           if (probed) return;
           probed = true;
           audioEl.src = './music.mp3';
           audioEl.loop = true;
           audioEl.volume = 0;
-          audioEl.addEventListener('canplaythrough', () => { useExternalMp3 = true; }, { once: true });
+          audioEl.addEventListener('canplaythrough', () => { useExternalMp3 = true; autoTry(); }, { once: true });
           audioEl.addEventListener('error', () => { useExternalMp3 = false; }, { once: true });
           audioEl.load();
         }
@@ -5616,6 +5628,7 @@
         }
 
         function play(fadeSeconds = 3.2) {
+          userPaused = false;
           wantsToPlay = true;
           isPlaying = true;
           updateUI();
@@ -5639,6 +5652,7 @@
         }
 
         function pause() {
+          userPaused = true;
           wantsToPlay = false;
           isPlaying = false;
           updateUI();
@@ -5679,7 +5693,11 @@
         // Silently unlock Web Audio on first user pointer/key gesture
         function unlockSilently() {
           ensureContext();
-          if (wantsToPlay && isPlaying && !useExternalMp3 && !synthInterval) {
+          if (useExternalMp3) {
+            if (!isPlaying && !userPaused) play(2.0);
+            return;
+          }
+          if (wantsToPlay && isPlaying && !synthInterval) {
             startSynth(2.0);
           }
         }
