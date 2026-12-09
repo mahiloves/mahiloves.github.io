@@ -5504,7 +5504,7 @@
         function probeDefaultMp3() {
           if (probed) return;
           probed = true;
-          audioEl.src = './music.mp3';
+          audioEl.src = './music.mp3?v=2';
           audioEl.loop = true;
           audioEl.volume = 0;
           audioEl.addEventListener('canplaythrough', () => { useExternalMp3 = true; autoTry(); }, { once: true });
