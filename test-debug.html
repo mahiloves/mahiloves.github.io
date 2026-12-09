@@ -10502,7 +10502,8 @@
 (function () {
   if (location.search.indexOf('dbg') === -1) return;
   var out = [];
-  window.addEventListener('error', function (ev) { out.push('JSERROR: ' + ev.message + ' @' + (ev.filename||'') + ':' + ev.lineno); });
+  window.FO_LOG = function (t) { out.push(t); };
+  window.addEventListener('error', function (ev) { out.push('JSERROR: ' + ev.message); });
   var origST = window.setTimeout;
   window.setTimeout = function (fn, ms) {
     var txt = '';
@@ -10521,98 +10522,59 @@
     try { var r = origSpr.apply(this, arguments); out.push('showPoemReward OK'); return r; }
     catch (e) { out.push('showPoemReward THREW: ' + e.message + ' || ' + String(e.stack || '').split('\n').slice(0, 3).join(' ~ ')); }
   };
-  function state(tag) {
+  function stateLine() {
     var mm = document.getElementById('miniModal');
     var po = document.getElementById('pauseOverlay');
     var acts = Array.prototype.map.call(document.getElementById('mgActions').querySelectorAll('button'), function (b) { return b.textContent.trim(); }).join('|');
-    out.push(tag + ' || modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' || kicker=' + document.getElementById('mgKicker').textContent + ' || actions=' + acts + ' || scratch=' + !!document.getElementById('scratchCanvas') + ' || status=' + document.getElementById('mgStatus').textContent);
-  }
-  function mkEv(type, x, y) {
-    if (window.PointerEvent) return new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y });
-    var e = new Event(type, { bubbles: true }); e.clientX = x; e.clientY = y; return e;
-  }
-  function coverage(sc) {
-    var sctx = sc.getContext('2d');
-    var d = sctx.getImageData(0, 0, 300, 170).data;
-    var clear = 0;
-    for (var i = 3; i < d.length; i += 4) { if (d[i] === 0) clear++; }
-    return (100 * clear / (d.length / 4)).toFixed(1);
-  }
-  function denseScratch(label) {
     var sc = document.getElementById('scratchCanvas');
-    if (!sc) { out.push(label + ': NO SCRATCH CANVAS'); return; }
-    out.push(label + ': event type = ' + (window.PointerEvent ? 'PointerEvent' : 'Event+expando'));
-    var probe = mkEv('pointerdown', 150, 85);
-    sc.dispatchEvent(probe);
-    out.push(label + ': after 1 probe, cleared% = ' + coverage(sc));
-    var ys = [20, 45, 70, 95, 120, 145], n = 0;
-    for (var r = 0; r < 6; r++) {
-      for (var x = 6; x <= 294; x += 8) {
-        sc.dispatchEvent(mkEv('pointerdown', x, ys[r]));
-        sc.dispatchEvent(mkEv('pointermove', x + 4, ys[r] + 4));
-        sc.dispatchEvent(mkEv('pointerup', x, ys[r]));
-        n++;
-      }
+    var rect = sc ? sc.getBoundingClientRect() : null;
+    var cov = '';
+    if (sc) {
+      try {
+        var d = sc.getContext('2d').getImageData(0, 0, 300, 170).data;
+        var clear = 0;
+        for (var i = 3; i < d.length; i += 4) { if (d[i] === 0) clear++; }
+        cov = ' cleared%=' + (100 * clear / (d.length / 4)).toFixed(1);
+      } catch (e) { cov = ' covERR=' + e.message; }
     }
-    out.push(label + ': triples ' + n + ', final cleared% = ' + coverage(sc));
+    return 'STATE modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' kicker=' + document.getElementById('mgKicker').textContent + ' actions=[' + acts + '] scratch=' + !!sc + (rect ? ' rect=[' + Math.round(rect.left) + ',' + Math.round(rect.top) + ' ' + Math.round(rect.width) + 'x' + Math.round(rect.height) + ']' : '') + cov + ' status=' + document.getElementById('mgStatus').textContent;
   }
-  function dump(tag) {
-    var pre = document.createElement('pre');
+  var pre = null;
+  function ensurePre() {
+    if (pre) return;
+    pre = document.createElement('pre');
     pre.id = 'fo_dbg_report';
-    pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:94vh;overflow:auto;';
-    pre.textContent = 'FO DBG REPORT v4\n' + out.join('\n');
+    pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:60vh;overflow:auto;';
     document.body.appendChild(pre);
-    document.title = tag;
   }
-  if (!localStorage.getItem('fo_dbg_v4')) {
-    localStorage.setItem('fo_dbg_v4', '1');
+  if (!localStorage.getItem('fo_dbg_v5')) {
+    localStorage.setItem('fo_dbg_v5', '1');
     localStorage.setItem('keerthi_universe_poetry_v1', JSON.stringify({ unlockedPoems: [1], bonusUnlocked: false, nextLevel: 2 }));
     location.reload();
     return;
   }
   setTimeout(function () {
     try {
-      state('S0 loaded');
-      openMiniGameIntro(2); state('S1 intro open');
+      out.push('S0 loaded');
+      openMiniGameIntro(2);
+      out.push('S1 intro open');
       var b1 = document.querySelector('#mgActions .btn-primary');
       if (b1) b1.click();
+      out.push('S2 play clicked');
       setTimeout(function () {
-        state('S2 launched A');
-        denseScratch('A');
-        setTimeout(function () {
-          state('S3 after scratch A');
-          var backBtn = document.querySelector('#miniModal .btn-ghost');
-          if (backBtn) backBtn.click(); else out.push('NO BACK BTN');
-          setTimeout(function () {
-            state('S4 after back');
-            var cont = document.querySelector('#pauseOverlay button');
-            if (cont) cont.click(); else out.push('NO CONTINUE BTN');
-            setTimeout(function () {
-              state('S5 after continue');
-              var b2 = document.querySelector('#mgActions .btn-primary');
-              if (b2) b2.click(); else out.push('NO PLAY BTN');
-              setTimeout(function () {
-                state('S6 relaunched B');
-                denseScratch('B');
-                setTimeout(function () {
-                  state('S7 after scratch B');
-                  var nxt = null;
-                  document.querySelectorAll('#mgActions button').forEach(function (b) { if (b.textContent.indexOf('ಮುಂದಿನ ಮಟ್ಟ') !== -1) nxt = b; });
-                  if (nxt) { nxt.click(); out.push('clicked next-level btn'); }
-                  else out.push('NEXT-LEVEL BTN NOT FOUND');
-                  setTimeout(function () {
-                    state('S8 after next-level click');
-                    dump('DBGDONE4');
-                  }, 700);
-                }, 2200);
-              }, 500);
-            }, 300);
-          }, 300);
-        }, 2200);
-      }, 500);
+        var sc = document.getElementById('scratchCanvas');
+        if (sc) {
+          sc.addEventListener('pointerdown', function (ev) { out.push('MY-LISTENER pointerdown clientX=' + Math.round(ev.clientX) + ' clientY=' + Math.round(ev.clientY)); });
+          sc.addEventListener('pointermove', function (ev) { /* quiet */ });
+          out.push('MY-LISTENER attached to live canvas');
+        }
+        ensurePre();
+        setInterval(function () { pre.textContent = 'FO DBG REPORT v5 (live)\n' + out.join('\n') + '\n' + stateLine(); }, 500);
+      }, 900);
     } catch (e) {
       out.push('FATAL: ' + (e && e.message));
-      dump('DBGERR');
+      ensurePre();
+      pre.textContent = 'FO DBG REPORT v5\n' + out.join('\n');
     }
   }, 600);
 })();
