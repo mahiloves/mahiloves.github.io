@@ -5460,6 +5460,7 @@
         let isPlaying = false;
         let wantsToPlay = false;
         let userPaused = false;
+        let normalVol = 0.72;
         let useExternalMp3 = false;
         let probed = false;
         let synthInterval = null;
@@ -5495,9 +5496,9 @@
           audioEl.volume = 0;
           const p = audioEl.play();
           if (p && typeof p.then === 'function') {
-            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(0.72, 4); }).catch(() => {});
+            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4); }).catch(() => {});
           } else {
-            wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(0.72, 4);
+            wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4);
           }
         }
 
@@ -5614,6 +5615,11 @@
           requestAnimationFrame(step);
         }
 
+        function duck(down) {
+          if (!useExternalMp3 || !isPlaying) return;
+          fadeAudioElTo(down ? 0.15 : normalVol, 0.9);
+        }
+
         function updateUI() {
           const eq = document.getElementById('music-eq');
           const lbl = document.getElementById('music-label');
@@ -5638,16 +5644,11 @@
             audioEl.volume = 0;
             const p = audioEl.play();
             if (p && typeof p.then === 'function') {
-              p.then(() => fadeAudioElTo(0.72, fadeSeconds))
-               .catch(() => {
-                 useExternalMp3 = false;
-                 startSynth(fadeSeconds);
-               });
+              p.then(() => fadeAudioElTo(normalVol, fadeSeconds))
+               .catch(() => { isPlaying = false; wantsToPlay = false; updateUI(); });
             } else {
-              fadeAudioElTo(0.72, fadeSeconds);
+              fadeAudioElTo(normalVol, fadeSeconds);
             }
-          } else {
-            startSynth(fadeSeconds);
           }
         }
 
@@ -5695,10 +5696,6 @@
           ensureContext();
           if (useExternalMp3) {
             if (!isPlaying && !userPaused) play(2.0);
-            return;
-          }
-          if (wantsToPlay && isPlaying && !synthInterval) {
-            startSynth(2.0);
           }
         }
 
@@ -5706,7 +5703,9 @@
         window.addEventListener('pointerdown', unlockSilently, { passive: true });
         window.addEventListener('keydown', unlockSilently, { passive: true });
 
-        return { play, pause, toggle, playChime, setCustomLocalMp3 };
+        const CosmicAudioAPI = { play, pause, toggle, playChime, setCustomLocalMp3, duck };
+        try { window.CosmicAudio = CosmicAudioAPI; } catch (e) {}
+        return CosmicAudioAPI;
       })();
 
       /* -----------------------------------------------------------------------
@@ -9074,6 +9073,7 @@
        * 12. SCENE TRANSITIONS
        * ====================================================================== */
       function setScene(next, withAudio = true) {
+        try { if (window.CosmicAudio && window.CosmicAudio.duck) window.CosmicAudio.duck(next === SCENES.COUNTDOWN); } catch (e) {}
         state.scene = next;
         state.sceneTime = 0;
         canvas.style.touchAction = (next === SCENES.CUT_CAKE) ? 'none' : 'pan-y';
