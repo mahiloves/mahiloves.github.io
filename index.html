@@ -5493,6 +5493,7 @@
           if (probed) return;
           probed = true;
           audioEl.src = './music.mp3';
+          audioEl.loop = true;
           audioEl.volume = 0;
           audioEl.addEventListener('canplaythrough', () => { useExternalMp3 = true; }, { once: true });
           audioEl.addEventListener('error', () => { useExternalMp3 = false; }, { once: true });
