@@ -120,7 +120,7 @@
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 0 18px rgba(255, 190, 120, 0.35);
       cursor: pointer;
-      z-index: 130;
+      z-index: 10001;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     #bg-music-btn:hover {
@@ -6735,8 +6735,7 @@
             const cap = document.createElement('div');
             cap.className = 'mt-2.5 flex items-center justify-between px-1';
             cap.innerHTML = `
-              <span class="font-cinzel text-[11px] font-semibold text-amber-200/90 tracking-wider">Memory #${memNum}</span>
-              <span class="text-xs text-amber-300/75 group-hover:text-amber-300">✦</span>
+              <span class="ml-auto text-xs text-amber-300/75 group-hover:text-amber-300">✦</span>
             `;
 
             card.appendChild(frame);
@@ -6947,7 +6946,7 @@
           const memNum = formatNum(currentLightboxIndex);
 
           lbCounter.textContent = `${currentLightboxIndex + 1} / ${N}`;
-          lbCaption.textContent = `Memory #${memNum} • ${filename}`;
+          lbCaption.textContent = `${filename}`;
           lbFallbackTitle.textContent = `Memory #${memNum}`;
           lbFallbackFile.textContent = filename;
 
