@@ -3084,7 +3084,7 @@
       <button class="vault-btn" onclick="openVault()" title="ಗೆದ್ದ ಕವನಗಳನ್ನು ಓದಿ">📖 ಖಜಾನೆ (<span id="vaultCount">0</span>/10)</button>
       <div class="top-controls">
         <button class="icon-btn" id="soundBtn" title="ಧ್ವನಿ" onclick="toggleSound()">♪</button>
-        <button class="icon-btn" id="pauseBtn" title="ವಿರಾಮ" onclick="togglePause()">❚❚</button>
+        <button class="icon-btn" id="pauseBtn" title="ವಿರಾಮ" onclick="continueFromPause()">❚❚</button>
       </div>
     </div>
 
@@ -3130,7 +3130,7 @@
           <h2 class="modal-title">ಆಟ ಸ್ವಲ್ಪ ನಿಲ್ಲಿಸಲಾಗಿದೆ</h2>
           <p class="modal-desc">ಸಿದ್ಧವಾದಾಗ ಮತ್ತೆ ಮುಂದುವರಿಸು ಏಂಜೆಲ್.</p>
           <div class="btn-row">
-            <button class="btn-primary" onclick="togglePause()">ಮುಂದುವರಿಸು ▶</button>
+            <button class="btn-primary" onclick="continueFromPause()">ಮುಂದುವರಿಸು ▶</button>
             <button class="btn-ghost" onclick="replayCurrentLevel()">ಮತ್ತೆ ಶುರು</button>
           </div>
         </div>
@@ -3567,6 +3567,7 @@
       floatingTexts = [];
       basketTrail = [];
       rockWarnings = [];
+      backPauseFrom = null;
       isPaused = false;
       isPlaying = true;
       try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', 0.3); } catch (e) {}
@@ -4067,6 +4068,7 @@
     ============================================================ */
     let mgCleanups = [];
     let mgActiveLevel = 1;
+    let backPauseFrom = null;
 
     function clearMiniCleanups() {
       mgCleanups.forEach(fn => { try { fn(); } catch(e) {} });
@@ -4076,16 +4078,30 @@
     function exitMiniGame() {
       clearMiniCleanups();
       document.getElementById("miniModal").classList.remove("open");
-      startLevel(mgActiveLevel || 1);
       isPaused = true;
       document.getElementById("pauseOverlay").classList.remove("hidden");
       document.getElementById("pauseBtn").textContent = "\u25B6";
       try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
     }
 
+    function continueFromPause() {
+      if (backPauseFrom) {
+        const st = backPauseFrom;
+        backPauseFrom = null;
+        isPaused = false;
+        document.getElementById("pauseOverlay").classList.add("hidden");
+        document.getElementById("pauseBtn").textContent = "\u275A\u275A";
+        if (st === 'poem') showPoemReward(mgActiveLevel || currentLevel);
+        else openMiniGameIntro(mgActiveLevel || currentLevel);
+        return;
+      }
+      togglePause();
+    }
+
     function openMiniGameIntro(lvl) {
       clearMiniCleanups();
       mgActiveLevel = lvl;
+      backPauseFrom = 'intro';
       const cfg = LEVELS[lvl - 1];
       const modal = document.getElementById("miniModal");
       const statusEl = document.getElementById("mgStatus");
@@ -4112,6 +4128,7 @@
 
       const cfg = LEVELS[lvl - 1];
       activeNextBuff = cfg.buffKey;
+      backPauseFrom = 'poem';
 
       const statusEl = document.getElementById("mgStatus");
       document.getElementById("mgKicker").textContent = `✨ ಕವನ ${lvl} / 10 ಅನ್‌ಲಾಕ್ ಆಗಿದೆ ✨`;
@@ -4155,6 +4172,7 @@
       const stage = document.getElementById("mgStage");
       const status = document.getElementById("mgStatus");
       const actions = document.getElementById("mgActions");
+      backPauseFrom = 'game';
 
       status.classList.remove("hidden");
       document.getElementById("mgKicker").textContent = `MINI GAME ${lvl} / 10`;
