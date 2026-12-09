@@ -18,7 +18,7 @@
     '.fs-petal-host{position:absolute;inset:0;overflow:hidden}',
     '.fs-petal{position:absolute;top:-5vh;left:var(--fspx,50%);width:13px;height:19px;border-radius:62% 38% 55% 45%/55% 60% 40% 45%;background:radial-gradient(ellipse at 32% 30%,#ff8a97 0%,#b3122e 55%,#520a1b 100%);box-shadow:0 0 6px rgba(255,60,90,.35);opacity:0;will-change:transform,opacity;animation:fsPetalFall var(--fsdu,14s) linear infinite var(--fsde,0s)}',
     '@keyframes fsPetalFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:var(--fspo,.85)}90%{opacity:var(--fspo,.85)}100%{transform:translate3d(var(--fssw,4vw),112vh,0) rotate(540deg);opacity:0}}',
-    '#btn-fs-cinema{margin-top:1.1rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.9rem;border-radius:9999px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#ffe3c4;background:linear-gradient(135deg,rgba(194,65,28,.55),rgba(120,20,40,.55));border:1px solid rgba(255,154,108,.5);cursor:pointer;transition:all .3s ease;font-family:inherit}',
+    '#btn-fs-cinema{margin-top:2.2rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.9rem;border-radius:9999px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#ffe3c4;background:linear-gradient(135deg,rgba(194,65,28,.55),rgba(120,20,40,.55));border:1px solid rgba(255,154,108,.5);cursor:pointer;transition:all .3s ease;font-family:inherit}',
     '#btn-fs-cinema:hover{background:linear-gradient(135deg,rgba(234,88,12,.7),rgba(159,18,57,.7));border-color:rgba(255,180,120,.85);color:#fff}',
     '#fs-cinema{position:fixed;inset:0;z-index:120;background:#02030a;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .7s ease}',
     '#fs-cinema.show{opacity:1;pointer-events:auto}',
@@ -96,12 +96,13 @@
   /* 2. The Last Scene button */
   var replay = document.getElementById('btn-replay-intro-finale');
   var btn = null;
-  if (replay && replay.parentNode && !document.getElementById('btn-fs-cinema')) {
+  var fsFooter = document.querySelector('#section-finale footer');
+  if (fsFooter && !document.getElementById('btn-fs-cinema')) {
     btn = el('button');
     btn.type = 'button';
     btn.id = 'btn-fs-cinema';
     btn.textContent = 'The Last Scene \uD83C\uDF39';
-    replay.parentNode.appendChild(btn);
+    fsFooter.parentNode.appendChild(btn);
   }
 
   /* 3. Cinematic overlay */
