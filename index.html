@@ -2404,8 +2404,8 @@
     <button class="nav-dot-btn" data-target="section-gallery" title="360° Universe of Memories"></button>
         <button class="nav-dot-btn" data-target="section-mystery" title="The Mystery of the Universe"></button>
         <button class="nav-dot-btn" data-target="section-music" title="Cosmic Vinyl Player"></button>
-    <button class="nav-dot-btn" data-target="section-videos" title="Little Films of Us"></button>
     <button class="nav-dot-btn" data-target="section-finale" title="Cosmic Finale"></button>
+          <button class="nav-dot-btn" data-target="section-videos" title="Little Films of Us"></button>
   </nav>
 
   <!-- Floating Bottom-Right Controls (Revealed ONLY after 20s Intro) -->
@@ -5085,14 +5085,7 @@
 <!-- ===================================================================
          SECTION: LITTLE FILMS OF US — ನಾಲ್ಕು ವಿಶೇಷ ವಿಡಿಯೊಗಳು
          =================================================================== -->
-    <section id="section-videos" class="reveal-section relative min-h-[70vh] flex flex-col justify-center px-4 sm:px-6 overflow-hidden">
-      <div class="relative z-10 max-w-md mx-auto flex flex-col items-center gap-5 sm:gap-6">
-        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d1" data-video="assets/videos/birthday-wish.mp4">Birthday wish &#127873;</button>
-        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d2" data-video="assets/videos/your-moments.mp4">Your moments &#128248;</button>
-        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d3" data-video="assets/videos/once-special.mp4">Once special &#10024;</button>
-        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d4" data-video="assets/videos/remember-you.mp4">Remember you &#128140;</button>
-      </div>
-    </section>
+    
 
 <!-- ===================================================================
          SECTION 7: COSMIC FINALE — ಅಂತಿಮ ಶುಭಹಾರೈಕೆ
@@ -5127,6 +5120,14 @@
           Made by Mahi just for you
           <span class="mt-2 block text-[10px] sm:text-xs font-normal tracking-wide text-amber-200/55">(MAHESHA) - starting 2 letter + (KEERTHI) last 2 letter = MAHI</span>
         </footer>
+      </div>
+    </section>
+  <section id="section-videos" class="reveal-section relative flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-24 overflow-hidden">
+      <div class="relative z-10 max-w-md mx-auto flex flex-col items-center gap-5 sm:gap-6">
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d1" data-video="assets/videos/birthday-wish.mp4">Birthday wish &#127873;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d2" data-video="assets/videos/your-moments.mp4">Your moments &#128248;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d3" data-video="assets/videos/once-special.mp4">Once special &#10024;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d4" data-video="assets/videos/remember-you.mp4">Remember you &#128140;</button>
       </div>
     </section>
   </main>
@@ -7060,8 +7061,8 @@
         'section-gallery',
         'section-mystery',
         'section-music',
-        'section-videos',
-        'section-finale'
+        'section-finale',
+        'section-videos'
       ];
       const navObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
