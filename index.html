@@ -2421,7 +2421,7 @@
   </div>
 
   <!-- Right-side Section Dots (Revealed ONLY after 20s Intro) -->
-  <button id="bg-music-btn" type="button" aria-label="Music On Off" title="Music">🔊</button>
+  <button id="bg-music-btn" type="button" aria-label="Music On Off" title="Music">🔇</button>
   <nav id="section-nav-dots" aria-label="Universe Sections" class="hidden sm:flex flex-col items-center gap-3.5 py-3 px-2 rounded-full glass-cosmic">
     <button class="nav-dot-btn active" data-target="section-welcome" title="Keerthi Welcome"></button>
     <button class="nav-dot-btn" data-target="section-journey" title="Life Journey"></button>
@@ -5658,16 +5658,17 @@
         function updateUI() {
           const eq = document.getElementById('music-eq');
           const lbl = document.getElementById('music-label');
-          if (!eq || !lbl) return;
-          if (isPlaying) {
-            eq.classList.add('music-playing');
-            lbl.textContent = 'Mute';
-            const mb = document.getElementById('bg-music-btn'); if (mb) mb.textContent = '🔊';
-          } else {
-            eq.classList.remove('music-playing');
-            lbl.textContent = 'Unmute';
-            const mb = document.getElementById('bg-music-btn'); if (mb) mb.textContent = '🔇';
+          if (eq && lbl) {
+            if (isPlaying) {
+              eq.classList.add('music-playing');
+              lbl.textContent = 'Mute';
+            } else {
+              eq.classList.remove('music-playing');
+              lbl.textContent = 'Unmute';
+            }
           }
+          const mb = document.getElementById('bg-music-btn');
+          if (mb) mb.textContent = (isPlaying && !mutedStart) ? '🔊' : '🔇';
         }
 
         function play(fadeSeconds = 3.2) {
@@ -5675,11 +5676,11 @@
           mutedStart = false;
           try { audioEl.muted = false; } catch (e) {}
           wantsToPlay = true;
+
+          if (!useExternalMp3) return; /* song not loaded yet; canplaythrough/autoTry will start it */
           isPlaying = true;
           updateUI();
-
-          if (useExternalMp3) {
-            stopSynth();
+          stopSynth();
             audioEl.volume = 0;
             const p = audioEl.play();
             if (p && typeof p.then === 'function') {
@@ -5730,8 +5731,19 @@
           } catch (e) {}
         }
 
+        function unmute() {
+          if (mutedStart) {
+            mutedStart = false;
+            try { audioEl.muted = false; } catch (e) {}
+            fadeAudioElTo(normalVol, 1.5);
+            return;
+          }
+          if (!isPlaying && !userPaused) play(1.2);
+        }
+
         // Silently unlock Web Audio on first user pointer/key gesture
-        function unlockSilently() {
+        function unlockSilently(e) {
+          try { if (e && e.target && e.target.closest && e.target.closest('#bg-music-btn')) return; } catch (err) {}
           ensureContext();
           if (useExternalMp3) {
             if (mutedStart) {
@@ -5748,7 +5760,7 @@
         window.addEventListener('pointerdown', unlockSilently, { passive: true });
         window.addEventListener('keydown', unlockSilently, { passive: true });
 
-        const CosmicAudioAPI = { play, pause, toggle, playChime, setCustomLocalMp3, duck };
+        const CosmicAudioAPI = { play, pause, toggle, unmute, playChime, setCustomLocalMp3, duck };
         try { window.CosmicAudio = CosmicAudioAPI; } catch (e) {}
         return CosmicAudioAPI;
       })();
@@ -7083,7 +7095,7 @@
       const bgMusicBtn = document.getElementById('bg-music-btn');
       if (bgMusicBtn) {
         bgMusicBtn.addEventListener('click', () => {
-          try { CosmicAudio.toggle(); } catch (e) {}
+          try { if (CosmicAudio.unmute) CosmicAudio.unmute(); else CosmicAudio.toggle(); } catch (e) {}
         });
       }
 
