@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var IMG_URL = (window.innerHeight > window.innerWidth) ? 'assets/finale-scene-tall.jpg' : 'assets/finale-scene.jpg';
+  var IMG_URL = (window.innerHeight > window.innerWidth) ? 'assets/finale-scene-tall2.jpg' : 'assets/finale-scene2.jpg';
   var CINEMA_MS = 15600;
   var cinemaTimer = null;
 
