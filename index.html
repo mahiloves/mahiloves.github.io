@@ -146,6 +146,37 @@
       height: 100%;
       display: block;
     }
+    #intro-music-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 7vh;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(18, 14, 32, 0.72);
+      border: 1px solid rgba(255, 214, 150, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffe9c2;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      z-index: 131;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    body.intro-active:not(.music-live) #intro-music-hint {
+      display: flex;
+      animation: hintFadeIn 0.9s ease 2.4s forwards, hintPulse 1.9s ease-in-out 2.4s infinite;
+    }
+    @keyframes hintFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hintPulse {
+      0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 18px rgba(255, 190, 120, 0.25); }
+      50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 30px rgba(255, 190, 120, 0.55); }
+    }
 
     /* Main Content Container */
     #universe-main {
@@ -2419,6 +2450,7 @@
   <div id="intro-overlay" role="presentation">
     <canvas id="intro-canvas"></canvas>
   </div>
+  <div id="intro-music-hint">🔊 ಮ್ಯೂಸಿಕ್ ಆನ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</div>
 
   <!-- Right-side Section Dots (Revealed ONLY after 20s Intro) -->
   <button id="bg-music-btn" type="button" aria-label="Music On Off" title="Music">🔇</button>
@@ -5524,7 +5556,7 @@
           audioEl.volume = 0;
           const p = audioEl.play();
           if (p && typeof p.then === 'function') {
-            p.then(() => { wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4); }).catch(() => {
+            p.then(() => { wantsToPlay = true; isPlaying = true; try { document.body.classList.add('music-live'); } catch (e) {} updateUI(); fadeAudioElTo(normalVol, 4); }).catch(() => {
               try {
                 audioEl.muted = true;
                 const mp = audioEl.play();
@@ -5534,7 +5566,7 @@
               } catch (e) {}
             });
           } else {
-            wantsToPlay = true; isPlaying = true; updateUI(); fadeAudioElTo(normalVol, 4);
+            wantsToPlay = true; isPlaying = true; try { document.body.classList.add('music-live'); } catch (e) {} updateUI(); fadeAudioElTo(normalVol, 4);
           }
         }
 
@@ -5677,6 +5709,7 @@
         function play(fadeSeconds = 3.2) {
           userPaused = false;
           mutedStart = false;
+          try { document.body.classList.add('music-live'); } catch (e) {}
           try { audioEl.muted = false; } catch (e) {}
           wantsToPlay = true;
 
@@ -5695,6 +5728,7 @@
         }
 
         function pause() {
+          try { document.body.classList.remove('music-live'); } catch (e) {}
           userPaused = true;
           wantsToPlay = false;
           isPlaying = false;
@@ -5737,6 +5771,7 @@
           if (mutedStart) {
             mutedStart = false;
             try { audioEl.muted = false; } catch (e) {}
+            try { document.body.classList.add('music-live'); } catch (e) {}
             fadeAudioElTo(normalVol, 1.5);
             return;
           }
@@ -5751,6 +5786,7 @@
             if (mutedStart) {
               mutedStart = false;
               try { audioEl.muted = false; } catch (e) {}
+              try { document.body.classList.add('music-live'); } catch (e) {}
               fadeAudioElTo(normalVol, 1.5);
               return;
             }
