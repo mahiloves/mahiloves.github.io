@@ -5488,6 +5488,7 @@
         let userPaused = false;
         let normalVol = 0.72;
         let mutedStart = false;
+        let fadeToken = 0;
         let useExternalMp3 = false;
         let probed = false;
         let synthInterval = null;
@@ -5639,10 +5640,12 @@
         }
 
         function fadeAudioElTo(targetVol, durationSec) {
+          const myToken = ++fadeToken; /* a newer fade always wins; no two fades fight over the volume */
           const startVol = audioEl.volume;
           const startTime = performance.now();
           const durMs = Math.max(200, durationSec * 1000);
           function step(now) {
+            if (myToken !== fadeToken) return;
             const t = Math.min(1, (now - startTime) / durMs);
             audioEl.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * t));
             if (t < 1 && isPlaying) requestAnimationFrame(step);
