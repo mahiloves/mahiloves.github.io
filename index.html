@@ -120,7 +120,7 @@
       -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 0 18px rgba(255, 190, 120, 0.35);
       cursor: pointer;
-      z-index: 10001;
+      z-index: 130;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     #bg-music-btn:hover {
@@ -3170,6 +3170,9 @@
       <div class="mg-stage" id="mgStage"></div>
       <div class="mg-status" id="mgStatus"></div>
       <div class="btn-row" id="mgActions"></div>
+      <div class="btn-row" style="margin-top: 10px;">
+        <button class="btn-ghost" onclick="exitMiniGame()">&#8592; ಹಿಂದೆ</button>
+      </div>
     </div>
   </div>
 
@@ -4068,6 +4071,12 @@
     function clearMiniCleanups() {
       mgCleanups.forEach(fn => { try { fn(); } catch(e) {} });
       mgCleanups = [];
+    }
+
+    function exitMiniGame() {
+      clearMiniCleanups();
+      try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
+      document.getElementById("miniModal").classList.remove("open");
     }
 
     function openMiniGameIntro(lvl) {
