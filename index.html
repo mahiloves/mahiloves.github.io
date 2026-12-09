@@ -2477,7 +2477,7 @@
         });
         var caret = document.createElement('span');
         caret.className = 'type-caret';
-        caret.textContent = '\u2758';
+        caret.textContent = '|';
         var timer = null, doneTimer = null, startTimer = null;
         function clearTimers() {
           if (timer) { clearInterval(timer); timer = null; }
@@ -2490,9 +2490,10 @@
           lines.forEach(function (el, i) { el.textContent = orig[i]; });
         }
         function run() {
-          reset();
+          clearTimers();
+          lines.forEach(function (el) { el.textContent = ''; });
           var li = 0, ci = 0, cur = null;
-          startTimer = setTimeout(function () { startLine(); }, 1000);
+          startTimer = setTimeout(function () { startLine(); }, 700);
           function startLine() {
             if (li >= lines.length) {
               doneTimer = setTimeout(function () {
