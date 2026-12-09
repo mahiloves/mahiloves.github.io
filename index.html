@@ -152,6 +152,13 @@
     }
 
     /* Gold Radiant Typography */
+    .video-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .video-modal.open { display: flex; }
+    .video-modal-backdrop { position: absolute; inset: 0; background: rgba(4, 6, 18, 0.88); backdrop-filter: blur(6px); }
+    .video-modal-box { position: relative; z-index: 1; width: min(92vw, 860px); max-height: 92vh; }
+    .video-modal-box video { width: 100%; max-height: 86vh; border-radius: 1.25rem; background: #000; border: 1px solid rgba(252,211,77,0.35); box-shadow: 0 0 44px rgba(252,211,77,0.18), 0 24px 60px rgba(0,0,0,0.6); }
+    .video-modal-close { position: absolute; top: -2.6rem; right: 0; width: 2.2rem; height: 2.2rem; border-radius: 9999px; background: rgba(252,211,77,0.16); color: #fde68a; border: 1px solid rgba(252,211,77,0.4); font-size: 1rem; cursor: pointer; }
+    .video-modal-close:hover { background: rgba(252,211,77,0.3); }
     .vid-frame { width: 100%; height: auto; display: block; border-radius: 1.25rem; background: rgba(0,0,0,0.45); border: 1px solid rgba(252,211,77,0.28); box-shadow: 0 8px 34px rgba(0,0,0,0.5), 0 0 22px rgba(252,211,77,0.08); }
     .vid-frame:focus-visible { outline: 2px solid rgba(252,211,77,0.6); outline-offset: 3px; }
     .vid-tile { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.45s ease; }
@@ -5079,33 +5086,11 @@
          SECTION: LITTLE FILMS OF US — ನಾಲ್ಕು ವಿಶೇಷ ವಿಡಿಯೊಗಳು
          =================================================================== -->
     <section id="section-videos" class="reveal-section relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
-      <div class="relative z-10 max-w-5xl mx-auto text-center">
-        <p class="text-xs sm:text-sm text-amber-200/90 tracking-[0.4em] uppercase mb-3">&#10022; FEEL EVERY MOMENT &#10022;</p>
-        <h2 class="scroll-reveal sr-d1 font-cinzel font-bold text-3xl sm:text-5xl text-stone-100 tracking-[0.08em] mb-4" style="text-shadow: 0 0 28px rgba(253,224,71,0.22), 0 2px 18px rgba(0,0,0,0.55);">LITTLE FILMS <span class="text-gold-gradient keerthi-glow">OF US</span></h2>
-        <div class="flex items-center justify-center gap-3 mb-12" aria-hidden="true">
-          <span class="block h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-amber-300/60"></span>
-          <span class="text-amber-300/80 text-xs">&#10022;</span>
-          <span class="block h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-amber-300/60"></span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-          <figure class="scroll-reveal sr-d1 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
-            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Birthday wish</figcaption>
-            <video class="vid-frame" src="assets/videos/birthday-wish.mp4" controls playsinline preload="metadata"></video>
-          </figure>
-          <figure class="scroll-reveal sr-d2 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
-            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Your moments</figcaption>
-            <video class="vid-frame" src="assets/videos/your-moments.mp4" controls playsinline preload="metadata"></video>
-          </figure>
-          <figure class="scroll-reveal sr-d3 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
-            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Once special</figcaption>
-            <video class="vid-frame" src="assets/videos/once-special.mp4" controls playsinline preload="metadata"></video>
-          </figure>
-          <figure class="scroll-reveal sr-d4 vid-tile glass-cosmic rounded-3xl p-4 sm:p-5">
-            <figcaption class="font-cinzel text-lg sm:text-xl text-gold-gradient tracking-wider mb-3 text-center">Remember you</figcaption>
-            <video class="vid-frame" src="assets/videos/remember-you.mp4" controls playsinline preload="metadata"></video>
-          </figure>
-        </div>
+      <div class="relative z-10 max-w-md mx-auto flex flex-col items-center gap-5 sm:gap-6">
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d1" data-video="assets/videos/birthday-wish.mp4">Birthday wish &#127873;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d2" data-video="assets/videos/your-moments.mp4">Your moments &#128248;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d3" data-video="assets/videos/once-special.mp4">Once special &#10024;</button>
+        <button type="button" class="video-open-btn btn-cosmic-gold rounded-full px-8 py-3 text-sm sm:text-base font-cinzel tracking-widest scroll-reveal sr-d4" data-video="assets/videos/remember-you.mp4">Remember you &#128140;</button>
       </div>
     </section>
 
@@ -7297,6 +7282,15 @@
     });
   })();
 </script>
+
+  <!-- Video lightbox modal -->
+  <div id="videoModal" class="video-modal" aria-hidden="true">
+    <div class="video-modal-backdrop" data-close-video></div>
+    <div class="video-modal-box">
+      <button type="button" class="video-modal-close" data-close-video aria-label="Close video">&#10005;</button>
+      <video id="videoModalPlayer" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
 <script>
   /* Background preloader: photos first (3 at a time), then all 47 songs (one at a time),
      so the gallery and vinyl player are ready the moment they are opened. */
@@ -10200,6 +10194,42 @@
           }, { threshold: [0, 0.25, 0.5] }).observe(cakeSec);
         } catch (e) {}
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var modal = document.getElementById('videoModal');
+      var player = document.getElementById('videoModalPlayer');
+      var lastFocus = null;
+      function openVideo(src) {
+        lastFocus = document.activeElement;
+        player.src = src;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var p = player.play();
+        if (p && p.catch) { p.catch(function () {}); }
+        var closeBtn = modal.querySelector('.video-modal-close');
+        if (closeBtn) { closeBtn.focus(); }
+      }
+      function closeVideo() {
+        try { player.pause(); } catch (e) {}
+        player.removeAttribute('src');
+        player.load();
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.video-open-btn'), function (btn) {
+        btn.addEventListener('click', function () { openVideo(btn.getAttribute('data-video')); });
+      });
+      Array.prototype.forEach.call(modal.querySelectorAll('[data-close-video]'), function (el) {
+        el.addEventListener('click', closeVideo);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) { closeVideo(); }
+      });
     })();
   </script>
 </body>
