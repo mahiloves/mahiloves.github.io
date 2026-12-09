@@ -4077,6 +4077,7 @@
       clearMiniCleanups();
       try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('game', false); } catch (e) {}
       document.getElementById("miniModal").classList.remove("open");
+      startLevel(mgActiveLevel || 1);
     }
 
     function openMiniGameIntro(lvl) {
@@ -5793,6 +5794,19 @@
           } catch (e) {}
         }
 
+        function musicBtn() {
+          ensureContext();
+          if (mutedStart) {
+            mutedStart = false;
+            try { audioEl.muted = false; } catch (e) {}
+            try { document.body.classList.add('music-live'); } catch (e) {}
+            fadeAudioElTo(normalVol, 1.2);
+            return;
+          }
+          if (isPlaying) { pause(); return; }
+          play(1.2);
+        }
+
         function unmute() {
           if (mutedStart) {
             mutedStart = false;
@@ -5824,7 +5838,7 @@
         window.addEventListener('pointerdown', unlockSilently, { passive: true });
         window.addEventListener('keydown', unlockSilently, { passive: true });
 
-        const CosmicAudioAPI = { play, pause, toggle, unmute, playChime, setCustomLocalMp3, duck, suppress };
+        const CosmicAudioAPI = { play, pause, toggle, unmute, musicBtn, playChime, setCustomLocalMp3, duck, suppress };
         try { window.CosmicAudio = CosmicAudioAPI; } catch (e) {}
         return CosmicAudioAPI;
       })();
@@ -7158,7 +7172,7 @@
       const bgMusicBtn = document.getElementById('bg-music-btn');
       if (bgMusicBtn) {
         bgMusicBtn.addEventListener('click', () => {
-          try { if (CosmicAudio.unmute) CosmicAudio.unmute(); else CosmicAudio.toggle(); } catch (e) {}
+          try { if (CosmicAudio.musicBtn) CosmicAudio.musicBtn(); else if (CosmicAudio.unmute) CosmicAudio.unmute(); else CosmicAudio.toggle(); } catch (e) {}
         });
       }
 
@@ -10381,5 +10395,5 @@
     })();
   </script>
 </body>
-<script src="finale.js?v=44" defer></script>
+<script src="finale.js?v=45" defer></script>
 </html>

@@ -141,6 +141,7 @@
 
   function endCinema() {
     if (cinemaTimer) { clearTimeout(cinemaTimer); cinemaTimer = null; }
+    try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('video', false); } catch (e) {}
     cinema.classList.remove('show');
     cinema.classList.remove('playing');
     cinema.setAttribute('aria-hidden', 'true');
@@ -154,6 +155,7 @@
     if (cinema.classList.contains('show')) return;
     endCinema();
     if (window.hbVinylPause) { try { window.hbVinylPause(); } catch (e) {} }
+    try { if (window.CosmicAudio && window.CosmicAudio.suppress) window.CosmicAudio.suppress('video', true); } catch (e) {}
     cinema.classList.add('show');
     cinema.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(function () {
