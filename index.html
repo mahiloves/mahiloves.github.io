@@ -5691,8 +5691,8 @@
           let any = false;
           for (const k in suppressors) { if (suppressors[k]) { any = true; break; } }
           if (!useExternalMp3) return;
-          if (any) fadeAudioElTo(0, 0.6);
-          else if (isPlaying && !userPaused) fadeAudioElTo(normalVol, 1.4);
+          if (any) { fadeToken++; audioEl.volume = 0; }
+          else if (isPlaying && !userPaused) fadeAudioElTo(normalVol, 1.2);
         }
         function duck(down) {
           suppress('countdown', down);
