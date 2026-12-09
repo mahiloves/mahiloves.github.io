@@ -10537,6 +10537,11 @@
         cov = ' cleared%=' + (100 * clear / (d.length / 4)).toFixed(1);
       } catch (e) { cov = ' covERR=' + e.message; }
     }
+    var stack = '';
+    try {
+      var els = document.elementsFromPoint(636, 331);
+      stack = ' STACK[' + els.slice(0, 6).map(function (el) { return el.tagName + (el.id ? '#' + el.id : '') + (el.className && typeof el.className === 'string' ? '.' + el.className.split(' ').slice(0, 2).join('.') : '') + '(pe:' + getComputedStyle(el).pointerEvents + ',z:' + getComputedStyle(el).zIndex + ')'; }).join(' > ') + ']';
+    } catch (e2) { stack = ' STACKERR=' + e2.message; }
     return 'STATE modal=' + mm.classList.contains('open') + ' pauseOv=' + !po.classList.contains('hidden') + ' kicker=' + document.getElementById('mgKicker').textContent + ' actions=[' + acts + '] scratch=' + !!sc + (rect ? ' rect=[' + Math.round(rect.left) + ',' + Math.round(rect.top) + ' ' + Math.round(rect.width) + 'x' + Math.round(rect.height) + ']' : '') + cov + ' status=' + document.getElementById('mgStatus').textContent;
   }
   var pre = null;
@@ -10547,8 +10552,8 @@
     pre.style.cssText = 'position:fixed;top:0;left:0;z-index:2147483000;background:#000;color:#0f0;font-size:11px;padding:8px;white-space:pre-wrap;max-width:94vw;max-height:60vh;overflow:auto;';
     document.body.appendChild(pre);
   }
-  if (!localStorage.getItem('fo_dbg_v5')) {
-    localStorage.setItem('fo_dbg_v5', '1');
+  if (!localStorage.getItem('fo_dbg_v6')) {
+    localStorage.setItem('fo_dbg_v6', '1');
     localStorage.setItem('keerthi_universe_poetry_v1', JSON.stringify({ unlockedPoems: [1], bonusUnlocked: false, nextLevel: 2 }));
     location.reload();
     return;
@@ -10569,7 +10574,7 @@
           out.push('MY-LISTENER attached to live canvas');
         }
         ensurePre();
-        setInterval(function () { pre.textContent = 'FO DBG REPORT v5 (live)\n' + out.join('\n') + '\n' + stateLine(); }, 500);
+        setInterval(function () { pre.textContent = 'FO DBG REPORT v6 (live)\n' + out.join('\n') + '\n' + stateLine(); }, 500);
       }, 900);
     } catch (e) {
       out.push('FATAL: ' + (e && e.message));
