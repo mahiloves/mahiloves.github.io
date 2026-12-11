@@ -9241,10 +9241,10 @@
         if (!stageH) return;
         const scale = H / stageH;
         const heroBottom = (wishHero.offsetTop + wishHero.offsetHeight) * scale;
-        const minCy = CANDLE_LAYOUT.reduce(function (m, c) { return Math.min(m, c.cy); }, Infinity);
+        const minCy = CANDLE_LAYOUT.reduce(function (m, c) { return Math.min(m, c.y); }, Infinity);
         // candle sprite top sits (minCy - 65) above cakeY; keep 26 canvas units clear of the hero
         const desired = heroBottom + 26 - (minCy - 65);
-        CAKE_Y = Math.max(420, Math.min(Math.round(desired), 520));
+        if (isFinite(desired)) CAKE_Y = Math.max(420, Math.min(Math.round(desired), 520));
         if (state && state.scene === SCENES.BLOW_CANDLES) state.cakeY = CAKE_Y;
       }
 
