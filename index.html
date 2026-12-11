@@ -5850,6 +5850,15 @@
         // Silently unlock Web Audio on first user pointer/key gesture
         function unlockSilently(e) {
           try { if (e && e.target && e.target.closest && e.target.closest('#bg-music-btn')) return; } catch (err) {}
+          /* Start tap: also enter fullscreen (like the F key) while the intro is playing */
+          if (e && e.type === 'pointerdown' && !document.fullscreenElement) {
+            try {
+              if (document.body.classList.contains('intro-active') && !document.body.classList.contains('music-live') && document.documentElement.requestFullscreen) {
+                var fsP = document.documentElement.requestFullscreen();
+                if (fsP && fsP.catch) fsP.catch(function () {});
+              }
+            } catch (err) {}
+          }
           ensureContext();
           if (useExternalMp3) {
             if (mutedStart) {
