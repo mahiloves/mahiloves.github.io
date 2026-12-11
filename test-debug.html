@@ -2061,7 +2061,7 @@
 
     .wish-swoosh {
       display: block;
-      width: min(560px, 84%);
+      width: min(560px, 72%);
       height: auto;
       margin: 0 auto -1.2cqw;
       filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.35));
@@ -2069,7 +2069,7 @@
 
     .wish-flourish {
       display: block;
-      width: min(460px, 76%);
+      width: min(460px, 64%);
       height: auto;
       margin: -0.6cqw auto 0;
       filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.3));
@@ -2085,7 +2085,7 @@
     .wish-line1 {
       display: block;
       color: #fdf6e3;
-      font-size: 6.8cqw;
+      font-size: 5.6cqw;
       letter-spacing: 0.08em;
       text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
     }
@@ -2093,7 +2093,7 @@
     .wish-line2 {
       display: block;
       color: #fdf6e3;
-      font-size: 4.9cqw;
+      font-size: 4cqw;
       letter-spacing: 0.05em;
       margin-top: 1.1cqw;
     }
@@ -2103,7 +2103,7 @@
       margin-top: 1.2cqw;
       font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
       font-weight: 700;
-      font-size: 6.4cqw;
+      font-size: 5.2cqw;
       letter-spacing: 0.04em;
       background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 55%, #d97706 100%);
       -webkit-background-clip: text;
@@ -2113,7 +2113,7 @@
     }
 
     .wish-line2 .wish-line3 {
-      font-size: 5.3cqw;
+      font-size: 4.4cqw;
       margin-top: 0;
     }
 
@@ -2121,7 +2121,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      font-size: 3.1cqw;
+      font-size: 2.4cqw;
       line-height: 1.35;
       color: rgba(241, 245, 249, 0.9);
       max-width: 92%;
@@ -7595,7 +7595,7 @@
       const CW = 560;
       const CH = 520;
       const CAKE_X0 = 120; // centers cake horizontally on x = 400
-      const CAKE_Y  = 420; // final resting screen y of cake surface (room below .wish-hero)
+      let   CAKE_Y  = 420; // final resting screen y of cake surface; layoutCakeBelowHero() keeps it below .wish-hero
       const N_CANDLES = 9;
 
       const SPARK_COLORS = {
@@ -9234,6 +9234,18 @@
         btnSound.classList.toggle('muted', isMuted);
       }
 
+      function layoutCakeBelowHero() {
+        const stageH = stageWrap.offsetHeight;
+        if (!stageH) return;
+        const scale = H / stageH;
+        const heroBottom = (wishHero.offsetTop + wishHero.offsetHeight) * scale;
+        const minCy = CANDLE_LAYOUT.reduce(function (m, c) { return Math.min(m, c.cy); }, Infinity);
+        // candle sprite top sits (minCy - 65) above cakeY; keep 26 canvas units clear of the hero
+        const desired = heroBottom + 26 - (minCy - 65);
+        CAKE_Y = Math.max(420, Math.min(Math.round(desired), 520));
+        if (state && state.scene === SCENES.BLOW_CANDLES) state.cakeY = CAKE_Y;
+      }
+
       function resizeViewport() {
         const host = stageWrap.parentElement;
         const isFs = Boolean(document.fullscreenElement);
@@ -9267,6 +9279,7 @@
         canvas.height = Math.round(displayH * dpr);
 
         ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+        layoutCakeBelowHero();
       }
 
       function updateActionButton() {
@@ -9289,6 +9302,7 @@
       }
 
       function triggerWishHero() {
+        layoutCakeBelowHero();
         wishHero.classList.remove('in-view');
         void wishHero.offsetWidth; // force reflow so SVG stroke-dashoffset replays cleanly
         wishHero.classList.add('in-view');
@@ -10416,6 +10430,9 @@
       });
 
       window.addEventListener('resize', resizeViewport);
+      window.addEventListener('load', layoutCakeBelowHero);
+      setTimeout(layoutCakeBelowHero, 600);
+      setTimeout(layoutCakeBelowHero, 2000);
 
       /* ======================================================================
        * 19. BOOTSTRAP
