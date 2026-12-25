@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ಡಿಜಿಟಲ್ ID ಪ್ರೊಫೈಲ್</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Kannada',system-ui,-apple-system,'Segoe UI',sans-serif;background:#eef2f7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.wrap{width:100%;max-width:380px}
+.pf{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.top{background:linear-gradient(135deg,#0f3a8c,#1a56db);color:#fff;padding:16px;text-align:center}
+.top .av{width:64px;height:64px;border-radius:50%;background:#fff;color:#1a56db;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.top h1{font-size:18px}
+.top p{font-size:12px;opacity:.85;margin-top:2px}
+.rows{padding:14px 18px}
+.r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14px}
+.r span{color:#6b7280}
+.r b{text-align:right;word-break:break-word}
+.sens{margin:12px 18px 6px;border:1px dashed #cbd5e1;border-radius:12px;padding:10px 12px}
+.sens h3{font-size:12px;color:#6b7280;font-weight:600}
+.sens button{margin-top:8px;border:0;background:#f1f5f9;color:#1f2937;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.note{font-size:11px;color:#94a3b8;text-align:center;padding:10px 18px 16px;line-height:1.5}
+.err{text-align:center;color:#6b7280;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="pf" id="pf"></div></div>
+<p class="err" id="err" style="display:none">ಈ ಲಿಂಕ್ ಸರಿಯಾಗಿ ತೆರೆಯಲಿಲ್ಲ. ಕಾರ್ಡಿನ ಹಿಂಭಾಗದ QR ಇನ್ನೊಮ್ಮೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.</p>
+<script>
+function denc(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+var d=null;
+try{d=JSON.parse(denc(decodeURIComponent(location.hash.slice(1))))}catch(e){}
+if(!d||!d.n){document.getElementById('err').style.display='block';document.getElementById('pf').style.display='none'}
+else{
+  var pf=document.getElementById('pf');
+  var h='<div class="top"><div class="av">'+d.n.charAt(0)+'</div><h1>'+e(d.n)+'</h1><p>'+e(d.k||'')+'</p></div><div class="rows">';
+  h+=row('ತರಗತಿ',d.c)+row('ರೋಲ್ ನಂ.',d.r)+row('ರಕ್ತದ ಗುಂಪು',d.b)+row('ಅಮಲು ಅವಧಿ',d.t);
+  h+='</div><div class="sens"><h3>🔒 ಖಾಸಗಿ ಮಾಹಿತಿ (ಹುಟ್ಟಿದ ದಿನ, ಫೋನ್)</h3><button id="rv">ತೋರಿಸಿ</button><div id="sx" style="display:none;margin-top:8px">'+row('ಹುಟ್ಟಿದ ದಿನ',d.d)+row('ಫೋನ್',d.p)+'</div></div>';
+  h+='<p class="note">ಈ ಪ್ರೊಫೈಲ್ ಕಾರ್ಡಿನ ಹಿಂಭಾಗದ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿದಾಗ ತೆರೆಯುತ್ತದೆ. ಖಾಸಗಿ ಮಾಹಿತಿ ಒತ್ತಿದ ಮೇಲೆ ಮಾತ್ರ ತೋರುತ್ತದೆ.</p>';
+  pf.innerHTML=h;
+  document.getElementById('rv').onclick=function(){var x=document.getElementById('sx');x.style.display='block';this.style.display='none'};
+}
+function row(k,v){return '<div class="r"><span>'+e(k)+'</span><b>'+e(v||'-')+'</b></div>'}
+function e(s){return (s||'').replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+</script>
+</body>
+</html>

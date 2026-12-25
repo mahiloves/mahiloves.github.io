@@ -35,7 +35,28 @@ textarea{height:90px;resize:vertical}
 .stu button{border:0;background:none;cursor:pointer;padding:4px;font-size:16px}
 .stu .del{color:#dc2626;font-size:18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px;justify-items:center}
-.card{width:360px;height:227px;border-radius:12px;overflow:hidden;position:relative;color:#1f2937;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.cardwrap{position:relative;width:360px;height:227px;cursor:pointer}
+.cardwrap.tall{height:300px}
+.cardwrap.tall .person{position:absolute;left:50%;width:219px;height:258px;margin-left:-109.5px;bottom:36px;z-index:6;pointer-events:none}
+.card{position:absolute;left:0;bottom:0;width:360px;height:227px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);color:#1f2937}
+.cardwrap .back{display:none}
+.cardwrap.showback .front{display:none}
+.cardwrap.showback .back{display:block}
+.cardwrap.showback .person{display:none}
+/* popup front */
+.f-bld{position:absolute;inset:0;background-size:cover;background-position:center}
+.f-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.66) 100%)}
+.f-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(15,23,42,.55);color:#fff}
+.f-top img,.f-top .lg{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
+.f-top .lg{display:flex;align-items:center;justify-content:center;font-size:16px}
+.f-cn{font-size:12px;font-weight:700;line-height:1.25}
+.f-ca{font-size:9px;opacity:.85}
+.f-badge{position:absolute;top:52px;right:8px;background:#fff;color:#1f2937;font-size:9px;font-weight:700;border-radius:8px;padding:3px 7px;z-index:4}
+.f-info{position:absolute;bottom:0;left:0;right:0;padding:8px 12px 9px;color:#fff;z-index:4}
+.f-info .nm{font-size:16px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.f-info .ln{font-size:11px;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.f-info .id{font-size:9.5px;opacity:.8;margin-top:2px}
+/* classic front */
 .c-top{color:#fff;display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:48px}
 .c-top img,.c-top .lg{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
 .c-top .lg{display:flex;align-items:center;justify-content:center;font-size:17px}
@@ -53,16 +74,23 @@ textarea{height:90px;resize:vertical}
 .c-bot{display:flex;align-items:flex-end;padding:4px 10px 8px;gap:8px}
 .c-sig{font-size:9px;color:#6b7280;text-align:center;border-top:1px solid #e5e7eb;padding-top:2px;flex:1;max-width:110px}
 .c-id{font-size:10px;color:#6b7280;flex-shrink:0}
-.c-qr{margin-left:auto;flex-shrink:0}
-.dl{position:absolute;top:52px;right:6px;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:13px}
-.cards-btn{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+/* back */
+.b-band{height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:12px;font-weight:700}
+.b-band img{width:28px;height:28px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
+.b-qr{display:flex;justify-content:center;margin-top:6px}
+.b-txt{text-align:center;font-size:11px;font-weight:600;margin-top:5px;padding:0 14px}
+.b-note{text-align:center;font-size:9px;color:#6b7280;margin-top:3px}
+.b-id{text-align:center;font-size:9.5px;color:#6b7280;margin-top:2px}
+.dl{position:absolute;top:6px;right:6px;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:14px;z-index:9}
+.cards-btn{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .hint{font-size:13px;color:#6b7280;margin-top:8px}
-@page{size:A4;margin:10mm}
-@media print{header,nav,.cards-btn,.dl,.noprint{display:none!important}body{background:#fff;padding:0}main{padding:0;max-width:none}.cards{grid-template-columns:repeat(2,1fr);gap:8px}.sec{display:block!important}.sec:not(#sec-cards){display:none!important}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+.flip-hint{font-size:12px;color:#6b7280;text-align:center;margin-top:4px}
+@page{size:A4;margin:8mm}
+@media print{header,nav,.cards-btn,.dl,.noprint,.flip-hint{display:none!important}body{background:#fff;padding:0}main{padding:0;max-width:none}.cards{grid-template-columns:repeat(2,1fr);gap:6px}.sec{display:block!important}.sec:not(#sec-cards){display:none!important}.card{box-shadow:none;border:1px solid #ccc}.cardwrap{break-inside:avoid}}
 </style>
 </head>
 <body>
-<header><h1>🪪 ID ಕಾರ್ಡ್ ಮೇಕರ್</h1><p>ವಿದ್ಯಾರ್ಥಿಗಳ ID ಕಾರ್ಡ್ + QR ಕೋಡ್, ಒಂದೇ ಜಾಗದಲ್ಲಿ</p></header>
+<header><h1>🪪 ID ಕಾರ್ಡ್ ಮೇಕರ್</h1><p>ಪಾಪ್-ಅಪ್ ID ಕಾರ್ಡ್ + QR ಡಿಜಿಟಲ್ ಪ್ರೊಫೈಲ್</p></header>
 <main>
   <div class="sec on" id="sec-setup">
     <div class="panel">
@@ -73,6 +101,8 @@ textarea{height:90px;resize:vertical}
       <input id="colAddr" placeholder="ಉದಾ: ಮೈಸೂರು">
       <label>ಕಾಲೇಜಿನ ಲೋಗೋ</label>
       <div class="logo-box"><img id="logoPrev" style="display:none" alt=""><input type="file" id="logoFile" accept="image/*"></div>
+      <label>ಕಾಲೇಜಿನ ಕಟ್ಟಡದ ಫೋಟೋ (ಕಾರ್ಡಿನ ಹಿನ್ನೆಲೆಗೆ)</label>
+      <div class="logo-box"><img id="bldPrev" style="display:none;width:72px;height:44px;border-radius:8px;object-fit:cover" alt=""><input type="file" id="bldFile" accept="image/*"></div>
       <label>ಅಮಲು ಅವಧಿ</label>
       <input id="till" placeholder="2026-27">
       <label>ಕಾರ್ಡಿನ ಬಣ್ಣ</label>
@@ -92,8 +122,8 @@ textarea{height:90px;resize:vertical}
         <div style="flex:1"><label>ರಕ್ತದ ಗುಂಪು</label><select id="sBlood"><option value=""></option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
         <div style="flex:1"><label>ಫೋನ್</label><input id="sPhone"></div>
       </div>
-      <label>ಫೋಟೋ</label>
-      <div style="display:flex;align-items:center;gap:10px"><img id="phPrev" style="width:56px;height:66px;border-radius:8px;object-fit:cover;display:none;background:#eef2f7" alt=""><input type="file" id="sPhoto" accept="image/*"></div>
+      <label>ಫೋಟೋ (ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಆಟೋಮ್ಯಾಟಿಕ್ ತೆಗೆಯುತ್ತದೆ)</label>
+      <div style="display:flex;align-items:center;gap:10px"><img id="phPrev" style="width:56px;height:66px;border-radius:8px;object-fit:contain;display:none;background:#eef2f7" alt=""><input type="file" id="sPhoto" accept="image/*"></div>
       <button class="btn w" id="addBtn">➕ ಕಾರ್ಡ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</button>
     </div>
     <div class="panel">
@@ -122,13 +152,14 @@ textarea{height:90px;resize:vertical}
 </nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js"></script>
 <script>
 var COLORS=['#1a56db','#047857','#b91c1c','#6d28d9','#0e7490','#374151'];
-var DEF={col:{name:'',addr:'',logo:'',color:'#1a56db',till:'2026-27'},stus:[]};
+var DEF={col:{name:'',addr:'',logo:'',color:'#1a56db',till:'2026-27',bld:''},stus:[]};
 var S;
 try{S=JSON.parse(localStorage.getItem('idmk_v1')||'null')}catch(e){S=null}
 if(!S||!S.col)S=JSON.parse(JSON.stringify(DEF));
-function save(){try{localStorage.setItem('idmk_v1',JSON.stringify(S))}catch(e){alert('ಸೇವ್ ಆಗಲಿಲ್ಲ: ಫೋಟೋಗಳು ಬಹಳ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿವೆ. ಸ್ವಲ್ಪ ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಂತರ ಹಳೆ ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಅಳಿಸಿ.')}}
+function save(){try{localStorage.setItem('idmk_v1',JSON.stringify(S))}catch(e){alert('ಸೇವ್ ಆಗಲಿಲ್ಲ: ಫೋಟೋಗಳು ಬಹಳ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿವೆ. ಕೆಲವು ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಂತರ ಹಳೆ ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಅಳಿಸಿ.')}}
 function esc(s){return (s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
 function shrink(file,w,h,jpg,cb){
   var fr=new FileReader();
@@ -137,7 +168,7 @@ function shrink(file,w,h,jpg,cb){
     var cx=cv.getContext('2d');
     if(jpg){var s=Math.max(w/im.width,h/im.height),dw=im.width*s,dh=im.height*s;
       cx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);
-      cb(cv.toDataURL('image/jpeg',0.82));
+      cb(cv.toDataURL('image/jpeg',0.78));
     }else{var s2=Math.min(w/im.width,h/im.height),dw2=im.width*s2,dh2=im.height*s2;
       cx.drawImage(im,(w-dw2)/2,(h-dh2)/2,dw2,dh2);
       cb(cv.toDataURL('image/png'));
@@ -145,39 +176,103 @@ function shrink(file,w,h,jpg,cb){
   };im.src=e.target.result};
   fr.readAsDataURL(file);
 }
-// tabs
+/* ---- background removal ---- */
+var segInstance=null,lastMask=null,segBusy=false;
+function ensureSeg(cb){
+  if(!window.SelfieSegmentation){var tries=0;var iv=setInterval(function(){tries++;if(window.SelfieSegmentation){clearInterval(iv);make()}else if(tries>75){clearInterval(iv);cb(null)}},200);return}
+  make();
+  function make(){
+    if(!segInstance){
+      try{
+        segInstance=new SelfieSegmentation({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/'+f}});
+        segInstance.setOptions({modelSelection:1});
+        segInstance.onResults(function(r){lastMask=r.segmentationMask});
+      }catch(e){cb(null);return}
+    }
+    cb(segInstance);
+  }
+}
+function removeBg(canvas,done){
+  ensureSeg(function(seg){
+    if(!seg){done(null);return}
+    var tries=0;
+    (function wait(){
+      if(segBusy){if(++tries>130){done(null);return}setTimeout(wait,150);return}
+      segBusy=true;lastMask=null;var got=false;
+      var to=setTimeout(function(){if(!got){segBusy=false;done(null)}},40000);
+      seg.send({image:canvas}).then(function(){
+        got=true;clearTimeout(to);segBusy=false;
+        if(!lastMask){done(null);return}
+        var cv=document.createElement('canvas');cv.width=240;cv.height=283;var cx=cv.getContext('2d');
+        cx.drawImage(canvas,0,0);
+        cx.globalCompositeOperation='destination-in';
+        cx.drawImage(lastMask,0,0,240,283);
+        var url='';
+        try{url=cv.toDataURL('image/webp',0.85)}catch(e){}
+        if(!url||url.indexOf('data:image/webp')!==0)url=cv.toDataURL('image/png');
+        done(url);
+      }).catch(function(){got=true;clearTimeout(to);segBusy=false;done(null)});
+    })();
+  });
+}
+function processPhoto(file,cb){
+  var fr=new FileReader();
+  fr.onload=function(e){var im=new Image();im.onload=function(){
+    var B=document.createElement('canvas');B.width=240;B.height=283;
+    var bx=B.getContext('2d');
+    var s=Math.max(240/im.width,283/im.height),dw=im.width*s,dh=im.height*s;
+    bx.drawImage(im,(240-dw)/2,(283-dh)/2,dw,dh);
+    var phUrl='';
+    try{phUrl=B.toDataURL('image/jpeg',0.85)}catch(err){}
+    removeBg(B,function(cut){cb({ph:phUrl,cut:cut})});
+  };im.onerror=function(){cb(null)};im.src=e.target.result};
+  fr.readAsDataURL(file);
+}
+/* ---- tabs ---- */
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
   var t=b.dataset.t;
   document.querySelectorAll('.sec').forEach(function(s){s.classList.toggle('on',s.id===t)});
   document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x.dataset.t===t)});
-  if(t==='sec-cards')renderCards();
+  if(t==='sec-cards')renderCards(false);
 }});
-// setup
+/* ---- setup ---- */
 var cn=document.getElementById('colName'),ca=document.getElementById('colAddr'),tl=document.getElementById('till');
-cn.value=S.col.name;ca.value=S.col.addr;tl.value=S.col.till;
+cn.value=S.col.name;ca.value=S.col.addr;tl.value=S.col.till||'';
 cn.oninput=function(){S.col.name=this.value;save()};
 ca.oninput=function(){S.col.addr=this.value;save()};
 tl.oninput=function(){S.col.till=this.value;save()};
 if(S.col.logo){var lp=document.getElementById('logoPrev');lp.src=S.col.logo;lp.style.display='block'}
 document.getElementById('logoFile').onchange=function(){if(this.files[0])shrink(this.files[0],160,160,false,function(d){S.col.logo=d;save();var lp=document.getElementById('logoPrev');lp.src=d;lp.style.display='block'})};
+if(S.col.bld){var bp=document.getElementById('bldPrev');bp.src=S.col.bld;bp.style.display='block'}
+document.getElementById('bldFile').onchange=function(){if(this.files[0])shrink(this.files[0],480,300,true,function(d){S.col.bld=d;save();var bp=document.getElementById('bldPrev');bp.src=d;bp.style.display='block'})};
 var swE=document.getElementById('swatches');
 COLORS.forEach(function(c){var d=document.createElement('div');d.className='sw'+(S.col.color===c?' on':'');d.style.background=c;d.onclick=function(){S.col.color=c;save();document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});d.classList.add('on')};swE.appendChild(d)});
-// student add
-var prevData='';
-document.getElementById('sPhoto').onchange=function(){if(this.files[0])shrink(this.files[0],240,283,true,function(d){prevData=d;var p=document.getElementById('phPrev');p.src=d;p.style.display='block'})};
+/* ---- students ---- */
+var pendPh='',pendCut='';
+document.getElementById('sPhoto').onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var btn=document.getElementById('addBtn');btn.disabled=true;btn.textContent='⏳ ಫೋಟೋ ಪ್ರಾಸೆಸ್ ಆಗುತ್ತಿದೆ…';
+  processPhoto(f,function(res){
+    btn.disabled=false;btn.textContent='➕ ಕಾರ್ಡ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ';
+    if(!res){alert('ಫೋಟೋ ಓದಲಿಲ್ಲ, ಇನ್ನೊಂದು ಫೋಟೋ ಟ್ರೈ ಮಾಡಿ');return}
+    pendPh=res.ph;pendCut=res.cut;
+    var p=document.getElementById('phPrev');p.src=pendCut||pendPh;p.style.display='block';
+    if(!pendCut)alert('ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ತೆಗೆಯಲಿಲ್ಲ, ಸಾಮಾನ್ಯ ಫೋಟೋ ಇಟ್ಟಿದ್ದೇನೆ (ಕಾರ್ಡ್ ಚೆನ್ನಾಗಿಯೇ ಇರುತ್ತೆ)');
+  });
+};
 document.getElementById('addBtn').onclick=function(){
   var n=document.getElementById('sName').value.trim();
   if(!n){alert('ಹೆಸರು ಹಾಕಿ');return}
-  S.stus.push({n:n,c:document.getElementById('sClass').value.trim(),r:document.getElementById('sRoll').value.trim(),d:document.getElementById('sDob').value.trim(),b:document.getElementById('sBlood').value,p:document.getElementById('sPhone').value.trim(),ph:prevData});
+  S.stus.push({n:n,c:document.getElementById('sClass').value.trim(),r:document.getElementById('sRoll').value.trim(),d:document.getElementById('sDob').value.trim(),b:document.getElementById('sBlood').value,p:document.getElementById('sPhone').value.trim(),ph:pendPh,cut:pendCut});
   save();renderList();
   ['sName','sClass','sRoll','sDob','sBlood','sPhone','sPhoto'].forEach(function(id){var e=document.getElementById(id);if(e.type==='file')e.value='';else e.value=''});
-  document.getElementById('phPrev').style.display='none';prevData='';
+  document.getElementById('phPrev').style.display='none';pendPh='';pendCut='';
 };
 document.getElementById('csvBtn').onclick=function(){
   var t=document.getElementById('csvBox').value.replace(/\uFEFF/g,'').trim();
   if(!t){alert('ಮೊದಲು CSV ವಿಷಯ ಅಂಟಿಸಿ');return}
   var added=0;
-  t.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;var p=line.split(',').map(function(x){return x.trim()});if(!p[0])return;S.stus.push({n:p[0],c:p[1]||'',r:p[2]||'',d:p[3]||'',b:p[4]||'',p:p[5]||'',ph:''});added++});
+  t.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;var p=line.split(',').map(function(x){return x.trim()});if(!p[0])return;S.stus.push({n:p[0],c:p[1]||'',r:p[2]||'',d:p[3]||'',b:p[4]||'',p:p[5]||'',ph:'',cut:''});added++});
   save();renderList();document.getElementById('csvBox').value='';
   alert(added+' ವಿದ್ಯಾರ್ಥಿ ಸೇರಿದರು. ಫೋಟೋ ಇಲ್ಲದವರಿಗೆ ಪಟ್ಟಿಯಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಬಟನ್ ಒತ್ತಿ ಫೋಟೋ ಹಾಕಿ.');
 };
@@ -186,57 +281,94 @@ function renderList(){
   if(!S.stus.length){el.innerHTML='<p class="hint">ಇನ್ನೂ ಯಾರೂ ಸೇರಿಲ್ಲ.</p>';return}
   S.stus.forEach(function(s,i){
     var d=document.createElement('div');d.className='stu';
-    d.innerHTML='<img src="'+(s.ph||'')+'" onerror="this.style.visibility=\'hidden\'" alt=""><div class="nm"><b>'+esc(s.n)+'</b><small>'+esc(s.c)+(s.r?' • ರೋಲ್ '+esc(s.r):'')+'</small></div><button title="ಫೋಟೋ ಹಾಕಿ" data-p="'+i+'">📷</button><button class="del" title="ಅಳಿಸಿ" data-d="'+i+'">✕</button>';
+    d.innerHTML='<img src="'+(s.cut||s.ph||'')+'" onerror="this.style.visibility=\'hidden\'" alt=""><div class="nm"><b>'+esc(s.n)+'</b><small>'+esc(s.c)+(s.r?' • ರೋಲ್ '+esc(s.r):'')+(s.cut?' • ಪಾಪ್-ಅಪ್':'')+'</small></div><button title="ಫೋಟೋ ಹಾಕಿ" data-p="'+i+'">📷</button><button class="del" title="ಅಳಿಸಿ" data-d="'+i+'">✕</button>';
     el.appendChild(d);
   });
   el.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){if(confirm('ಅಳಿಸಬೇಕಾ?')){S.stus.splice(+b.dataset.d,1);save();renderList()}}});
   el.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){
+    var idx=+b.dataset.p;
     var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-    inp.onchange=function(){if(inp.files[0])shrink(inp.files[0],240,283,true,function(d){S.stus[+b.dataset.p].ph=d;save();renderList()})};
+    inp.onchange=function(){if(inp.files[0])processPhoto(inp.files[0],function(res){if(res){S.stus[idx].ph=res.ph;S.stus[idx].cut=res.cut;save();renderList()}})};
     inp.click();
   }});
 }
 renderList();
-// cards
-function qrText(s){return (S.col.name||'ID Card')+' | '+s.n+' | '+(s.c||'')+' | ರೋಲ್ '+(s.r||'')+' | '+(s.d?'DOB '+s.d:'')+' | '+(s.b?s.b+'ve':'')}
-function cardEl(s,i){
-  var col=S.col.color;
-  var d=document.createElement('div');d.className='card';
-  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
-  d.innerHTML=
-   '<div class="c-top" style="background:'+col+'">'+logo+
-   '<div><div class="c-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="c-ca">'+esc(S.col.addr||'')+'</div></div>'+
-   '<div class="c-badge" style="color:'+col+'">STUDENT</div></div>'+
-   '<div class="c-mid"><img class="c-photo" src="'+(s.ph||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
-   '<table class="c-info" style="width:100%;border-collapse:collapse">'+
-   '<tr><td>ಹೆಸರು</td><td style="font-size:13px" class="c-vn"><b>'+esc(s.n)+'</b></td></tr>'+
-   '<tr><td>ತರಗತಿ</td><td>'+esc(s.c)+'</td></tr>'+
-   '<tr><td>ರೋಲ್ ನಂ.</td><td>'+esc(s.r)+'</td></tr>'+
-   '<tr><td>ಹುಟ್ಟಿದ ದಿನ</td><td>'+esc(s.d)+'</td></tr>'+
-   '<tr><td>ರಕ್ತದ ಗುಂಪು</td><td>'+esc(s.b)+'</td></tr>'+
-   (s.p?'<tr><td>ಫೋನ್</td><td>'+esc(s.p)+'</td></tr>':'')+
-   '</table></div>'+
-   '<div class="c-bot"><div class="c-sig">ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ</div><div class="c-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div><div class="c-qr"></div></div>'+
-   '<div class="dl noprint" title="ಡೌನ್‌ಲೋಡ್" data-i="'+i+'">⬇</div>';
-  return d;
+/* ---- cards ---- */
+function profUrl(s){
+  var d={k:S.col.name||'',n:s.n,c:s.c||'',r:s.r||'',d:s.d||'',b:s.b||'',p:s.p||'',t:S.col.till||''};
+  var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.href.split(/[?#]/)[0].replace(/index\.html*$/,'')+'profile.html#'+b;
 }
-function renderCards(){
+function classicFront(s,col){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
+  return '<div class="card front"><div class="c-top" style="background:'+col+'">'+logo+
+  '<div><div class="c-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="c-ca">'+esc(S.col.addr||'')+'</div></div>'+
+  '<div class="c-badge" style="color:'+col+'">STUDENT</div></div>'+
+  '<div class="c-mid"><img class="c-photo" src="'+(s.ph||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
+  '<table class="c-info">'+
+  '<tr><td>ಹೆಸರು</td><td style="font-size:13px"><b>'+esc(s.n)+'</b></td></tr>'+
+  '<tr><td>ತರಗತಿ</td><td>'+esc(s.c)+'</td></tr>'+
+  '<tr><td>ರೋಲ್ ನಂ.</td><td>'+esc(s.r)+'</td></tr>'+
+  '<tr><td>ಹುಟ್ಟಿದ ದಿನ</td><td>'+esc(s.d)+'</td></tr>'+
+  '<tr><td>ರಕ್ತದ ಗುಂಪು</td><td>'+esc(s.b)+'</td></tr>'+
+  (s.p?'<tr><td>ಫೋನ್</td><td>'+esc(s.p)+'</td></tr>':'')+
+  '</table></div>'+
+  '<div class="c-bot"><div class="c-sig">ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ</div><div class="c-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div></div>';
+}
+function popupFront(s,col){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
+  var bg=S.col.bld?'background-image:url('+S.col.bld+')':'background:linear-gradient(160deg,'+col+' 0%,#0f172a 100%)';
+  return '<div class="card front">'+
+  '<div class="f-bld" style="'+bg+'"></div><div class="f-grad"></div>'+
+  '<div class="f-top">'+logo+'<div><div class="f-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="f-ca">'+esc(S.col.addr||'')+'</div></div></div>'+
+  '<div class="f-badge">STUDENT</div>'+
+  '<div class="f-info"><div class="nm">'+esc(s.n)+'</div><div class="ln">'+esc(s.c)+(s.r?' • ರೋಲ್ '+esc(s.r):'')+(s.b?' • 🩸 '+esc(s.b):'')+'</div><div class="id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div>'+
+  '</div>';
+}
+function backCard(s,col){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'';
+  return '<div class="card back"><div class="b-band" style="background:'+col+'">'+logo+'<div>'+esc(S.col.name||'')+'</div></div>'+
+  '<div class="b-qr"></div>'+
+  '<div class="b-txt">QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಡಿಜಿಟಲ್ ಪ್ರೊಫೈಲ್ ತೆರೆಯುತ್ತದೆ</div>'+
+  '<div class="b-note">🔒 ಹುಟ್ಟಿದ ದಿನ ಮತ್ತು ಫೋನ್ ತೆರೆದ ಮೇಲೆ ಮಾತ್ರ ತೋರುತ್ತದೆ</div>'+
+  '<div class="b-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div>';
+}
+function makeWrap(s,i,asBack,plain){
+  var wrap=document.createElement('div');
+  wrap.className='cardwrap'+(s.cut?' tall':'')+(asBack?' showback':'');
+  wrap.innerHTML=classicFront(s,S.col.color); /* placeholder, replaced below */
+  wrap.innerHTML=(s.cut?popupFront(s,S.col.color):classicFront(s,S.col.color))+backCard(s,S.col.color)+(s.cut?'<img class="person" src="'+s.cut+'" alt="">':'');
+  if(!plain){
+    var dl=document.createElement('div');dl.className='dl noprint';dl.title='ಡೌನ್‌ಲೋಡ್';dl.textContent='⬇';
+    dl.onclick=function(ev){ev.stopPropagation();
+      html2canvas(wrap,{scale:3,backgroundColor:null}).then(function(cv){
+        var a=document.createElement('a');a.download='ID_'+(s.r||i+1)+'_'+s.n.replace(/\s+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click();
+      });
+    };
+    wrap.appendChild(dl);
+    wrap.onclick=function(){wrap.classList.toggle('showback')};
+    var fh=document.createElement('div');fh.className='flip-hint noprint';fh.textContent='👆 ಕಾರ್ಡ್ ಒತ್ತಿದರೆ ಹಿಂಭಾಗ (QR) ತೋರುತ್ತದೆ';
+    var cell=document.createElement('div');cell.appendChild(wrap);cell.appendChild(fh);return cell;
+  }
+  return wrap;
+}
+function renderCards(printMode){
   var el=document.getElementById('cardsArea');el.innerHTML='';
   var ch=document.getElementById('countHint');
   if(!S.stus.length){el.innerHTML='<p class="hint">ಮೊದಲು "ವಿದ್ಯಾರ್ಥಿಗಳು" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿ ಸೇರಿಸಿ.</p>';ch.textContent='';return}
   ch.textContent=S.stus.length+' ಕಾರ್ಡ್';
   S.stus.forEach(function(s,i){
-    var c=cardEl(s,i);el.appendChild(c);
-    try{new QRCode(c.querySelector('.c-qr'),{text:qrText(s),width:56,height:56,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
+    el.appendChild(makeWrap(s,i,false,printMode));
+    if(printMode)el.appendChild(makeWrap(s,i,true,printMode));
   });
-  el.querySelectorAll('.dl').forEach(function(b){b.onclick=function(){
-    var i=+b.dataset.i,s=S.stus[i],card=b.parentElement;
-    html2canvas(card,{scale:3,backgroundColor:'#ffffff'}).then(function(cv){
-      var a=document.createElement('a');a.download='ID_'+(s.r||i+1)+'_'+s.n.replace(/\s+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click();
-    });
-  }});
+  if(printMode){
+    setTimeout(function(){window.print()});
+    var restore=function(){renderCards(false);window.removeEventListener('afterprint',restore)};
+    window.addEventListener('afterprint',restore);
+    setTimeout(restore,4000);
+  }
 }
-document.getElementById('printBtn').onclick=function(){renderCards();setTimeout(function(){window.print()},400)};
+document.getElementById('printBtn').onclick=function(){renderCards(true)};
 </script>
 </body>
 </html>
