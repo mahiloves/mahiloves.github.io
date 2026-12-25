@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A4 ಪ್ರಿಂಟ್ ಶೀಟ್ | ID ಕಾರ್ಡ್</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Kannada',system-ui,-apple-system,'Segoe UI',sans-serif;background:#fff;color:#1f2937;padding:6mm}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6mm;position:sticky;top:0;background:#fff;padding:6px 0;z-index:9}
+.toolbar button{border:0;background:#1a56db;color:#fff;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+.toolbar label{margin:0;font-size:13px;color:#374151}
+.toolbar input{width:70px;border:1px solid #d1d5db;border-radius:8px;padding:8px;font-size:14px;font-family:inherit;text-align:center}
+.toolbar span{font-size:13px;color:#6b7280}
+.ptitle{font-size:14px;font-weight:700;margin:4mm 0 2mm;page-break-after:avoid}
+.grid{display:flex;flex-wrap:wrap;gap:2mm}
+.slot{width:85.6mm;height:54mm;border:1px dashed #b0b0b0;overflow:hidden;position:relative;page-break-inside:avoid;flex-shrink:0}
+.cardbox{width:360px;height:227px;position:absolute;left:0;top:0;transform-origin:0 0}
+.pgbrk{page-break-after:always}
+.empty{text-align:center;color:#6b7280;font-size:15px;padding:40px 10px;line-height:1.7}
+.empty a{color:#1a56db;font-weight:600}
+@media print{.toolbar{display:none}body{padding:0}}
+.card{width:360px;height:227px;border-radius:0;overflow:hidden;background:#fff;color:#1f2937;--c:#1a56db}
+.f-bld{position:absolute;inset:0;background-size:cover;background-position:center}
+.f-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.66) 100%)}
+.f-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(15,23,42,.55);color:#fff}
+.f-top img,.f-top .lg{width:32px;height:32px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
+.f-top .lg{display:flex;align-items:center;justify-content:center;font-size:16px}
+.f-cn{font-size:12px;font-weight:700;line-height:1.25}
+.f-ca{font-size:9px;opacity:.85}
+.f-badge{position:absolute;top:52px;right:8px;background:#fff;color:#1f2937;font-size:9px;font-weight:700;border-radius:8px;padding:3px 7px;z-index:4}
+.f-info{position:absolute;bottom:0;left:0;right:0;padding:8px 12px 9px;color:#fff;z-index:4}
+.f-info .nm{font-size:16px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.f-info .ln{font-size:11px;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.f-info .id{font-size:9.5px;opacity:.8;margin-top:2px}
+.f-sign{position:absolute;right:10px;bottom:64px;z-index:4;background:#fff;border-radius:4px;padding:1px 3px}
+.f-sign img{height:22px;display:block}
+.c-top{color:#fff;display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:48px;background:var(--c)}
+.c-top img,.c-top .lg{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
+.c-top .lg{display:flex;align-items:center;justify-content:center;font-size:17px}
+.c-cn{font-size:13px;font-weight:700;line-height:1.25}
+.c-ca{font-size:9px;opacity:.85}
+.c-badge{margin-left:auto;background:#fff;font-size:9px;font-weight:700;border-radius:8px;padding:3px 7px;flex-shrink:0}
+.c-mid{display:flex;gap:10px;padding:8px 10px 2px}
+.c-photo{width:78px;height:92px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#eef2f7;border:2px solid #fff;outline:1px solid #d1d5db}
+.c-info{flex:1;min-width:0}
+.c-info table{width:100%;border-collapse:collapse}
+.c-info td{font-size:10.5px;padding:2.5px 0;vertical-align:top}
+.c-info td:first-child{color:#6b7280;white-space:nowrap;padding-right:6px}
+.c-info td:last-child{font-weight:600;word-break:break-word}
+.c-bot{display:flex;align-items:flex-end;padding:4px 10px 8px;gap:8px}
+.c-sig{font-size:9px;color:#6b7280;text-align:center;border-top:1px solid #e5e7eb;padding-top:2px;flex:1;max-width:110px}
+.c-sig img{max-height:26px;display:block;margin:0 auto}
+.c-help{font-size:9px;color:#6b7280;text-align:right;flex:1}
+.c-id{font-size:10px;color:#6b7280;flex-shrink:0}
+.b-band{height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:12px;font-weight:700;background:var(--c)}
+.b-band img{width:28px;height:28px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
+.b-qr{display:flex;justify-content:center;margin-top:5px}
+.b-txt{text-align:center;font-size:11px;font-weight:600;margin-top:4px;padding:0 14px}
+.b-note{text-align:center;font-size:9px;color:#6b7280;margin-top:2px}
+.b-id{text-align:center;font-size:9.5px;color:#6b7280;margin-top:2px}
+.b-help{text-align:center;font-size:9.5px;color:#374151;font-weight:600;margin-top:2px}
+.b-sign{text-align:center;margin-top:1px}
+.b-sign img{height:20px;display:inline-block}
+.tpl-minimal .c-top{background:#fff;color:#1f2937;border-bottom:3px solid var(--c)}
+.tpl-minimal .c-badge{background:var(--c);color:#fff}
+.tpl-bold .c-top{min-height:80px;flex-direction:column;justify-content:center;text-align:center;gap:2px}
+.tpl-bold .c-badge{position:absolute;top:8px;right:8px}
+.tpl-bold .c-mid{margin-top:-26px}
+.tpl-bold .c-photo{border-radius:50%;width:66px;height:66px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-left:12px}
+.tpl-bold .c-info{padding-top:26px}
+.tpl-playful{border-radius:0}
+.tpl-playful .c-top{border-radius:20px 20px 45% 45%/20px 20px 16px 16px}
+.tpl-playful .c-photo{border-radius:50%;border:3px solid #fff;outline:2px solid var(--c)}
+.tpl-modern{background:#0f172a;color:#fff}
+.tpl-modern .c-top{background:#0f172a;border-bottom:2px solid var(--c)}
+.tpl-modern .c-info td:first-child{color:#94a3b8}
+.tpl-modern .c-photo{outline-color:#334155}
+.tpl-modern .c-bot .c-sig,.tpl-modern .c-bot .c-id,.tpl-modern .c-help{color:#94a3b8}
+.tpl-modern .c-sig{border-top-color:#334155}
+.tpl-ribbon::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 44px 44px 0;border-color:transparent var(--c) transparent transparent;z-index:3}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button id="pBtn">🖨️ ಪ್ರಿಂಟ್ / PDF</button>
+  <label>ಪ್ರತಿ ಕಾರ್ಡ್‌ನ ಪ್ರತಿಗಳು: <input type="number" id="copies" value="1" min="1" max="10"></label>
+  <span id="info"></span>
+  <span><a href="index.html" style="color:#1a56db;font-weight:600">← ಮುಖ್ಯ ಪೇಜ್</a></span>
+</div>
+<div id="sheetArea"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function esc(s){return (s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+var S=null;
+try{S=JSON.parse(localStorage.getItem('idmk_v1')||'null')}catch(e){}
+if(!S||!S.col){document.getElementById('sheetArea').innerHTML='<div class="empty">ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಡೇಟಾ ಸಿಗಲಿಲ್ಲ.<br>ಮೊದಲು ಮುಖ್ಯ ಪೇಜಿನಲ್ಲಿ (ಅದೇ ಬ್ರೌಸರ್) ವಿವರ ಹಾಕಿ, ನಂತರ ಇಲ್ಲಿಗೆ ಬನ್ನಿ.<br><a href="index.html">ಮುಖ್ಯ ಪೇಜ್ ತೆರೆಯಿರಿ</a></div>'}
+else{
+function profUrl(s){
+  var d={k:S.col.name||'',n:s.n,c:s.c||'',r:s.r||'',d:s.d||'',b:s.b||'',p:s.p||'',f:s.fg||'',a:s.adr||'',t:S.col.till||'',ty:s.t||'s'};
+  var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'https://mahiloves.github.io/idcard/profile.html#'+b;
+}
+function qrContent(s){if(S.col.qrMode==='custom'&&S.col.qrCustom)return S.col.qrCustom;return profUrl(s)}
+function rows(s){
+  var r='';
+  function row(k,v,big){if(!v)return;r+='<tr><td>'+k+'</td><td'+(big?' style="font-size:13px"':'')+'><b>'+esc(v)+'</b></td></tr>'}
+  if(s.t==='t'){row('ಹುದ್ದೆ',s.c,true);row('ಸಿಬ್ಬಂದಿ ID',s.r);row('ಇಮೇಲ್',s.em);row('ಫೋನ್',s.p)}
+  else{row('ತರಗತಿ',s.c,true);row('ರೋಲ್ ನಂ.',s.r);row('ಪ್ರವೇಶ ಸಂ.',s.adm);row('ತಂದೆ/ಪಾಲಕ',s.fg);row('ಹುಟ್ಟಿದ ದಿನ',s.d);row('ರಕ್ತದ ಗುಂಪು',s.b);row('ಫೋನ್',s.p);row('ವಿಳಾಸ',s.adr)}
+  return r;
+}
+function classicFront(s){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
+  var sig=S.col.signP?'<div class="c-sig"><img src="'+S.col.signP+'" alt=""></div>':'<div class="c-sig">'+(s.t==='t'?'ಅಧಿಕಾರಿ ಸಹಿ':'ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ')+'</div>';
+  return '<div class="card tpl-'+esc(S.col.tpl||'classic')+'" style="--c:'+S.col.color+'"><div class="c-top">'+logo+
+  '<div><div class="c-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div>'+(S.col.sub?'<div class="c-ca">'+esc(S.col.sub)+'</div>':'')+'<div class="c-ca">'+esc(S.col.addr||'')+'</div></div>'+
+  '<div class="c-badge">'+(s.t==='t'?'STAFF':'STUDENT')+'</div></div>'+
+  '<div class="c-mid"><img class="c-photo" src="'+(s.ph||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
+  '<table class="c-info">'+rows(s)+'</table></div>'+
+  '<div class="c-bot">'+sig+'<div class="c-help">'+(S.col.help?'ಸಹಾಯವಾಣಿ: '+esc(S.col.help):'')+'</div><div class="c-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div></div>';
+}
+function popupFront(s){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
+  var bg=S.col.bld?'background-image:url('+S.col.bld+')':'background:linear-gradient(160deg,'+S.col.color+' 0%,#0f172a 100%)';
+  return '<div class="card" style="--c:'+S.col.color+'">'+
+  '<div class="f-bld" style="'+bg+'"></div><div class="f-grad"></div>'+
+  '<div class="f-top">'+logo+'<div><div class="f-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="f-ca">'+esc(S.col.sub?S.col.sub+' · ':'')+esc(S.col.addr||'')+'</div></div></div>'+
+  '<div class="f-badge">'+(s.t==='t'?'STAFF':'STUDENT')+'</div>'+
+  (S.col.signP?'<div class="f-sign"><img src="'+S.col.signP+'" alt=""></div>':'')+
+  '<div class="f-info"><div class="nm">'+esc(s.n)+'</div><div class="ln">'+esc(s.c)+(s.r?' • '+esc(s.r):'')+(s.b?' • 🩸 '+esc(s.b):'')+'</div><div class="id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+(S.col.help?' · ಸಹಾಯವಾಣಿ: '+esc(S.col.help):'')+'</div></div>'+
+  '</div>';
+}
+function backCard(s){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'';
+  return '<div class="card" style="--c:'+S.col.color+'"><div class="b-band">'+logo+'<div>'+esc(S.col.name||'')+'</div></div>'+
+  '<div class="b-qr"></div>'+
+  '<div class="b-txt">QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಡಿಜಿಟಲ್ ಪ್ರೊಫೈಲ್ ತೆರೆಯುತ್ತದೆ</div>'+
+  (s.adr?'<div class="b-note">📍 '+esc(s.adr)+'</div>':'')+
+  '<div class="b-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div>'+
+  (S.col.help?'<div class="b-help">☎ ಸಹಾಯವಾಣಿ: '+esc(S.col.help)+'</div>':'')+
+  (S.col.signH?'<div class="b-sign"><img src="'+S.col.signH+'" alt=""></div>':'')+
+  '</div>';
+}
+function build(){
+  var copies=Math.max(1,Math.min(10,parseInt(document.getElementById('copies').value||'1',10)));
+  var area=document.getElementById('sheetArea');area.innerHTML='';
+  if(!S.stus.length){area.innerHTML='<div class="empty">ಪಟ್ಟಿ ಖಾಲಿ ಇದೆ. ಮುಖ್ಯ ಪೇಜಿನಲ್ಲಿ ವಿವರ ಹಾಕಿ.</div>';return}
+  var frontGrid=document.createElement('div');
+  frontGrid.className='grid';
+  var backGrid=document.createElement('div');
+  backGrid.className='grid';
+  S.stus.forEach(function(s){
+    for(var c=0;c<copies;c++){
+      var fs=document.createElement('div');fs.className='slot';fs.innerHTML='<div class="cardbox">'+(s.cut?popupFront(s):classicFront(s))+'</div>';
+      frontGrid.appendChild(fs);
+      var bs=document.createElement('div');bs.className='slot';bs.innerHTML='<div class="cardbox">'+backCard(s)+'</div>';
+      backGrid.appendChild(bs);
+    }
+  });
+  var t1=document.createElement('div');t1.className='ptitle';t1.textContent='ಮುಂಭಾಗ (Front)';
+  var bk=document.createElement('div');bk.className='pgbrk';
+  var t2=document.createElement('div');t2.className='ptitle';t2.textContent='ಹಿಂಭಾಗ / QR (Back)';
+  area.appendChild(t1);area.appendChild(frontGrid);area.appendChild(bk);area.appendChild(t2);area.appendChild(backGrid);
+  var targets=Array.prototype.slice.call(frontGrid.querySelectorAll('.b-qr')).concat(Array.prototype.slice.call(backGrid.querySelectorAll('.b-qr')));
+  targets.forEach(function(q,i){try{new QRCode(q,{text:qrContent(S.stus[Math.floor(i/copies)%S.stus.length]),width:100,height:100,correctLevel:QRCode.CorrectLevel.L})}catch(e){}});
+  layout();
+  document.getElementById('info').textContent=S.stus.length+' ಕಾರ್ಡ್ × '+copies+' ಪ್ರತಿ = '+(S.stus.length*copies)+' (A4 ಪೇಜಿಗೆ 10 ಸೇರುತ್ತದೆ)';
+}
+function layout(){
+  document.querySelectorAll('.slot').forEach(function(sl){
+    var box=sl.querySelector('.cardbox');
+    if(box){var sc=(sl.clientWidth-2)/360;box.style.transform='scale('+sc+')'}
+  });
+}
+window.addEventListener('load',build);
+window.addEventListener('resize',layout);
+window.addEventListener('beforeprint',layout);
+document.getElementById('pBtn').onclick=function(){layout();window.print()};
+document.getElementById('copies').onchange=build;
+}
+</script>
+</body>
+</html>

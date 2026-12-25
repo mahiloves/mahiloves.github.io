@@ -191,6 +191,7 @@ input[type=color]{width:44px;height:36px;padding:2px;border-radius:8px}
   <div class="sec" id="sec-cards">
     <div class="cards-btn noprint">
       <button class="btn" id="printBtn">🖨️ ಎಲ್ಲಾ ಕಾರ್ಡ್ ಪ್ರಿಂಟ್ / PDF</button>
+      <button class="btn" id="sheetBtn" style="background:#047857">📄 A4 ಪ್ರಿಂಟ್ ಶೀಟ್ (ಕಟ್ ಲೈನ್)</button>
       <span class="hint" id="countHint"></span>
     </div>
     <div class="cards" id="cardsArea"></div>
@@ -466,6 +467,7 @@ function renderCards(printMode){
   }
 }
 document.getElementById('printBtn').onclick=function(){renderCards(true)};
+document.getElementById('sheetBtn').onclick=function(){window.open('print.html','_blank')};
 </script>
 </body>
 </html>
