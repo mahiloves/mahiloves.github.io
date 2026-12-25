@@ -21,13 +21,20 @@ main{max-width:900px;margin:0 auto;padding:14px}
 label{display:block;font-size:12px;color:#6b7280;margin:8px 0 4px}
 input,textarea,select{width:100%;border:1px solid #d1d5db;border-radius:10px;padding:10px;font-size:15px;font-family:inherit;background:#fff}
 textarea{height:90px;resize:vertical}
+input[type=color]{width:44px;height:36px;padding:2px;border-radius:8px}
+.seg{display:flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden;margin-top:4px}
+.seg button{flex:1;border:0;background:#fff;padding:10px;font-size:14px;font-family:inherit;color:#6b7280}
+.seg button.on{background:#1a56db;color:#fff;font-weight:700}
 .btn{display:inline-block;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;background:#1a56db;color:#fff;margin-top:10px}
 .btn.w{width:100%}
 .logo-box{display:flex;align-items:center;gap:10px;margin-top:6px}
-.logo-box img{width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid #e5e7eb;background:#fff}
-.swatches{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.logo-box img{border:1px solid #e5e7eb;background:#fff}
+.swatches{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
 .sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
 .sw.on{border-color:#1f2937}
+.tpls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tpl{border:1px solid #d1d5db;background:#fff;border-radius:20px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer;color:#374151}
+.tpl.on{background:#1a56db;border-color:#1a56db;color:#fff;font-weight:600}
 .stu{display:flex;align-items:center;gap:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;margin-top:8px}
 .stu img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:#fff}
 .stu .nm{flex:1;min-width:0;font-size:14px}
@@ -38,12 +45,11 @@ textarea{height:90px;resize:vertical}
 .cardwrap{position:relative;width:360px;height:227px;cursor:pointer}
 .cardwrap.tall{height:300px}
 .cardwrap.tall .person{position:absolute;left:50%;width:219px;height:258px;margin-left:-109.5px;bottom:36px;z-index:6;pointer-events:none}
-.card{position:absolute;left:0;bottom:0;width:360px;height:227px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);color:#1f2937}
+.card{position:absolute;left:0;bottom:0;width:360px;height:227px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);color:#1f2937;--c:#1a56db}
 .cardwrap .back{display:none}
 .cardwrap.showback .front{display:none}
 .cardwrap.showback .back{display:block}
 .cardwrap.showback .person{display:none}
-/* popup front */
 .f-bld{position:absolute;inset:0;background-size:cover;background-position:center}
 .f-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.66) 100%)}
 .f-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(15,23,42,.55);color:#fff}
@@ -56,8 +62,8 @@ textarea{height:90px;resize:vertical}
 .f-info .nm{font-size:16px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .f-info .ln{font-size:11px;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .f-info .id{font-size:9.5px;opacity:.8;margin-top:2px}
-/* classic front */
-.c-top{color:#fff;display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:48px}
+.f-sign{position:absolute;right:10px;bottom:64px;z-index:4;background:#fff;border-radius:4px;padding:1px 3px}
+.c-top{color:#fff;display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:48px;background:var(--c)}
 .c-top img,.c-top .lg{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
 .c-top .lg{display:flex;align-items:center;justify-content:center;font-size:17px}
 .c-cn{font-size:13px;font-weight:700;line-height:1.25}
@@ -73,14 +79,36 @@ textarea{height:90px;resize:vertical}
 .c-vn{font-size:13px}
 .c-bot{display:flex;align-items:flex-end;padding:4px 10px 8px;gap:8px}
 .c-sig{font-size:9px;color:#6b7280;text-align:center;border-top:1px solid #e5e7eb;padding-top:2px;flex:1;max-width:110px}
+.c-sig img{max-height:26px;display:block;margin:0 auto}
+.c-help{font-size:9px;color:#6b7280;text-align:right;flex:1}
 .c-id{font-size:10px;color:#6b7280;flex-shrink:0}
-/* back */
-.b-band{height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:12px;font-weight:700}
+.b-band{height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:12px;font-weight:700;background:var(--c)}
 .b-band img{width:28px;height:28px;border-radius:50%;background:#fff;object-fit:contain;flex-shrink:0}
 .b-qr{display:flex;justify-content:center;margin-top:6px}
 .b-txt{text-align:center;font-size:11px;font-weight:600;margin-top:5px;padding:0 14px}
 .b-note{text-align:center;font-size:9px;color:#6b7280;margin-top:3px}
 .b-id{text-align:center;font-size:9.5px;color:#6b7280;margin-top:2px}
+.b-help{text-align:center;font-size:9.5px;color:#374151;font-weight:600;margin-top:2px}
+.b-sign{text-align:center;margin-top:2px}
+.b-sign img{height:22px;display:inline-block}
+/* templates (class sits on the card) */
+.tpl-minimal .c-top{background:#fff;color:#1f2937;border-bottom:3px solid var(--c)}
+.tpl-minimal .c-badge{background:var(--c);color:#fff}
+.tpl-bold .c-top{min-height:80px;flex-direction:column;justify-content:center;text-align:center;gap:2px}
+.tpl-bold .c-badge{position:absolute;top:8px;right:8px}
+.tpl-bold .c-mid{margin-top:-26px}
+.tpl-bold .c-photo{border-radius:50%;width:66px;height:66px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-left:12px}
+.tpl-bold .c-info{padding-top:26px}
+.tpl-playful{border-radius:20px}
+.tpl-playful .c-top{border-radius:20px 20px 45% 45%/20px 20px 16px 16px}
+.tpl-playful .c-photo{border-radius:50%;border:3px solid #fff;outline:2px solid var(--c)}
+.tpl-modern{background:#0f172a;color:#fff}
+.tpl-modern .c-top{background:#0f172a;border-bottom:2px solid var(--c)}
+.tpl-modern .c-info td:first-child{color:#94a3b8}
+.tpl-modern .c-photo{outline-color:#334155}
+.tpl-modern .c-bot .c-sig,.tpl-modern .c-bot .c-id,.tpl-modern .c-help{color:#94a3b8}
+.tpl-modern .c-sig{border-top-color:#334155}
+.tpl-ribbon::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 44px 44px 0;border-color:transparent var(--c) transparent transparent;z-index:3}
 .dl{position:absolute;top:6px;right:6px;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:14px;z-index:9}
 .cards-btn{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
 .hint{font-size:13px;color:#6b7280;margin-top:8px}
@@ -97,37 +125,57 @@ textarea{height:90px;resize:vertical}
       <h2>1. ಕಾಲೇಜಿನ ವಿವರ</h2>
       <label>ಕಾಲೇಜಿನ ಹೆಸರು</label>
       <input id="colName" placeholder="ಉದಾ: ಸೋಮಾನಿ ಶಿಕ್ಷಣ ಮಹಾವಿದ್ಯಾಲಯ">
-      <label>ಜಗದ ಒಂದು ಸಾಲು (ಸಿಟಿ)</label>
-      <input id="colAddr" placeholder="ಉದಾ: ಮೈಸೂರು">
+      <label>ಉಪಶೀರ್ಷಿಕೆ (ಟ್ಯಾಗ್‌ಲೈನ್)</label>
+      <input id="colSub" placeholder="ಉದಾ: An English Medium Co-Educational">
+      <label>ಜಗ / ವರ್ಷ</label>
+      <input id="colAddr" placeholder="ಉದಾ: ಮೈಸೂರು · 1965">
+      <label>ಸಹಾಯವಾಣಿ ನಂಬರ್</label>
+      <input id="colHelp" placeholder="ಉದಾ: 0821-2XXXXXX">
       <label>ಕಾಲೇಜಿನ ಲೋಗೋ</label>
-      <div class="logo-box"><img id="logoPrev" style="display:none" alt=""><input type="file" id="logoFile" accept="image/*"></div>
-      <label>ಕಾಲೇಜಿನ ಕಟ್ಟಡದ ಫೋಟೋ (ಕಾರ್ಡಿನ ಹಿನ್ನೆಲೆಗೆ)</label>
-      <div class="logo-box"><img id="bldPrev" style="display:none;width:72px;height:44px;border-radius:8px;object-fit:cover" alt=""><input type="file" id="bldFile" accept="image/*"></div>
+      <div class="logo-box"><img id="logoPrev" style="width:52px;height:52px;border-radius:10px;object-fit:contain;display:none" alt=""><input type="file" id="logoFile" accept="image/*"></div>
+      <label>ಕಾಲೇಜಿನ ಕಟ್ಟಡದ ಫೋಟೋ (ಪಾಪ್-ಅಪ್ ಕಾರ್ಡಿನ ಹಿನ್ನೆಲೆ)</label>
+      <div class="logo-box"><img id="bldPrev" style="width:72px;height:44px;border-radius:8px;object-fit:cover;display:none" alt=""><input type="file" id="bldFile" accept="image/*"></div>
+      <label>ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ (ಫೋಟೋ)</label>
+      <div class="logo-box"><img id="signPPrev" style="height:30px;display:none" alt=""><input type="file" id="signPFile" accept="image/*"></div>
+      <label>HOD ಸಹಿ (ಫೋಟೋ)</label>
+      <div class="logo-box"><img id="signHPrev" style="height:30px;display:none" alt=""><input type="file" id="signHFile" accept="image/*"></div>
       <label>ಅಮಲು ಅವಧಿ</label>
       <input id="till" placeholder="2026-27">
-      <label>ಕಾರ್ಡಿನ ಬಣ್ಣ</label>
-      <div class="swatches" id="swatches"></div>
+      <label>ಮುಖ್ಯ ಬಣ್ಣ (Accent)</label>
+      <div class="swatches" id="swatches"><input type="color" id="colPick" value="#1a56db" title="ನನ್ನ ಬಣ್ಣ"></div>
+      <label>ಕಾರ್ಡ್ ಡಿಸೈನ್ (ಟೆಂಪ್ಲೇಟ್)</label>
+      <div class="tpls" id="tpls"></div>
+      <label>QR ಕೋಡ್ ಎಲ್ಲಿಗೆ ಹೋಗಲಿ?</label>
+      <select id="qrMode"><option value="profile">ಡಿಜಿಟಲ್ ಪ್ರೊಫೈಲ್ ಪೇಜ್ (ಆಟೋ)</option><option value="custom">ನನ್ನ ಲಿಂಕ್ / ಟೆಕ್ಸ್ಟ್</option></select>
+      <div id="qrCustomBox" style="display:none"><label>QR ಒಳಗಿನ ಲಿಂಕ್/ಟೆಕ್ಸ್ಟ್</label><input id="qrCustom" placeholder="https://..."></div>
     </div>
   </div>
   <div class="sec" id="sec-stu">
     <div class="panel">
-      <h2>2. ವಿದ್ಯಾರ್ಥಿ ಸೇರಿಸಿ</h2>
+      <h2>2. ವ್ಯಕ್ತಿ ಸೇರಿಸಿ</h2>
+      <div class="seg"><button id="typeS" class="on">🎓 ವಿದ್ಯಾರ್ಥಿ</button><button id="typeT">🧑‍🏫 ಸಿಬ್ಬಂದಿ</button></div>
       <label>ಹೆಸರು</label><input id="sName">
       <div style="display:flex;gap:8px">
-        <div style="flex:1"><label>ತರಗತಿ</label><input id="sClass" placeholder="B.Ed 1st Sem"></div>
-        <div style="flex:1"><label>ರೋಲ್ ನಂ.</label><input id="sRoll"></div>
+        <div style="flex:1"><label id="lbC">ತರಗತಿ</label><input id="sClass" placeholder="B.Ed 1st Sem"></div>
+        <div style="flex:1"><label id="lbR">ರೋಲ್ ನಂ.</label><input id="sRoll"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1"><label>ಪ್ರವೇಶ ಸಂ.</label><input id="sAdm"></div>
+        <div style="flex:1" id="fgBox"><label>ತಂದೆ / ಪಾಲಕ</label><input id="sFg"></div>
+        <div style="flex:1;display:none" id="emBox"><label>ಇಮೇಲ್</label><input id="sEm"></div>
       </div>
       <div style="display:flex;gap:8px">
         <div style="flex:1"><label>ಹುಟ್ಟಿದ ದಿನ</label><input id="sDob" placeholder="01-01-2005"></div>
         <div style="flex:1"><label>ರಕ್ತದ ಗುಂಪು</label><select id="sBlood"><option value=""></option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
         <div style="flex:1"><label>ಫೋನ್</label><input id="sPhone"></div>
       </div>
+      <div id="adrRow"><label>ವಿಳಾಸ</label><input id="sAdr"></div>
       <label>ಫೋಟೋ (ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಆಟೋಮ್ಯಾಟಿಕ್ ತೆಗೆಯುತ್ತದೆ)</label>
       <div style="display:flex;align-items:center;gap:10px"><img id="phPrev" style="width:56px;height:66px;border-radius:8px;object-fit:contain;display:none;background:#eef2f7" alt=""><input type="file" id="sPhoto" accept="image/*"></div>
-      <button class="btn w" id="addBtn">➕ ಕಾರ್ಡ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</button>
+      <button class="btn w" id="addBtn">➕ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</button>
     </div>
     <div class="panel">
-      <h2>CSV ಮೂಲಕ ಒಟ್ಟಿಗೆ ಸೇರಿಸಿ</h2>
+      <h2>CSV ಮೂಲಕ ಒಟ್ಟಿಗೆ ಸೇರಿಸಿ (ವಿದ್ಯಾರ್ಥಿ)</h2>
       <p class="hint" style="margin-top:0">ಒಂದು ಸಾಲಿಗೆ ಒಬ್ಬರು: ಹೆಸರು,ತರಗತಿ,ರೋಲ್ ನಂ,ಹುಟ್ಟಿದ ದಿನ,ರಕ್ತ,ಫೋನ್</p>
       <textarea id="csvBox" placeholder="ರವಿ, B.Ed 1st Sem, 01, 05-06-2004, O+, 98XXXXXX00"></textarea>
       <button class="btn" id="csvBtn">CSV ಸೇರಿಸಿ</button>
@@ -139,7 +187,7 @@ textarea{height:90px;resize:vertical}
   </div>
   <div class="sec" id="sec-cards">
     <div class="cards-btn noprint">
-      <button class="btn" id="printBtn">🖨️ ಎಲ್ಲಾ ಕಾರ್ಡ್ ಪ್ರಿಂಟ್</button>
+      <button class="btn" id="printBtn">🖨️ ಎಲ್ಲಾ ಕಾರ್ಡ್ ಪ್ರಿಂಟ್ / PDF</button>
       <span class="hint" id="countHint"></span>
     </div>
     <div class="cards" id="cardsArea"></div>
@@ -147,7 +195,7 @@ textarea{height:90px;resize:vertical}
 </main>
 <nav>
   <button class="on" data-t="sec-setup">⚙️ ಸೆಟಪ್</button>
-  <button data-t="sec-stu">👤 ವಿದ್ಯಾರ್ಥಿಗಳು</button>
+  <button data-t="sec-stu">👤 ಪಟ್ಟಿ</button>
   <button data-t="sec-cards">🪪 ಕಾರ್ಡ್‌ಗಳು</button>
 </nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -155,10 +203,12 @@ textarea{height:90px;resize:vertical}
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js"></script>
 <script>
 var COLORS=['#1a56db','#047857','#b91c1c','#6d28d9','#0e7490','#374151'];
-var DEF={col:{name:'',addr:'',logo:'',color:'#1a56db',till:'2026-27',bld:''},stus:[]};
+var TPLS=[['classic','ಕ್ಲಾಸಿಕ್'],['bold','ಬೋಲ್ಡ್'],['playful','ಪ್ಲೇಫುಲ್'],['minimal','ಮಿನಿಮಲ್'],['modern','ಮಾಡರ್ನ್'],['ribbon','ರಿಬನ್']];
+var DEF={col:{name:'',sub:'',addr:'',help:'',logo:'',color:'#1a56db',till:'2026-27',bld:'',signP:'',signH:'',qrMode:'profile',qrCustom:'',tpl:'classic'},stus:[]};
 var S;
 try{S=JSON.parse(localStorage.getItem('idmk_v1')||'null')}catch(e){S=null}
-if(!S||!S.col)S=JSON.parse(JSON.stringify(DEF));
+if(!S||!S.col){S=JSON.parse(JSON.stringify(DEF))}
+else{for(var k in DEF.col){if(S.col[k]===undefined)S.col[k]=DEF.col[k]}}
 function save(){try{localStorage.setItem('idmk_v1',JSON.stringify(S))}catch(e){alert('ಸೇವ್ ಆಗಲಿಲ್ಲ: ಫೋಟೋಗಳು ಬಹಳ ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿವೆ. ಕೆಲವು ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಂತರ ಹಳೆ ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ಅಳಿಸಿ.')}}
 function esc(s){return (s||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
 function shrink(file,w,h,jpg,cb){
@@ -173,6 +223,16 @@ function shrink(file,w,h,jpg,cb){
       cx.drawImage(im,(w-dw2)/2,(h-dh2)/2,dw2,dh2);
       cb(cv.toDataURL('image/png'));
     }
+  };im.src=e.target.result};
+  fr.readAsDataURL(file);
+}
+function shrinkSign(file,cb){
+  var fr=new FileReader();
+  fr.onload=function(e){var im=new Image();im.onload=function(){
+    var w=220,h=Math.max(30,Math.round(220*im.height/im.width));
+    var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    cv.getContext('2d').drawImage(im,0,0,w,h);
+    cb(cv.toDataURL('image/png'));
   };im.src=e.target.result};
   fr.readAsDataURL(file);
 }
@@ -236,24 +296,45 @@ document.querySelectorAll('nav button').forEach(function(b){b.onclick=function()
   if(t==='sec-cards')renderCards(false);
 }});
 /* ---- setup ---- */
-var cn=document.getElementById('colName'),ca=document.getElementById('colAddr'),tl=document.getElementById('till');
-cn.value=S.col.name;ca.value=S.col.addr;tl.value=S.col.till||'';
-cn.oninput=function(){S.col.name=this.value;save()};
-ca.oninput=function(){S.col.addr=this.value;save()};
-tl.oninput=function(){S.col.till=this.value;save()};
-if(S.col.logo){var lp=document.getElementById('logoPrev');lp.src=S.col.logo;lp.style.display='block'}
-document.getElementById('logoFile').onchange=function(){if(this.files[0])shrink(this.files[0],160,160,false,function(d){S.col.logo=d;save();var lp=document.getElementById('logoPrev');lp.src=d;lp.style.display='block'})};
-if(S.col.bld){var bp=document.getElementById('bldPrev');bp.src=S.col.bld;bp.style.display='block'}
-document.getElementById('bldFile').onchange=function(){if(this.files[0])shrink(this.files[0],480,300,true,function(d){S.col.bld=d;save();var bp=document.getElementById('bldPrev');bp.src=d;bp.style.display='block'})};
-var swE=document.getElementById('swatches');
-COLORS.forEach(function(c){var d=document.createElement('div');d.className='sw'+(S.col.color===c?' on':'');d.style.background=c;d.onclick=function(){S.col.color=c;save();document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});d.classList.add('on')};swE.appendChild(d)});
+function bindInput(id,key){var e=document.getElementById(id);e.value=S.col[key]||'';e.oninput=function(){S.col[key]=this.value;save()}}
+bindInput('colName','name');bindInput('colSub','sub');bindInput('colAddr','addr');bindInput('colHelp','help');bindInput('till','till');bindInput('qrCustom','qrCustom');
+function imgPrev(id,key){if(S.col[key]){var p=document.getElementById(id);p.src=S.col[key];p.style.display='block'}}
+imgPrev('logoPrev','logo');imgPrev('bldPrev','bld');imgPrev('signPPrev','signP');imgPrev('signHPrev','signH');
+document.getElementById('logoFile').onchange=function(){if(this.files[0])shrink(this.files[0],160,160,false,function(d){S.col.logo=d;save();var p=document.getElementById('logoPrev');p.src=d;p.style.display='block'})};
+document.getElementById('bldFile').onchange=function(){if(this.files[0])shrink(this.files[0],480,300,true,function(d){S.col.bld=d;save();var p=document.getElementById('bldPrev');p.src=d;p.style.display='block'})};
+document.getElementById('signPFile').onchange=function(){if(this.files[0])shrinkSign(this.files[0],function(d){S.col.signP=d;save();var p=document.getElementById('signPPrev');p.src=d;p.style.display='block'})};
+document.getElementById('signHFile').onchange=function(){if(this.files[0])shrinkSign(this.files[0],function(d){S.col.signH=d;save();var p=document.getElementById('signHPrev');p.src=d;p.style.display='block'})};
+var swE=document.getElementById('swatches'),colPick=document.getElementById('colPick');
+colPick.value=S.col.color;
+colPick.oninput=function(){S.col.color=this.value;save();markSw()};
+COLORS.forEach(function(c){var d=document.createElement('div');d.className='sw';d.style.background=c;d.onclick=function(){S.col.color=c;save();colPick.value=c;markSw()};swE.appendChild(d)});
+function markSw(){document.querySelectorAll('.sw').forEach(function(x,i){x.classList.toggle('on',COLORS[i].toLowerCase()===String(S.col.color).toLowerCase())})}
+markSw();
+var tplE=document.getElementById('tpls');
+TPLS.forEach(function(t){var b=document.createElement('button');b.className='tpl'+(S.col.tpl===t[0]?' on':'');b.textContent=t[1];b.onclick=function(){S.col.tpl=t[0];save();document.querySelectorAll('.tpl').forEach(function(x){x.classList.remove('on')});b.classList.add('on')};tplE.appendChild(b)});
+var qm=document.getElementById('qrMode');qm.value=S.col.qrMode||'profile';
+var qcb=document.getElementById('qrCustomBox');qcb.style.display=qm.value==='custom'?'block':'none';
+qm.onchange=function(){S.col.qrMode=this.value;save();qcb.style.display=this.value==='custom'?'block':'none'};
 /* ---- students ---- */
+var curType='s';
+function setType(t){curType=t;
+  document.getElementById('typeS').classList.toggle('on',t==='s');
+  document.getElementById('typeT').classList.toggle('on',t==='t');
+  document.getElementById('lbC').textContent=t==='s'?'ತರಗತಿ':'ಹುದ್ದೆ';
+  document.getElementById('lbR').textContent=t==='s'?'ರೋಲ್ ನಂ.':'ಸಿಬ್ಬಂದಿ ID';
+  document.getElementById('sClass').placeholder=t==='s'?'B.Ed 1st Sem':'Senior Teacher';
+  document.getElementById('fgBox').style.display=t==='s'?'block':'none';
+  document.getElementById('emBox').style.display=t==='t'?'block':'none';
+  document.getElementById('adrRow').style.display=t==='s'?'block':'none';
+}
+document.getElementById('typeS').onclick=function(){setType('s')};
+document.getElementById('typeT').onclick=function(){setType('t')};
 var pendPh='',pendCut='';
 document.getElementById('sPhoto').onchange=function(){
   var f=this.files[0];if(!f)return;
   var btn=document.getElementById('addBtn');btn.disabled=true;btn.textContent='⏳ ಫೋಟೋ ಪ್ರಾಸೆಸ್ ಆಗುತ್ತಿದೆ…';
   processPhoto(f,function(res){
-    btn.disabled=false;btn.textContent='➕ ಕಾರ್ಡ್ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ';
+    btn.disabled=false;btn.textContent='➕ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ';
     if(!res){alert('ಫೋಟೋ ಓದಲಿಲ್ಲ, ಇನ್ನೊಂದು ಫೋಟೋ ಟ್ರೈ ಮಾಡಿ');return}
     pendPh=res.ph;pendCut=res.cut;
     var p=document.getElementById('phPrev');p.src=pendCut||pendPh;p.style.display='block';
@@ -263,16 +344,16 @@ document.getElementById('sPhoto').onchange=function(){
 document.getElementById('addBtn').onclick=function(){
   var n=document.getElementById('sName').value.trim();
   if(!n){alert('ಹೆಸರು ಹಾಕಿ');return}
-  S.stus.push({n:n,c:document.getElementById('sClass').value.trim(),r:document.getElementById('sRoll').value.trim(),d:document.getElementById('sDob').value.trim(),b:document.getElementById('sBlood').value,p:document.getElementById('sPhone').value.trim(),ph:pendPh,cut:pendCut});
+  S.stus.push({t:curType,n:n,c:document.getElementById('sClass').value.trim(),r:document.getElementById('sRoll').value.trim(),adm:document.getElementById('sAdm').value.trim(),fg:document.getElementById('sFg').value.trim(),em:document.getElementById('sEm').value.trim(),adr:document.getElementById('sAdr').value.trim(),d:document.getElementById('sDob').value.trim(),b:document.getElementById('sBlood').value,p:document.getElementById('sPhone').value.trim(),ph:pendPh,cut:pendCut});
   save();renderList();
-  ['sName','sClass','sRoll','sDob','sBlood','sPhone','sPhoto'].forEach(function(id){var e=document.getElementById(id);if(e.type==='file')e.value='';else e.value=''});
+  ['sName','sClass','sRoll','sAdm','sFg','sEm','sAdr','sDob','sBlood','sPhone','sPhoto'].forEach(function(id){var e=document.getElementById(id);if(e.type==='file')e.value='';else e.value=''});
   document.getElementById('phPrev').style.display='none';pendPh='';pendCut='';
 };
 document.getElementById('csvBtn').onclick=function(){
   var t=document.getElementById('csvBox').value.replace(/\uFEFF/g,'').trim();
   if(!t){alert('ಮೊದಲು CSV ವಿಷಯ ಅಂಟಿಸಿ');return}
   var added=0;
-  t.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;var p=line.split(',').map(function(x){return x.trim()});if(!p[0])return;S.stus.push({n:p[0],c:p[1]||'',r:p[2]||'',d:p[3]||'',b:p[4]||'',p:p[5]||'',ph:'',cut:''});added++});
+  t.split(/\r?\n/).forEach(function(line){line=line.trim();if(!line)return;var p=line.split(',').map(function(x){return x.trim()});if(!p[0])return;S.stus.push({t:'s',n:p[0],c:p[1]||'',r:p[2]||'',adm:'',fg:'',em:'',adr:'',d:p[3]||'',b:p[4]||'',p:p[5]||'',ph:'',cut:''});added++});
   save();renderList();document.getElementById('csvBox').value='';
   alert(added+' ವಿದ್ಯಾರ್ಥಿ ಸೇರಿದರು. ಫೋಟೋ ಇಲ್ಲದವರಿಗೆ ಪಟ್ಟಿಯಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಬಟನ್ ಒತ್ತಿ ಫೋಟೋ ಹಾಕಿ.');
 };
@@ -281,7 +362,7 @@ function renderList(){
   if(!S.stus.length){el.innerHTML='<p class="hint">ಇನ್ನೂ ಯಾರೂ ಸೇರಿಲ್ಲ.</p>';return}
   S.stus.forEach(function(s,i){
     var d=document.createElement('div');d.className='stu';
-    d.innerHTML='<img src="'+(s.cut||s.ph||'')+'" onerror="this.style.visibility=\'hidden\'" alt=""><div class="nm"><b>'+esc(s.n)+'</b><small>'+esc(s.c)+(s.r?' • ರೋಲ್ '+esc(s.r):'')+(s.cut?' • ಪಾಪ್-ಅಪ್':'')+'</small></div><button title="ಫೋಟೋ ಹಾಕಿ" data-p="'+i+'">📷</button><button class="del" title="ಅಳಿಸಿ" data-d="'+i+'">✕</button>';
+    d.innerHTML='<img src="'+(s.cut||s.ph||'')+'" onerror="this.style.visibility=\'hidden\'" alt=""><div class="nm"><b>'+esc(s.n)+'</b><small>'+(s.t==='t'?'🧑‍🏫 ':'')+esc(s.c)+(s.r?' • '+esc(s.r):'')+(s.cut?' • ಪಾಪ್-ಅಪ್':'')+'</small></div><button title="ಫೋಟೋ ಹಾಕಿ" data-p="'+i+'">📷</button><button class="del" title="ಅಳಿಸಿ" data-d="'+i+'">✕</button>';
     el.appendChild(d);
   });
   el.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){if(confirm('ಅಳಿಸಬೇಕಾ?')){S.stus.splice(+b.dataset.d,1);save();renderList()}}});
@@ -295,49 +376,61 @@ function renderList(){
 renderList();
 /* ---- cards ---- */
 function profUrl(s){
-  var d={k:S.col.name||'',n:s.n,c:s.c||'',r:s.r||'',d:s.d||'',b:s.b||'',p:s.p||'',t:S.col.till||''};
+  var d={k:S.col.name||'',n:s.n,c:s.c||'',r:s.r||'',d:s.d||'',b:s.b||'',p:s.p||'',f:s.fg||'',a:s.adr||'',t:S.col.till||'',ty:s.t||'s'};
   var b=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return location.href.split(/[?#]/)[0].replace(/index\.html*$/,'')+'profile.html#'+b;
 }
-function classicFront(s,col){
-  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
-  return '<div class="card front"><div class="c-top" style="background:'+col+'">'+logo+
-  '<div><div class="c-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="c-ca">'+esc(S.col.addr||'')+'</div></div>'+
-  '<div class="c-badge" style="color:'+col+'">STUDENT</div></div>'+
-  '<div class="c-mid"><img class="c-photo" src="'+(s.ph||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
-  '<table class="c-info">'+
-  '<tr><td>ಹೆಸರು</td><td style="font-size:13px"><b>'+esc(s.n)+'</b></td></tr>'+
-  '<tr><td>ತರಗತಿ</td><td>'+esc(s.c)+'</td></tr>'+
-  '<tr><td>ರೋಲ್ ನಂ.</td><td>'+esc(s.r)+'</td></tr>'+
-  '<tr><td>ಹುಟ್ಟಿದ ದಿನ</td><td>'+esc(s.d)+'</td></tr>'+
-  '<tr><td>ರಕ್ತದ ಗುಂಪು</td><td>'+esc(s.b)+'</td></tr>'+
-  (s.p?'<tr><td>ಫೋನ್</td><td>'+esc(s.p)+'</td></tr>':'')+
-  '</table></div>'+
-  '<div class="c-bot"><div class="c-sig">ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ</div><div class="c-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div></div>';
+function qrContent(s){
+  if(S.col.qrMode==='custom'&&S.col.qrCustom)return S.col.qrCustom;
+  return profUrl(s);
 }
-function popupFront(s,col){
+function rows(s){
+  var r='';
+  function row(k,v,big){if(!v)return;r+='<tr><td>'+k+'</td><td'+(big?' style="font-size:13px"':'')+'><b>'+esc(v)+'</b></td></tr>'}
+  if(s.t==='t'){row('ಹುದ್ದೆ',s.c,true);row('ಸಿಬ್ಬಂದಿ ID',s.r);row('ಇಮೇಲ್',s.em);row('ಫೋನ್',s.p)}
+  else{row('ತರಗತಿ',s.c,true);row('ರೋಲ್ ನಂ.',s.r);row('ಪ್ರವೇಶ ಸಂ.',s.adm);row('ತಂದೆ/ಪಾಲಕ',s.fg);row('ಹುಟ್ಟಿದ ದಿನ',s.d);row('ರಕ್ತದ ಗುಂಪು',s.b);row('ಫೋನ್',s.p);row('ವಿಳಾಸ',s.adr)}
+  return r;
+}
+function classicFront(s){
   var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
-  var bg=S.col.bld?'background-image:url('+S.col.bld+')':'background:linear-gradient(160deg,'+col+' 0%,#0f172a 100%)';
-  return '<div class="card front">'+
+  var sig=S.col.signP?'<div class="c-sig"><img src="'+S.col.signP+'" alt=""></div>':'<div class="c-sig">'+(s.t==='t'?'ಅಧಿಕಾರಿ ಸಹಿ':'ಪ್ರಾಂಶುಪಾಲರ ಸಹಿ')+'</div>';
+  return '<div class="card front tpl-'+esc(S.col.tpl||'classic')+'" style="--c:'+S.col.color+'"><div class="c-top">'+logo+
+  '<div><div class="c-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div>'+(S.col.sub?'<div class="c-ca">'+esc(S.col.sub)+'</div>':'')+'<div class="c-ca">'+esc(S.col.addr||'')+'</div></div>'+
+  '<div class="c-badge">'+(s.t==='t'?'STAFF':'STUDENT')+'</div></div>'+
+  '<div class="c-mid"><img class="c-photo" src="'+(s.ph||'')+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
+  '<table class="c-info">'+rows(s)+'</table></div>'+
+  '<div class="c-bot">'+sig+'<div class="c-help">'+(S.col.help?'ಸಹಾಯವಾಣಿ: '+esc(S.col.help):'')+'</div><div class="c-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div></div>';
+}
+function popupFront(s){
+  var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'<div class="lg">🎓</div>';
+  var bg=S.col.bld?'background-image:url('+S.col.bld+')':'background:linear-gradient(160deg,'+S.col.color+' 0%,#0f172a 100%)';
+  return '<div class="card front" style="--c:'+S.col.color+'">'+
   '<div class="f-bld" style="'+bg+'"></div><div class="f-grad"></div>'+
-  '<div class="f-top">'+logo+'<div><div class="f-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="f-ca">'+esc(S.col.addr||'')+'</div></div></div>'+
-  '<div class="f-badge">STUDENT</div>'+
-  '<div class="f-info"><div class="nm">'+esc(s.n)+'</div><div class="ln">'+esc(s.c)+(s.r?' • ರೋಲ್ '+esc(s.r):'')+(s.b?' • 🩸 '+esc(s.b):'')+'</div><div class="id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div>'+
+  '<div class="f-top">'+logo+'<div><div class="f-cn">'+esc(S.col.name||'ಕಾಲೇಜಿನ ಹೆಸರು')+'</div><div class="f-ca">'+esc(S.col.sub?S.col.sub+' · ':'')+esc(S.col.addr||'')+'</div></div></div>'+
+  '<div class="f-badge">'+(s.t==='t'?'STAFF':'STUDENT')+'</div>'+
+  (S.col.signP?'<div class="f-sign"><img src="'+S.col.signP+'" style="height:22px;display:block" alt=""></div>':'')+
+  '<div class="f-info"><div class="nm">'+esc(s.n)+'</div><div class="ln">'+esc(s.c)+(s.r?' • '+esc(s.r):'')+(s.b?' • 🩸 '+esc(s.b):'')+'</div><div class="id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+(S.col.help?' · ಸಹಾಯವಾಣಿ: '+esc(S.col.help):'')+'</div></div>'+
   '</div>';
 }
-function backCard(s,col){
+function backCard(s){
   var logo=S.col.logo?'<img src="'+S.col.logo+'" alt="">':'';
-  return '<div class="card back"><div class="b-band" style="background:'+col+'">'+logo+'<div>'+esc(S.col.name||'')+'</div></div>'+
+  var adr=s.adr?'<div class="b-note">📍 '+esc(s.adr)+'</div>':'';
+  return '<div class="card back" style="--c:'+S.col.color+'"><div class="b-band">'+logo+'<div>'+esc(S.col.name||'')+'</div></div>'+
   '<div class="b-qr"></div>'+
   '<div class="b-txt">QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ಡಿಜಿಟಲ್ ಪ್ರೊಫೈಲ್ ತೆರೆಯುತ್ತದೆ</div>'+
-  '<div class="b-note">🔒 ಹುಟ್ಟಿದ ದಿನ ಮತ್ತು ಫೋನ್ ತೆರೆದ ಮೇಲೆ ಮಾತ್ರ ತೋರುತ್ತದೆ</div>'+
-  '<div class="b-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div></div>';
+  '<div class="b-note">🔒 ಹುಟ್ಟಿದ ದಿನ, ಫೋನ್, ವಿಳಾಸ ತೆರೆದ ಮೇಲೆ ಮಾತ್ರ ತೋರುತ್ತದೆ</div>'+
+  adr+
+  '<div class="b-id">ID: '+esc(s.r||'')+'/'+esc(S.col.till||'')+'</div>'+
+  (S.col.help?'<div class="b-help">☎ ಸಹಾಯವಾಣಿ: '+esc(S.col.help)+'</div>':'')+
+  (S.col.signH?'<div class="b-sign"><img src="'+S.col.signH+'" alt=""></div>':'')+
+  '</div>';
 }
 function makeWrap(s,i,asBack,plain){
   var wrap=document.createElement('div');
   wrap.className='cardwrap'+(s.cut?' tall':'')+(asBack?' showback':'');
-  wrap.innerHTML=classicFront(s,S.col.color); /* placeholder, replaced below */
-  wrap.innerHTML=(s.cut?popupFront(s,S.col.color):classicFront(s,S.col.color))+backCard(s,S.col.color)+(s.cut?'<img class="person" src="'+s.cut+'" alt="">':'');
+  wrap.innerHTML=(s.cut?popupFront(s):classicFront(s))+backCard(s)+(s.cut?'<img class="person" src="'+s.cut+'" alt="">':'');
+  var qel=wrap.querySelector('.b-qr');
+  if(qel){try{new QRCode(qel,{text:qrContent(s),width:104,height:104,correctLevel:QRCode.CorrectLevel.L})}catch(e){}}
   if(!plain){
     var dl=document.createElement('div');dl.className='dl noprint';dl.title='ಡೌನ್‌ಲೋಡ್';dl.textContent='⬇';
     dl.onclick=function(ev){ev.stopPropagation();
@@ -347,15 +440,16 @@ function makeWrap(s,i,asBack,plain){
     };
     wrap.appendChild(dl);
     wrap.onclick=function(){wrap.classList.toggle('showback')};
+    var cell=document.createElement('div');cell.appendChild(wrap);
     var fh=document.createElement('div');fh.className='flip-hint noprint';fh.textContent='👆 ಕಾರ್ಡ್ ಒತ್ತಿದರೆ ಹಿಂಭಾಗ (QR) ತೋರುತ್ತದೆ';
-    var cell=document.createElement('div');cell.appendChild(wrap);cell.appendChild(fh);return cell;
+    cell.appendChild(fh);return cell;
   }
   return wrap;
 }
 function renderCards(printMode){
   var el=document.getElementById('cardsArea');el.innerHTML='';
   var ch=document.getElementById('countHint');
-  if(!S.stus.length){el.innerHTML='<p class="hint">ಮೊದಲು "ವಿದ್ಯಾರ್ಥಿಗಳು" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿ ಸೇರಿಸಿ.</p>';ch.textContent='';return}
+  if(!S.stus.length){el.innerHTML='<p class="hint">ಮೊದಲು "ಪಟ್ಟಿ" ಟ್ಯಾಬ್‌ನಲ್ಲಿ ವ್ಯಕ್ತಿ ಸೇರಿಸಿ.</p>';ch.textContent='';return}
   ch.textContent=S.stus.length+' ಕಾರ್ಡ್';
   S.stus.forEach(function(s,i){
     el.appendChild(makeWrap(s,i,false,printMode));
